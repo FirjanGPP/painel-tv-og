@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Base TV — Óleo, Gás e Energia</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body, html {
+            height: 100vh; width: 100vw;
+            overflow: hidden; background-color: #10141f;
+            color: #f0f3fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex; flex-direction: column;
+        }
+
+        /* ── CABEÇALHO SUPERIOR ──────────────────────────────────────────── */
+        #top-bar {
+            flex-shrink: 0;
+            height: 62px;
+            padding: 0 26px;
+            background-color: #141a2b;
+            border-bottom: 1px solid #26314d;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .top-title {
+            font-size: 18px; font-weight: 700; letter-spacing: 0.4px; color: #ffffff;
+        }
+        .relogio-box {
+            font-variant-numeric: tabular-nums;
+            background-color: #1b243b; border: 1px solid #324269;
+            padding: 5px 14px; border-radius: 7px;
+            font-weight: 800; font-size: 20px; color: #ffffff;
+        }
+
+        /* ── ÁREA CENTRAL (VAZIA / PRONTA PARA NOVO CONTEÚDO) ────────────── */
+        #painel-container {
+            flex: 1 1 0; min-height: 0;
+            width: 100%; padding: 24px 28px;
+            display: flex; align-items: center; justify-content: center;
+            background: radial-gradient(circle at top right, #1b2540 0%, #10141f 65%);
+        }
+        .placeholder-base {
+            border: 1.5px dashed #2e3b5c;
+            border-radius: 12px;
+            padding: 28px 36px;
+            text-align: center;
+            color: #8f9bb8;
+            background-color: rgba(20, 27, 45, 0.45);
+        }
+        .placeholder-base p {
+            font-size: 18px; font-weight: 600; color: #c8d2e8;
+        }
+        .placeholder-base span {
+            display: block; margin-top: 6px; font-size: 14px; color: #7f8ca8;
+        }
+
+        /* ── BARRA DE NOTÍCIAS ───────────────────────────────────────────── */
+        #news-bar {
+            flex-shrink: 0; height: 72px; background-color: #090c12;
+            color: #e6ebf5; display: flex; align-items: center;
+            overflow: hidden; border-top: 2px solid #2a3247; position: relative;
+        }
+        #news-label {
+            background-color: #3b7bff; color: #ffffff; font-weight: 800;
+            padding: 0 24px; height: 100%; display: flex; align-items: center;
+            position: absolute; left: 0; z-index: 10;
+            text-transform: uppercase; font-size: 21px; letter-spacing: 0.6px;
+        }
+        #news-ticker-container {
+            flex-grow: 1; overflow: hidden; padding-left: 185px; white-space: nowrap;
+        }
+        #news-ticker {
+            display: inline-block; white-space: nowrap;
+            animation: tickerScroll 180s linear infinite;
+            font-size: 24px; font-weight: 600;
+            will-change: transform; transform: translateZ(0);
+        }
+        .news-item { margin-right: 70px; }
+        .news-item::before { content: "•"; color: #5c8eff; margin-right: 18px; }
+        @keyframes tickerScroll {
+            0%   { transform: translateX(100vw); }
+            100% { transform: translateX(-100%); }
+        }
+
+        /* ── RODAPÉ TRADINGVIEW ──────────────────────────────────────────── */
+        #ticker-footer {
+            flex-shrink: 0; height: 78px; width: 100%;
+            background-color: #10141f; border-top: 1px solid #2a3247;
+        }
+    </style>
+</head>
+<body>
+
+    <header id="top-bar">
+        <div class="top-title">GESTÃO À VISTA — BASE VISUAL</div>
+        <span class="relogio-box" id="relogio-tv">--:--</span>
+    </header>
+
+    <main id="painel-container">
+        <div class="placeholder-base">
+            <p>Área central reservada para novo conteúdo</p>
+            <span>Layout base pronto • Notícias e cotações ativas</span>
+        </div>
+    </main>
+
+    <div id="news-bar">
+        <div id="news-label">Notícias</div>
+        <div id="news-ticker-container">
+            <div id="news-ticker">Carregando notícias de petróleo e energia...</div>
+        </div>
+    </div>
+
+    <div id="ticker-footer">
+        <script type="module" src="https://widgets.tradingview-widget.com/w/en/tv-ticker-tape.js"></script>
+        <tv-ticker-tape
+            symbols="BLACKBULL:BRENT,BLACKBULL:WTI,VANTAGE:NG,NYSE:XOM,NYSE:CVX,NYSE:SHEL,NYSE:NEE,NYSE:FLNG,NYSE:ZIM,BMFBOVESPA:PETR4,BMFBOVESPA:PETR3,BMFBOVESPA:BRAV3,BMFBOVESPA:RECV3,BMFBOVESPA:UGPA3,BMFBOVESPA:VBBR3,BMFBOVESPA:CSAN3,BMFBOVESPA:OPCT3,BMFBOVESPA:WEGE3,BMFBOVESPA:AXIA3,BMFBOVESPA:EGIE3,BMFBOVESPA:EQTL3,BMFBOVESPA:CPLE3,BMFBOVESPA:AURE3,BMFBOVESPA:CPFE3"
+            theme="dark"
+            line-chart-type="Line">
+        </tv-ticker-tape>
+    </div>
+
+    <script>
+        /* ── RELÓGIO ─────────────────────────────────────────────────────── */
+        function atualizarRelogio() {
+            const agora = new Date();
+            const hh = String(agora.getHours()).padStart(2, '0');
+            const mm = String(agora.getMinutes()).padStart(2, '0');
+            document.getElementById('relogio-tv').textContent = `${hh}:${mm}`;
+        }
+
+        /* ── NOTÍCIAS (FOCO EM PETRÓLEO + DEDUPLICAÇÃO) ──────────────────── */
+        const FEEDS_RSS = [
+            'https://br.investing.com/rss/commodities_11.rss',
+            'https://br.investing.com/rss/news_11.rss'
+        ];
+
+        const PALAVRAS_PETROLEO = [
+            'petróleo', 'petroleo', 'brent', 'wti', 'petrobras', 'petr4', 'petr3',
+            'gás', 'gas', 'gnl', 'lng', 'offshore', 'opep', 'opec', 'refino',
+            'refinaria', 'óleo', 'oleo', 'barril', 'barris', 'pré-sal', 'pre-sal',
+            'fpso', 'navio', 'estaleiro', 'naval', 'combustível', 'combustivel',
+            'diesel', 'gasolina', 'energia', 'prio', 'brava', 'reconcavo', 'recôncavo',
+            'equinor', 'shell', 'exxon', 'chevron', 'totalenergies', 'anp', 'ibama'
+        ];
+
+        function normalizarChave(texto) {
+            return (texto || '')
+                .toLowerCase()
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .replace(/[^a-z0-9\s]/g, '')
+                .replace(/\s+/g, ' ')
+                .trim();
+        }
+
+        function limparUrl(url) {
+            try {
+                const u = new URL(url);
+                return `${u.origin}${u.pathname}`;
+            } catch {
+                return (url || '').split('?')[0].trim();
+            }
+        }
+
+        function ehRelevantePetroleo(titulo) {
+            const t = (titulo || '').toLowerCase();
+            return PALAVRAS_PETROLEO.some(palavra => t.includes(palavra));
+        }
+
+        async function carregarNoticiasDinamicas() {
+            const ticker = document.getElementById('news-ticker');
+            const vistosTitulo = new Set();
+            const vistosUrl    = new Set();
+            const itensUnicos  = [];
+
+            for (const feedUrl of FEEDS_RSS) {
+                const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feedUrl)}&_=${Date.now()}`;
+                try {
+                    const res  = await fetch(apiUrl);
+                    const data = await res.json();
+                    if (data.status === 'ok' && Array.isArray(data.items)) {
+                        for (const item of data.items) {
+                            const tituloLimpo = (item.title || '').trim();
+                            if (!tituloLimpo) continue;
+
+                            const chaveTitulo = normalizarChave(tituloLimpo);
+                            const chaveUrl    = limparUrl(item.link || '');
+
+                            if (vistosTitulo.has(chaveTitulo) || (chaveUrl && vistosUrl.has(chaveUrl))) {
+                                continue;
+                            }
+
+                            vistosTitulo.add(chaveTitulo);
+                            if (chaveUrl) vistosUrl.add(chaveUrl);
+
+                            itensUnicos.push({
+                                title: tituloLimpo,
+                                focoSetor: ehRelevantePetroleo(tituloLimpo)
+                            });
+                        }
+                    }
+                } catch (e) {
+                    console.warn('Falha ao carregar feed:', feedUrl, e);
+                }
+            }
+
+            if (itensUnicos.length === 0) {
+                ticker.innerHTML = '<span class="news-item">Sincronizando feed de notícias de óleo, gás e energia...</span>';
+                return;
+            }
+
+            const noticiasSetor  = itensUnicos.filter(i => i.focoSetor);
+            const outrasNoticias = itensUnicos.filter(i => !i.focoSetor);
+
+            const listaFinal = noticiasSetor.length >= 6
+                ? noticiasSetor
+                : [...noticiasSetor, ...outrasNoticias.slice(0, 10 - noticiasSetor.length)];
+
+            ticker.innerHTML = listaFinal
+                .map(i => `<span class="news-item">${i.title}</span>`)
+                .join('');
+
+            requestAnimationFrame(() => {
+                const larguraTotal = ticker.scrollWidth + window.innerWidth;
+                const duracaoSeg   = Math.max(45, Math.round(larguraTotal / 90));
+                ticker.style.animationDuration = `${duracaoSeg}s`;
+            });
+        }
+
+        /* ── INICIALIZAÇÃO ───────────────────────────────────────────────── */
+        document.addEventListener('DOMContentLoaded', () => {
+            atualizarRelogio();
+            setInterval(atualizarRelogio, 15000);
+
+            carregarNoticiasDinamicas();
+            setInterval(carregarNoticiasDinamicas, 1800000);
+        });
+    </script>
+</body>
+</html>
