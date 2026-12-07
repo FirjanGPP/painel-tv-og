@@ -1,0 +1,160 @@
+{
+  "atualizado_em": "07/12/2026",
+  "kpis": {
+    "total_licitacoes": 3451,
+    "em_aberto_prazo": 138,
+    "encerradas_prazo": 3313,
+    "mencao_rj": 109,
+    "mencao_rj_abertas": 6
+  },
+  "serie_mensal": [
+    {
+      "periodo": "10/2025",
+      "total": 257,
+      "em_aberto": 0,
+      "encerradas": 257
+    },
+    {
+      "periodo": "11/2025",
+      "total": 184,
+      "em_aberto": 0,
+      "encerradas": 184
+    },
+    {
+      "periodo": "12/2025",
+      "total": 210,
+      "em_aberto": 0,
+      "encerradas": 210
+    },
+    {
+      "periodo": "01/2026",
+      "total": 203,
+      "em_aberto": 0,
+      "encerradas": 203
+    },
+    {
+      "periodo": "02/2026",
+      "total": 220,
+      "em_aberto": 0,
+      "encerradas": 220
+    },
+    {
+      "periodo": "03/2026",
+      "total": 246,
+      "em_aberto": 0,
+      "encerradas": 246
+    },
+    {
+      "periodo": "04/2026",
+      "total": 195,
+      "em_aberto": 0,
+      "encerradas": 195
+    },
+    {
+      "periodo": "05/2026",
+      "total": 226,
+      "em_aberto": 0,
+      "encerradas": 226
+    },
+    {
+      "periodo": "06/2026",
+      "total": 252,
+      "em_aberto": 0,
+      "encerradas": 252
+    },
+    {
+      "periodo": "07/2026",
+      "total": 244,
+      "em_aberto": 0,
+      "encerradas": 244
+    },
+    {
+      "periodo": "08/2026",
+      "total": 264,
+      "em_aberto": 0,
+      "encerradas": 264
+    },
+    {
+      "periodo": "09/2026",
+      "total": 226,
+      "em_aberto": 0,
+      "encerradas": 226
+    },
+    {
+      "periodo": "10/2026",
+      "total": 187,
+      "em_aberto": 0,
+      "encerradas": 187
+    },
+    {
+      "periodo": "11/2026",
+      "total": 240,
+      "em_aberto": 0,
+      "encerradas": 240
+    },
+    {
+      "periodo": "12/2026",
+      "total": 297,
+      "em_aberto": 138,
+      "encerradas": 159
+    }
+  ],
+  "por_empresa": [
+    {
+      "nome": "Petróleo Brasileiro S. A.",
+      "qtd": 2536
+    },
+    {
+      "nome": "PETROBRAS TRANSPORTE S.A - TRANSPETRO",
+      "qtd": 487
+    },
+    {
+      "nome": "PETRÓLEO BRASILEIRO S. A.",
+      "qtd": 370
+    },
+    {
+      "nome": "PETROBRAS BIOCOMBUSTIVEL",
+      "qtd": 34
+    },
+    {
+      "nome": "ARAUCARIA NITROGENADOS S.A.",
+      "qtd": 21
+    }
+  ],
+  "por_abrangencia": [
+    {
+      "nome": "Nacional",
+      "qtd": 3326
+    },
+    {
+      "nome": "Internacional",
+      "qtd": 125
+    }
+  ],
+  "destaques_abertos": [
+    {
+      "numero": "7004697079",
+      "empresa": "Petróleo Brasileiro S. A.",
+      "data_fim": "07/12/2026",
+      "objeto": "Aquisição de Banco acumulador alcalino, por contrato global"
+    },
+    {
+      "numero": "7004698999",
+      "empresa": "Petróleo Brasileiro S. A.",
+      "data_fim": "07/12/2026",
+      "objeto": "Aquisição de Cesta de Produtos Químicos U-1944 - REDUC"
+    },
+    {
+      "numero": "7004696210",
+      "empresa": "Petróleo Brasileiro S. A.",
+      "data_fim": "09/12/2026",
+      "objeto": "Aquisição de Acumulador elétrico de níquel cádmio"
+    },
+    {
+      "numero": "7004694900",
+      "empresa": "Petróleo Brasileiro S. A.",
+      "data_fim": "10/12/2026",
+      "objeto": "Serviços de Investigações Geotécnicas e sondagens Geoelétricas para a Subestação On shore e Linha de Distribuição em 138Kv do Projeto P..."
+    }
+  ]
+}

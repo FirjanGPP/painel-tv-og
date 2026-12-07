@@ -1,0 +1,142 @@
+{
+  "atualizado_em": "07/12/2026",
+  "ano_referencia": 2026,
+  "kpis_rj": {
+    "fechado_ano_valor": "R$ 2,79 bi",
+    "fechado_ano_qtd": 5319,
+    "share_rj_nacional": "2,5%",
+    "share_rj_detalhe": "R$ 2,79 bi de R$ 112,72 bi no ano",
+    "entradas_mes_atual": "+1",
+    "entradas_mes_valor": "R$ 0 em Dez",
+    "expirados_mes_atual": "-124",
+    "expirados_mes_valor": "R$ 293,6 mi encerrados"
+  },
+  "fluxo_mensal_rj": [
+    {
+      "mes": "Jan",
+      "entradas_qtd": 624,
+      "expirados_qtd": 669,
+      "valor_fechado_mi": 142.8
+    },
+    {
+      "mes": "Fev",
+      "entradas_qtd": 565,
+      "expirados_qtd": 605,
+      "valor_fechado_mi": 215.2
+    },
+    {
+      "mes": "Mar",
+      "entradas_qtd": 724,
+      "expirados_qtd": 690,
+      "valor_fechado_mi": 977.1
+    },
+    {
+      "mes": "Abr",
+      "entradas_qtd": 386,
+      "expirados_qtd": 427,
+      "valor_fechado_mi": 108.3
+    },
+    {
+      "mes": "Mai",
+      "entradas_qtd": 477,
+      "expirados_qtd": 487,
+      "valor_fechado_mi": 38.1
+    },
+    {
+      "mes": "Jun",
+      "entradas_qtd": 207,
+      "expirados_qtd": 311,
+      "valor_fechado_mi": 234.4
+    },
+    {
+      "mes": "Jul",
+      "entradas_qtd": 394,
+      "expirados_qtd": 361,
+      "valor_fechado_mi": 291.3
+    },
+    {
+      "mes": "Ago",
+      "entradas_qtd": 591,
+      "expirados_qtd": 569,
+      "valor_fechado_mi": 138.9
+    },
+    {
+      "mes": "Set",
+      "entradas_qtd": 724,
+      "expirados_qtd": 765,
+      "valor_fechado_mi": 371.4
+    },
+    {
+      "mes": "Out",
+      "entradas_qtd": 490,
+      "expirados_qtd": 517,
+      "valor_fechado_mi": 255.2
+    },
+    {
+      "mes": "Nov",
+      "entradas_qtd": 136,
+      "expirados_qtd": 161,
+      "valor_fechado_mi": 19.2
+    },
+    {
+      "mes": "Dez",
+      "entradas_qtd": 1,
+      "expirados_qtd": 124,
+      "valor_fechado_mi": 0.0
+    }
+  ],
+  "polos_rj": [
+    {
+      "nome": "Itaboraí / Boaventura",
+      "valor_texto": "R$ 14,38 bi",
+      "qtd": 930,
+      "pct": 100
+    },
+    {
+      "nome": "Norte Fluminense / Açu",
+      "valor_texto": "R$ 7,81 bi",
+      "qtd": 4174,
+      "pct": 54
+    },
+    {
+      "nome": "Duque de Caxias / REDUC",
+      "valor_texto": "R$ 6,56 bi",
+      "qtd": 2935,
+      "pct": 46
+    },
+    {
+      "nome": "Rio de Janeiro (Capital)",
+      "valor_texto": "R$ 3,61 bi",
+      "qtd": 8259,
+      "pct": 25
+    },
+    {
+      "nome": "Macaé",
+      "valor_texto": "R$ 1,24 bi",
+      "qtd": 11440,
+      "pct": 9
+    }
+  ],
+  "frentes_rj": [
+    {
+      "nome": "Bens e Serviços",
+      "valor_texto": "R$ 17,72 bi",
+      "pct": 100
+    },
+    {
+      "nome": "Serviços",
+      "valor_texto": "R$ 13,00 bi",
+      "pct": 73
+    },
+    {
+      "nome": "Outros / Não Identificado",
+      "valor_texto": "R$ 3,49 bi",
+      "pct": 20
+    },
+    {
+      "nome": "Bens (Indústria)",
+      "valor_texto": "R$ 697,9 mi",
+      "pct": 8
+    }
+  ]
+}
