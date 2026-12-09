@@ -1,49 +1,42 @@
 {
   "titulo_visao": "Resultados RdO • Rede de Oportunidades Óleo, Gás e Naval",
-  "subtitulo_visao": "Consolidado do Programa",
   "ultima_atualizacao": "21/10/2026",
   "cor_destaque": "azul",
-  "colunas": 4,
-  "kpis": [
+  "kpis_destaque": [
     {
-      "label": "Edições",
-      "valor": 30,
-      "detalhe": "Encontros realizados"
-    },
-    {
-      "label": "Oportunidades",
+      "label": "Oportunidades Mapeadas",
       "valor": 1944,
-      "detalhe": "Demandas mapeadas"
+      "detalhe": "Em 30 edições realizadas",
+      "cor": "azul"
     },
     {
       "label": "Empresas Presentes",
       "valor": 2466,
-      "detalhe": "Participações registradas"
-    },
-    {
-      "label": "Respostas ao Forms",
-      "valor": 1483,
-      "detalhe": "Bens e serviços"
-    },
-    {
-      "label": "Bens e Serviços Potenciais",
-      "valor": 54445,
-      "detalhe": "Ofertas mapeadas"
-    },
-    {
-      "label": "Fornecedores Potenciais",
-      "valor": 8356,
-      "detalhe": "Base qualificada"
-    },
-    {
-      "label": "Extratos Personalizados",
-      "valor": 370,
-      "detalhe": "Entregas sob medida"
+      "detalhe": "370 extratos personalizados entregues",
+      "cor": "verde"
     },
     {
       "label": "Nota do Programa",
-      "valor": 9,
-      "detalhe": "Avaliação dos participantes"
+      "valor": "9,0",
+      "detalhe": "Avaliação dos participantes (escala 0–10)",
+      "cor": "ambar"
+    }
+  ],
+  "blocos": [
+    {
+      "titulo": "Base Qualificada • Forms de Bens e Serviços",
+      "itens": [
+        { "nome": "Bens e Serviços Potenciais", "valor": 54445, "pct": 100 },
+        { "nome": "Fornecedores Potenciais", "valor": 8356, "pct": 68 },
+        { "nome": "Respostas ao Forms", "valor": 1483, "pct": 35 }
+      ]
+    },
+    {
+      "titulo": "Tração & Entregas do Programa",
+      "itens": [
+        { "nome": "Extratos Personalizados", "valor": 370, "pct": 85 },
+        { "nome": "Edições Realizadas", "valor": 30, "pct": 60 }
+      ]
     }
   ]
 }
