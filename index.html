@@ -27,7 +27,6 @@
             display: flex; flex-direction: column;
         }
 
-        /* ── BARRA DE PROGRESSO DA ROTAÇÃO ───────────────────────────────── */
         #progresso-wrap {
             flex-shrink: 0; height: 4px; width: 100%;
             background-color: #162038;
@@ -37,7 +36,6 @@
             background: linear-gradient(90deg, var(--firjan-azul), var(--firjan-azul-destaque));
         }
 
-        /* ── CABEÇALHO SUPERIOR INSTITUCIONAL ────────────────────────────── */
         #top-bar {
             flex-shrink: 0; height: 74px; padding: 0 32px;
             background: linear-gradient(90deg, #0d1526 0%, var(--bg-superficie) 50%, #0d1526 100%);
@@ -75,7 +73,6 @@
             white-space: nowrap;
         }
 
-        /* ── ÁREA CENTRAL DE SLIDES ──────────────────────────────────────── */
         #painel-container {
             flex: 1 1 0; min-height: 0;
             position: relative; width: 100%;
@@ -100,7 +97,6 @@
             pointer-events: auto; z-index: 2;
         }
 
-        /* CABEÇALHO INTERNO DE CADA VISÃO */
         .visao-header {
             flex-shrink: 0;
             display: flex; justify-content: space-between; align-items: center;
@@ -132,54 +128,83 @@
             padding: 4px 12px; border-radius: 999px;
         }
 
-        /* GRADE DE GRANDES NÚMEROS (OTIMIZADA PARA 4–6 METROS) */
-        .kpis-grid {
-            flex: 1 1 0; min-height: 0;
-            display: grid;
-            grid-template-columns: repeat(var(--cols, 4), 1fr);
-            gap: 20px;
+        /* 3 KPIs DE DESTAQUE NO TOPO */
+        .kpi-grid-3 {
+            flex-shrink: 0;
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
         }
-        .kpi-card {
+        .kpi-hero {
             background: linear-gradient(160deg, var(--bg-superficie) 0%, var(--bg-cartao) 100%);
             border: 1.5px solid var(--borda-sutil);
-            border-top: 5px solid var(--firjan-azul-destaque);
+            border-left: 7px solid var(--firjan-azul-destaque);
             border-radius: 14px;
-            padding: 20px 24px;
-            display: flex; flex-direction: column;
-            justify-content: center; align-items: center;
-            text-align: center;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+            padding: 18px 24px;
+            display: flex; flex-direction: column; justify-content: center;
         }
-        .kpi-card.destaque-azul {
-            background: linear-gradient(160deg, #002b87 0%, #0033A0 100%);
-            border-color: rgba(158, 192, 255, 0.45);
-            border-top-color: #9ec0ff;
+        .kpi-hero.verde { border-left-color: #22c55e; }
+        .kpi-hero.ambar { border-left-color: #f59e0b; }
+
+        .kpi-hero-label {
+            font-size: 15.5px; font-weight: 800; text-transform: uppercase;
+            letter-spacing: 0.6px; color: var(--texto-secundario);
         }
-        .kpi-valor {
-            font-size: clamp(46px, 4.2vw, 68px);
-            font-weight: 800;
-            color: #ffffff;
-            line-height: 1.05;
-            letter-spacing: -0.5px;
+        .kpi-hero-valor {
+            font-size: clamp(48px, 4.3vw, 66px);
+            font-weight: 800; color: #ffffff;
+            line-height: 1.05; margin: 6px 0 4px;
             font-variant-numeric: tabular-nums;
-            margin-bottom: 10px;
         }
-        .kpi-label {
-            font-size: clamp(16px, 1.35vw, 21px);
-            font-weight: 800;
-            color: #ffffff;
-            text-transform: uppercase;
-            letter-spacing: 0.4px;
-            line-height: 1.2;
-        }
-        .kpi-detalhe {
-            font-size: 14.5px;
-            font-weight: 600;
-            color: var(--firjan-azul-claro);
-            margin-top: 6px;
+        .kpi-hero-detalhe {
+            font-size: 16px; font-weight: 700; color: var(--firjan-azul-claro);
         }
 
-        /* ── BARRA DE NOTÍCIAS ───────────────────────────────────────────── */
+        /* 2 BLOCOS TEMÁTICOS NA BASE */
+        .blocos-grid-2 {
+            flex: 1 1 0; min-height: 0;
+            display: grid; grid-template-columns: 1.25fr 1fr; gap: 20px;
+        }
+        .box-bloco {
+            background-color: var(--bg-superficie);
+            border: 1.5px solid var(--borda-sutil);
+            border-radius: 14px;
+            padding: 18px 24px;
+            display: flex; flex-direction: column; min-height: 0;
+        }
+        .box-bloco-titulo {
+            font-size: 18px; font-weight: 800; text-transform: uppercase;
+            letter-spacing: 0.5px; color: #ffffff;
+            padding-bottom: 12px; margin-bottom: 12px;
+            border-bottom: 1px solid var(--borda-sutil);
+        }
+        .lista-metricas {
+            flex: 1; display: flex; flex-direction: column;
+            justify-content: space-around; gap: 12px;
+        }
+        .metrica-item {
+            display: flex; flex-direction: column; gap: 7px;
+        }
+        .metrica-topo {
+            display: flex; justify-content: space-between; align-items: baseline;
+            gap: 12px;
+        }
+        .metrica-nome {
+            font-size: 19px; font-weight: 700; color: #ffffff;
+        }
+        .metrica-valor {
+            font-size: 26px; font-weight: 800; color: var(--firjan-azul-claro);
+            font-variant-numeric: tabular-nums;
+        }
+        .trilho {
+            height: 12px; width: 100%; background-color: #090e1a;
+            border-radius: 999px; overflow: hidden; border: 1px solid var(--borda-sutil);
+        }
+        .trilho-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--firjan-azul), var(--firjan-azul-destaque));
+            border-radius: 999px;
+        }
+
+        /* BARRA DE NOTÍCIAS */
         #news-bar {
             flex-shrink: 0; height: 74px; background-color: #070b14;
             color: var(--texto-principal); display: flex; align-items: center;
@@ -207,7 +232,6 @@
             100% { transform: translateX(-100%); }
         }
 
-        /* ── RODAPÉ TRADINGVIEW ──────────────────────────────────────────── */
         #ticker-footer {
             flex-shrink: 0; height: 78px; width: 100%;
             background-color: var(--bg-fundo); border-top: 1px solid var(--borda-sutil);
@@ -256,27 +280,17 @@
     </div>
 
     <script>
-        // ══════════════════════════════════════════════════════════════════
-        // 1. LISTA DE ARQUIVOS JSON DAS VISÕES
-        //    Para adicionar novas telas no futuro, basta criar o .json no
-        //    mesmo padrão de "resultados_rdo.json" e incluir o nome aqui:
-        // ══════════════════════════════════════════════════════════════════
+        // Adicione aqui outros arquivos .json seguindo o mesmo padrão de resultados_rdo.json:
         const ARQUIVOS_VISOES = [
             './resultados_rdo.json'
-            // Exemplo para adicionar novas visões depois:
-            // './contratos_rj.json',
-            // './licitacoes_rj.json'
         ];
 
         const TEMPO_TROCA_MS = 60000;
         let slidesAtivos     = [];
         let indiceAtual      = 0;
 
-        function formatarValorKPI(val) {
-            if (typeof val === 'number') {
-                return val.toLocaleString('pt-BR');
-            }
-            return val ?? '—';
+        function fmtVal(val) {
+            return typeof val === 'number' ? val.toLocaleString('pt-BR') : (val ?? '—');
         }
 
         function atualizarData() {
@@ -295,45 +309,54 @@
         async function carregarTodasVisoes() {
             const container = document.getElementById('painel-container');
             const tagStatus = document.getElementById('tag-status');
-            const visoesCarregadas = [];
+            const visoes    = [];
 
             for (const caminho of ARQUIVOS_VISOES) {
                 try {
-                    const resp = await fetch(`${caminho}?_=${Date.now()}`, { cache: 'no-store' });
-                    if (!resp.ok) throw new Error(`HTTP ${resp.status} em ${caminho}`);
-                    const dados = await resp.json();
-                    visoesCarregadas.push(dados);
+                    const urlJson = new URL(caminho, window.location.href).href;
+                    const resp = await fetch(`${urlJson}?_=${Date.now()}`, { cache: 'no-store' });
+                    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+                    visoes.push(await resp.json());
                 } catch (err) {
-                    console.warn('Falha ao ler visão JSON:', caminho, err);
+                    console.warn('Erro ao ler JSON:', caminho, err);
                 }
             }
 
-            if (visoesCarregadas.length === 0) {
+            if (visoes.length === 0) {
                 tagStatus.textContent = 'Erro ao ler JSON';
-                container.innerHTML = `
-                    <section class="slide-item frame-visivel">
-                        <div class="visao-header ambar">
-                            <div class="visao-titulo">Nenhum arquivo JSON encontrado</div>
-                        </div>
-                    </section>
-                `;
                 return;
             }
 
-            container.innerHTML = visoesCarregadas.map((v, idx) => {
+            container.innerHTML = visoes.map((v, idx) => {
                 const visivelClass = idx === 0 ? 'frame-visivel' : 'frame-oculto';
-                const cols         = Number(v.colunas) || (v.kpis && v.kpis.length <= 6 ? 3 : 4);
                 const corHeader    = v.cor_destaque === 'verde' ? 'verde' : (v.cor_destaque === 'ambar' ? 'ambar' : '');
-                const kpisHtml     = (v.kpis || []).map((k, kIdx) => {
-                    const destaqueClass = k.destaque ? 'destaque-azul' : '';
-                    return `
-                        <div class="kpi-card ${destaqueClass}">
-                            <div class="kpi-valor">${formatarValorKPI(k.valor)}</div>
-                            <div class="kpi-label">${k.label || ''}</div>
-                            ${k.detalhe ? `<div class="kpi-detalhe">${k.detalhe}</div>` : ''}
+
+                const destaquesHtml = (v.kpis_destaque || []).slice(0, 3).map(k => `
+                    <div class="kpi-hero ${k.cor || ''}">
+                        <div class="kpi-hero-label">${k.label || ''}</div>
+                        <div class="kpi-hero-valor">${fmtVal(k.valor)}</div>
+                        ${k.detalhe ? `<div class="kpi-hero-detalhe">${k.detalhe}</div>` : ''}
+                    </div>
+                `).join('');
+
+                const blocosHtml = (v.blocos || []).slice(0, 2).map(b => `
+                    <div class="box-bloco">
+                        <div class="box-bloco-titulo">${b.titulo || ''}</div>
+                        <div class="lista-metricas">
+                            ${(b.itens || []).map(item => `
+                                <div class="metrica-item">
+                                    <div class="metrica-topo">
+                                        <span class="metrica-nome">${item.nome || ''}</span>
+                                        <span class="metrica-valor">${fmtVal(item.valor)}</span>
+                                    </div>
+                                    <div class="trilho">
+                                        <div class="trilho-fill" style="width:${item.pct ?? 100}%;"></div>
+                                    </div>
+                                </div>
+                            `).join('')}
                         </div>
-                    `;
-                }).join('');
+                    </div>
+                `).join('');
 
                 return `
                     <section class="slide-item ${visivelClass}">
@@ -341,20 +364,19 @@
                             <div class="visao-titulo">${v.titulo_visao || `Visão ${idx + 1}`}</div>
                             <div class="visao-meta">
                                 ${v.ultima_atualizacao ? `<span class="visao-atualizacao">Atualizado: ${v.ultima_atualizacao}</span>` : ''}
-                                <span class="visao-badge">Visão ${idx + 1} de ${visoesCarregadas.length}</span>
+                                <span class="visao-badge">Visão ${idx + 1} de ${visoes.length}</span>
                             </div>
                         </div>
-                        <div class="kpis-grid" style="--cols:${cols};">
-                            ${kpisHtml}
-                        </div>
+                        <div class="kpi-grid-3">${destaquesHtml}</div>
+                        <div class="blocos-grid-2">${blocosHtml}</div>
                     </section>
                 `;
             }).join('');
 
             slidesAtivos = Array.from(container.querySelectorAll('.slide-item'));
-            tagStatus.textContent = visoesCarregadas.length === 1
+            tagStatus.textContent = visoes.length === 1
                 ? '1 Visão Ativa'
-                : `${visoesCarregadas.length} Visões em Rotação`;
+                : `${visoes.length} Visões em Rotação`;
         }
 
         function iniciarBarraProgresso() {
@@ -374,7 +396,6 @@
             iniciarBarraProgresso();
         }
 
-        // ── NOTÍCIAS DE ÓLEO & GÁS ────────────────────────────────────────
         const FEEDS_RSS = [
             'https://br.investing.com/rss/commodities_11.rss',
             'https://br.investing.com/rss/news_11.rss'
