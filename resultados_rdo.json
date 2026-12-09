@@ -1,0 +1,49 @@
+{
+  "titulo_visao": "Resultados RdO • Rede de Oportunidades Óleo, Gás e Naval",
+  "subtitulo_visao": "Consolidado do Programa",
+  "ultima_atualizacao": "21/10/2026",
+  "cor_destaque": "azul",
+  "colunas": 4,
+  "kpis": [
+    {
+      "label": "Edições",
+      "valor": 30,
+      "detalhe": "Encontros realizados"
+    },
+    {
+      "label": "Oportunidades",
+      "valor": 1944,
+      "detalhe": "Demandas mapeadas"
+    },
+    {
+      "label": "Empresas Presentes",
+      "valor": 2466,
+      "detalhe": "Participações registradas"
+    },
+    {
+      "label": "Respostas ao Forms",
+      "valor": 1483,
+      "detalhe": "Bens e serviços"
+    },
+    {
+      "label": "Bens e Serviços Potenciais",
+      "valor": 54445,
+      "detalhe": "Ofertas mapeadas"
+    },
+    {
+      "label": "Fornecedores Potenciais",
+      "valor": 8356,
+      "detalhe": "Base qualificada"
+    },
+    {
+      "label": "Extratos Personalizados",
+      "valor": 370,
+      "detalhe": "Entregas sob medida"
+    },
+    {
+      "label": "Nota do Programa",
+      "valor": 9,
+      "detalhe": "Avaliação dos participantes"
+    }
+  ]
+}
