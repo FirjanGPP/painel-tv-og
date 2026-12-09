@@ -3,19 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Painel de Gestão à Vista PGEN — Firjan</title>
+    <title>Gestão à Vista PGEN — Firjan</title>
     <style>
         :root {
             --firjan-azul: #0033A0;
-            --firjan-azul-vivo: #1f62e8;
             --firjan-azul-destaque: #3b82ff;
-            --firjan-azul-claro: #8bb2ff;
+            --firjan-azul-claro: #9ec0ff;
             --bg-fundo: #090e1a;
             --bg-superficie: #10182b;
-            --bg-cartao: #152038;
-            --borda-sutil: #263659;
-            --texto-principal: #f4f7fc;
-            --texto-secundario: #b3c0d9;
+            --bg-cartao: #16223c;
+            --borda-sutil: #293b61;
+            --texto-principal: #f8fafc;
+            --texto-secundario: #c2d0e8;
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -30,7 +29,7 @@
 
         /* ── BARRA DE PROGRESSO DA ROTAÇÃO ───────────────────────────────── */
         #progresso-wrap {
-            flex-shrink: 0; height: 3px; width: 100%;
+            flex-shrink: 0; height: 4px; width: 100%;
             background-color: #162038;
         }
         #progresso {
@@ -40,267 +39,168 @@
 
         /* ── CABEÇALHO SUPERIOR INSTITUCIONAL ────────────────────────────── */
         #top-bar {
-            flex-shrink: 0; height: 74px; padding: 0 28px;
+            flex-shrink: 0; height: 74px; padding: 0 32px;
             background: linear-gradient(90deg, #0d1526 0%, var(--bg-superficie) 50%, #0d1526 100%);
             border-bottom: 2px solid var(--firjan-azul);
             display: flex; justify-content: space-between; align-items: center;
             gap: 20px;
         }
-        .top-left {
-            display: flex; align-items: center; gap: 18px;
-        }
+        .top-left { display: flex; align-items: center; gap: 18px; }
         .ondas-firjan {
             width: 50px; height: 40px; flex-shrink: 0;
             color: var(--firjan-azul-destaque);
-            filter: drop-shadow(0 2px 10px rgba(59, 130, 255, 0.4));
         }
-        .divisor-header {
-            width: 1.5px; height: 38px;
-            background-color: var(--borda-sutil);
-        }
-        .titulo-bloco {
-            display: flex; flex-direction: column; gap: 2px;
-        }
+        .divisor-header { width: 1.5px; height: 38px; background-color: var(--borda-sutil); }
         .top-title {
-            font-size: 21px; font-weight: 800; letter-spacing: 0.5px;
+            font-size: 22px; font-weight: 800; letter-spacing: 0.6px;
             color: #ffffff; text-transform: uppercase; line-height: 1.1;
         }
         .top-subtitle {
-            font-size: 13.5px; font-weight: 500;
-            color: var(--texto-secundario);
+            font-size: 14.5px; font-weight: 500; color: var(--texto-secundario);
         }
-        .top-right {
-            display: flex; align-items: center; gap: 14px;
-        }
-        .tag-gerencia {
-            background-color: rgba(0, 51, 160, 0.35);
-            border: 1px solid rgba(139, 178, 255, 0.35);
+        .top-right { display: flex; align-items: center; gap: 14px; }
+        .tag-status {
+            background-color: rgba(0, 51, 160, 0.45);
+            border: 1px solid rgba(158, 192, 255, 0.45);
             color: var(--firjan-azul-claro);
-            padding: 6px 14px; border-radius: 7px;
-            font-size: 13.5px; font-weight: 700;
-            letter-spacing: 0.4px; text-transform: uppercase;
-            white-space: nowrap;
+            padding: 7px 16px; border-radius: 8px;
+            font-size: 14.5px; font-weight: 800; letter-spacing: 0.5px;
+            text-transform: uppercase; white-space: nowrap;
         }
         .data-box {
             background-color: var(--bg-cartao);
             border: 1px solid var(--borda-sutil);
-            padding: 7px 16px; border-radius: 7px;
-            font-weight: 700; font-size: 15.5px;
-            color: var(--texto-principal);
+            padding: 7px 16px; border-radius: 8px;
+            font-weight: 700; font-size: 16px; color: #ffffff;
             white-space: nowrap;
         }
 
-        /* ── ÁREA CENTRAL MULTIPAINEL COM TRANSIÇÃO CLEAN ────────────────── */
+        /* ── ÁREA CENTRAL DE SLIDES ──────────────────────────────────────── */
         #painel-container {
             flex: 1 1 0; min-height: 0;
             position: relative; width: 100%;
             background: radial-gradient(circle at top right, rgba(0, 51, 160, 0.20) 0%, var(--bg-fundo) 65%);
             overflow: hidden;
         }
-
         .slide-item {
             position: absolute; top: 0; left: 0;
             width: 100%; height: 100%;
-            padding: 16px 28px;
+            padding: 18px 32px 20px;
+            display: flex; flex-direction: column; gap: 16px;
             transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
                         transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
             will-change: opacity, transform;
         }
         .frame-oculto {
-            opacity: 0;
-            transform: translateY(10px) scale(0.994);
-            pointer-events: none;
-            z-index: 1;
+            opacity: 0; transform: translateY(10px) scale(0.994);
+            pointer-events: none; z-index: 1;
         }
         .frame-visivel {
-            opacity: 1;
-            transform: translateY(0) scale(1);
-            pointer-events: auto;
-            z-index: 2;
+            opacity: 1; transform: translateY(0) scale(1);
+            pointer-events: auto; z-index: 2;
         }
 
-        /* ── ESTILOS COMPARTILHADOS DOS PAINÉIS ──────────────────────────── */
-        .painel-flex-col {
-            display: flex; flex-direction: column;
-            gap: 13px; height: 100%; width: 100%;
-        }
-        .kpi-grid-4 {
-            display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
-        }
-        .kpi-card {
-            background-color: var(--bg-superficie);
-            border: 1.5px solid var(--borda-sutil);
-            border-radius: 10px; padding: 12px 18px;
-            display: flex; flex-direction: column; justify-content: center;
-        }
-        .kpi-card.borda-azul  { border-left: 5px solid var(--firjan-azul-destaque); }
-        .kpi-card.borda-verde { border-left: 5px solid #22c55e; }
-        .kpi-card.borda-ambar { border-left: 5px solid #f59e0b; }
-        .kpi-card.borda-ciano { border-left: 5px solid #38bdf8; }
-
-        .kpi-titulo {
-            font-size: 12.5px; font-weight: 700; text-transform: uppercase;
-            letter-spacing: 0.5px; color: var(--texto-secundario);
-        }
-        .kpi-numero {
-            font-size: 34px; font-weight: 800; color: #ffffff;
-            line-height: 1.12; margin: 4px 0 2px;
-            font-variant-numeric: tabular-nums;
-        }
-        .kpi-sub {
-            font-size: 13.5px; font-weight: 600; color: var(--firjan-azul-claro);
-        }
-
-        .corpo-grid-2 {
-            flex: 1 1 0; min-height: 0;
-            display: grid; grid-template-columns: 1.45fr 1fr; gap: 16px;
-        }
-        .box-painel {
-            background-color: var(--bg-superficie);
-            border: 1.5px solid var(--borda-sutil);
-            border-radius: 10px; padding: 14px 18px;
-            display: flex; flex-direction: column; min-height: 0;
-        }
-        .box-topo {
+        /* CABEÇALHO INTERNO DE CADA VISÃO */
+        .visao-header {
+            flex-shrink: 0;
             display: flex; justify-content: space-between; align-items: center;
-            padding-bottom: 9px; margin-bottom: 10px;
-            border-bottom: 1px solid var(--borda-sutil); gap: 10px;
+            padding: 8px 18px;
+            background-color: rgba(16, 24, 43, 0.9);
+            border: 1px solid var(--borda-sutil);
+            border-left: 6px solid var(--firjan-azul-destaque);
+            border-radius: 10px;
+            gap: 16px;
         }
-        .box-topo h2 {
-            font-size: 15.5px; font-weight: 800; text-transform: uppercase;
-            letter-spacing: 0.4px; color: #ffffff;
+        .visao-header.verde { border-left-color: #22c55e; }
+        .visao-header.ambar { border-left-color: #f59e0b; }
+
+        .visao-titulo {
+            font-size: 21px; font-weight: 800; letter-spacing: 0.5px;
+            color: #ffffff; text-transform: uppercase;
         }
-        .legenda-mensal {
-            display: flex; align-items: center; gap: 14px;
-            font-size: 12.5px; font-weight: 600; color: var(--texto-secundario);
+        .visao-meta {
+            display: flex; align-items: center; gap: 12px;
             white-space: nowrap;
         }
-        .dot-leg {
-            display: inline-block; width: 10px; height: 10px;
-            border-radius: 3px; margin-right: 5px;
+        .visao-atualizacao {
+            font-size: 14px; font-weight: 600; color: var(--texto-secundario);
         }
-
-        /* Gráfico mensal de barras agrupadas */
-        .chart-mensal-grid {
-            flex: 1; display: grid;
-            grid-template-columns: repeat(var(--cols-mes, 12), 1fr);
-            gap: 6px; align-items: end; padding-top: 16px;
-            min-height: 0;
-        }
-        .mes-col {
-            height: 100%; display: flex; flex-direction: column;
-            justify-content: flex-end; align-items: center; gap: 5px;
-            min-width: 0;
-        }
-        .mes-valor-mi {
-            font-size: 11px; font-weight: 700; color: var(--firjan-azul-claro);
-            font-variant-numeric: tabular-nums; white-space: nowrap;
-        }
-        .barras-par {
-            flex: 1; width: 100%; display: flex; align-items: flex-end;
-            justify-content: center; gap: 3px;
-            border-bottom: 1px solid var(--borda-sutil); padding-bottom: 4px;
-            min-height: 0;
-        }
-        .barra-m {
-            width: 44%; max-width: 18px; border-radius: 4px 4px 0 0;
-            position: relative; display: flex; justify-content: center;
-            transition: height 0.5s ease;
-        }
-        .barra-m span {
-            position: absolute; top: -16px; font-size: 10.5px;
-            font-weight: 800; font-variant-numeric: tabular-nums;
-            white-space: nowrap;
-        }
-        .barra-entrada { background: linear-gradient(180deg, #3b82ff 0%, #0033A0 100%); }
-        .barra-entrada span { color: #9ec0ff; }
-        .barra-expirado { background: linear-gradient(180deg, #f59e0b 0%, #b45309 100%); }
-        .barra-expirado span { color: #fcd34d; }
-        .mes-label {
-            font-size: 11.5px; font-weight: 700; color: #ffffff;
-            text-transform: uppercase; white-space: nowrap;
-        }
-
-        /* Coluna direita */
-        .stack-direita {
-            display: flex; flex-direction: column; gap: 13px; min-height: 0;
-        }
-        .lista-barras {
-            display: flex; flex-direction: column; justify-content: center;
-            gap: 8px; flex: 1;
-        }
-        .linha-barra { display: flex; flex-direction: column; gap: 3px; }
-        .linha-topo {
-            display: flex; justify-content: space-between; align-items: baseline;
-            font-size: 14px; gap: 8px;
-        }
-        .linha-nome {
-            font-weight: 700; color: #ffffff;
-            overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-        }
-        .linha-val {
-            font-weight: 800; color: var(--firjan-azul-claro);
-            font-variant-numeric: tabular-nums; white-space: nowrap;
-        }
-        .linha-val small { font-weight: 600; color: var(--texto-secundario); margin-left: 4px; }
-        .trilho-barra {
-            height: 9px; width: 100%; background-color: #090e1a;
-            border-radius: 999px; overflow: hidden; border: 1px solid var(--borda-sutil);
-        }
-        .fill-barra {
-            height: 100%;
-            background: linear-gradient(90deg, var(--firjan-azul), var(--firjan-azul-destaque));
-            border-radius: 999px;
-        }
-
-        /* Cards de licitações em aberto no Painel 2 */
-        .lista-abertas {
-            display: flex; flex-direction: column; gap: 7px;
-            flex: 1; justify-content: center; overflow: hidden;
-        }
-        .card-aberta {
+        .visao-badge {
+            font-size: 14px; font-weight: 800; color: var(--firjan-azul-claro);
             background-color: var(--bg-cartao);
             border: 1px solid var(--borda-sutil);
-            border-left: 4px solid #22c55e;
-            border-radius: 7px; padding: 8px 12px;
-            display: flex; flex-direction: column; gap: 2px;
+            padding: 4px 12px; border-radius: 999px;
         }
-        .card-aberta-topo {
-            display: flex; justify-content: space-between; align-items: center;
-            font-size: 12px; font-weight: 800; color: var(--firjan-azul-claro);
+
+        /* GRADE DE GRANDES NÚMEROS (OTIMIZADA PARA 4–6 METROS) */
+        .kpis-grid {
+            flex: 1 1 0; min-height: 0;
+            display: grid;
+            grid-template-columns: repeat(var(--cols, 4), 1fr);
+            gap: 20px;
         }
-        .card-aberta-prazo {
-            color: #4ade80; font-variant-numeric: tabular-nums;
+        .kpi-card {
+            background: linear-gradient(160deg, var(--bg-superficie) 0%, var(--bg-cartao) 100%);
+            border: 1.5px solid var(--borda-sutil);
+            border-top: 5px solid var(--firjan-azul-destaque);
+            border-radius: 14px;
+            padding: 20px 24px;
+            display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+            text-align: center;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
         }
-        .card-aberta-obj {
-            font-size: 13px; font-weight: 500; color: var(--texto-principal);
-            line-height: 1.28;
-            display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
-            overflow: hidden;
+        .kpi-card.destaque-azul {
+            background: linear-gradient(160deg, #002b87 0%, #0033A0 100%);
+            border-color: rgba(158, 192, 255, 0.45);
+            border-top-color: #9ec0ff;
+        }
+        .kpi-valor {
+            font-size: clamp(46px, 4.2vw, 68px);
+            font-weight: 800;
+            color: #ffffff;
+            line-height: 1.05;
+            letter-spacing: -0.5px;
+            font-variant-numeric: tabular-nums;
+            margin-bottom: 10px;
+        }
+        .kpi-label {
+            font-size: clamp(16px, 1.35vw, 21px);
+            font-weight: 800;
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            line-height: 1.2;
+        }
+        .kpi-detalhe {
+            font-size: 14.5px;
+            font-weight: 600;
+            color: var(--firjan-azul-claro);
+            margin-top: 6px;
         }
 
         /* ── BARRA DE NOTÍCIAS ───────────────────────────────────────────── */
         #news-bar {
-            flex-shrink: 0; height: 72px; background-color: #070b14;
+            flex-shrink: 0; height: 74px; background-color: #070b14;
             color: var(--texto-principal); display: flex; align-items: center;
             overflow: hidden; border-top: 2px solid var(--firjan-azul); position: relative;
         }
         #news-label {
             background-color: var(--firjan-azul); color: #ffffff; font-weight: 800;
-            padding: 0 24px; height: 100%; display: flex; align-items: center;
+            padding: 0 26px; height: 100%; display: flex; align-items: center;
             position: absolute; left: 0; z-index: 10;
-            text-transform: uppercase; font-size: 21px; letter-spacing: 0.6px;
+            text-transform: uppercase; font-size: 22px; letter-spacing: 0.6px;
         }
         #news-ticker-container {
-            flex-grow: 1; overflow: hidden; padding-left: 185px; white-space: nowrap;
+            flex-grow: 1; overflow: hidden; padding-left: 195px; white-space: nowrap;
         }
         #news-ticker {
             display: inline-block; white-space: nowrap;
             animation: tickerScroll 180s linear infinite;
-            font-size: 24px; font-weight: 600;
+            font-size: 25px; font-weight: 600;
             will-change: transform; transform: translateZ(0);
         }
-        .news-item { margin-right: 70px; }
+        .news-item { margin-right: 75px; }
         .news-item::before { content: "•"; color: var(--firjan-azul-claro); margin-right: 18px; }
         @keyframes tickerScroll {
             0%   { transform: translateX(100vw); }
@@ -326,139 +226,18 @@
                 <path d="M6 70C34 70 52 58 82 58C96 58 106 61 114 64V77C106 74 96 71 82 71C52 71 34 83 6 83V70Z" fill="currentColor"/>
             </svg>
             <div class="divisor-header"></div>
-            <div class="titulo-bloco">
-                <div class="top-title">PAINEL DE GESTÃO À VISTA PGEN</div>
-                <div class="top-subtitle">Gerência de Projetos de Petróleo, Gás, Energias e Naval</div>
+            <div>
+                <div class="top-title">Gestão à Vista PGEN</div>
+                <div class="top-subtitle">Petróleo, Gás, Energias e Naval</div>
             </div>
         </div>
         <div class="top-right">
-            <span class="tag-gerencia">Inteligência Setorial • RJ</span>
+            <span class="tag-status" id="tag-status">Carregando...</span>
             <span class="data-box" id="data-tv">--/--/----</span>
         </div>
     </header>
 
-    <main id="painel-container">
-
-        <!-- PAINEL 1: CONTRATOS PETROBRAS (CONDENSADO RJ) -->
-        <section class="slide-item frame-visivel" id="painel-contratos-rj">
-            <div class="painel-flex-col">
-                <div class="kpi-grid-4">
-                    <div class="kpi-card borda-azul">
-                        <div class="kpi-titulo">Fechado no Ano (RJ)</div>
-                        <div class="kpi-numero" id="kpi-fechado-valor">—</div>
-                        <div class="kpi-sub" id="kpi-fechado-qtd">— contratos no ano</div>
-                    </div>
-                    <div class="kpi-card borda-ciano">
-                        <div class="kpi-titulo">Participação RJ</div>
-                        <div class="kpi-numero" id="kpi-share-rj">—</div>
-                        <div class="kpi-sub" id="kpi-share-detalhe">Recorte estadual</div>
-                    </div>
-                    <div class="kpi-card borda-verde">
-                        <div class="kpi-titulo">Entradas no Mês (RJ)</div>
-                        <div class="kpi-numero" id="kpi-entradas-qtd">—</div>
-                        <div class="kpi-sub" id="kpi-entradas-val">—</div>
-                    </div>
-                    <div class="kpi-card borda-ambar">
-                        <div class="kpi-titulo">Expirados no Mês (RJ)</div>
-                        <div class="kpi-numero" id="kpi-expirados-qtd">—</div>
-                        <div class="kpi-sub" id="kpi-expirados-val">—</div>
-                    </div>
-                </div>
-
-                <div class="corpo-grid-2">
-                    <div class="box-painel">
-                        <div class="box-topo">
-                            <h2>Fluxo Mensal RJ — Entradas, Expirados &amp; Volume Fechado</h2>
-                            <div class="legenda-mensal">
-                                <span><i class="dot-leg" style="background:#3b82ff;"></i>Entraram</span>
-                                <span><i class="dot-leg" style="background:#f59e0b;"></i>Expiraram</span>
-                                <span style="color:var(--firjan-azul-claro);">Topo: R$ mi fechados</span>
-                            </div>
-                        </div>
-                        <div class="chart-mensal-grid" id="chart-mensal-rj"></div>
-                    </div>
-
-                    <div class="stack-direita">
-                        <div class="box-painel" style="flex: 1.15;">
-                            <div class="box-topo">
-                                <h2>Polos &amp; Municípios RJ</h2>
-                                <span style="font-size:12.5px; color:var(--texto-secundario);">Recorte RJ</span>
-                            </div>
-                            <div class="lista-barras" id="lista-polos-rj"></div>
-                        </div>
-
-                        <div class="box-painel" style="flex: 1;">
-                            <div class="box-topo">
-                                <h2>Principais Frentes no RJ</h2>
-                                <span style="font-size:12.5px; color:var(--texto-secundario);">Por escopo</span>
-                            </div>
-                            <div class="lista-barras" id="lista-frentes-rj"></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- PAINEL 2: LICITAÇÕES PÚBLICAS -->
-        <section class="slide-item frame-oculto" id="painel-licitacoes">
-            <div class="painel-flex-col">
-                <div class="kpi-grid-4">
-                    <div class="kpi-card borda-azul">
-                        <div class="kpi-titulo">Total de Licitações</div>
-                        <div class="kpi-numero" id="lic-kpi-total">—</div>
-                        <div class="kpi-sub" id="lic-kpi-abrang">Nacional &amp; Internacional</div>
-                    </div>
-                    <div class="kpi-card borda-verde">
-                        <div class="kpi-titulo">Em Aberto (Prazo Vigente)</div>
-                        <div class="kpi-numero" id="lic-kpi-abertas">—</div>
-                        <div class="kpi-sub" id="lic-kpi-rj-abertas">— com menção ao RJ</div>
-                    </div>
-                    <div class="kpi-card borda-ambar">
-                        <div class="kpi-titulo">Prazo Encerrado</div>
-                        <div class="kpi-numero" id="lic-kpi-encerradas">—</div>
-                        <div class="kpi-sub">Histórico até a data fim</div>
-                    </div>
-                    <div class="kpi-card borda-ciano">
-                        <div class="kpi-titulo">Menções ao RJ</div>
-                        <div class="kpi-numero" id="lic-kpi-rj">—</div>
-                        <div class="kpi-sub">Polos, unidades &amp; escopo RJ</div>
-                    </div>
-                </div>
-
-                <div class="corpo-grid-2">
-                    <div class="box-painel">
-                        <div class="box-topo">
-                            <h2>Licitações por Período (MesAno)</h2>
-                            <div class="legenda-mensal">
-                                <span><i class="dot-leg" style="background:#3b82ff;"></i>Total / Encerradas</span>
-                                <span><i class="dot-leg" style="background:#f59e0b;"></i>Em aberto no mês</span>
-                            </div>
-                        </div>
-                        <div class="chart-mensal-grid" id="chart-licitacoes-mes"></div>
-                    </div>
-
-                    <div class="stack-direita">
-                        <div class="box-painel" style="flex: 1;">
-                            <div class="box-topo">
-                                <h2>Por Empresa</h2>
-                                <span style="font-size:12.5px; color:var(--texto-secundario);">Volume na base</span>
-                            </div>
-                            <div class="lista-barras" id="lista-lic-empresas"></div>
-                        </div>
-
-                        <div class="box-painel" style="flex: 1.15;">
-                            <div class="box-topo">
-                                <h2>Destaques com Prazo Vigente</h2>
-                                <span style="font-size:12.5px; color:var(--texto-secundario);">Próximos encerramentos</span>
-                            </div>
-                            <div class="lista-abertas" id="lista-lic-destaques"></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-    </main>
+    <main id="painel-container"></main>
 
     <div id="news-bar">
         <div id="news-label">Óleo &amp; Gás</div>
@@ -477,22 +256,33 @@
     </div>
 
     <script>
-        const ARQUIVO_CONTRATOS  = './contratos_petrobras.json';
-        const ARQUIVO_LICITACOES = './licitacoes_publicas.json';
-        const TEMPO_TROCA_MS     = 60000;
-        const slides             = Array.from(document.querySelectorAll('.slide-item'));
-        let indiceAtual          = 0;
+        // ══════════════════════════════════════════════════════════════════
+        // 1. LISTA DE ARQUIVOS JSON DAS VISÕES
+        //    Para adicionar novas telas no futuro, basta criar o .json no
+        //    mesmo padrão de "resultados_rdo.json" e incluir o nome aqui:
+        // ══════════════════════════════════════════════════════════════════
+        const ARQUIVOS_VISOES = [
+            './resultados_rdo.json'
+            // Exemplo para adicionar novas visões depois:
+            // './contratos_rj.json',
+            // './licitacoes_rj.json'
+        ];
 
-        function fmtInt(n) {
-            return Number(n || 0).toLocaleString('pt-BR');
+        const TEMPO_TROCA_MS = 60000;
+        let slidesAtivos     = [];
+        let indiceAtual      = 0;
+
+        function formatarValorKPI(val) {
+            if (typeof val === 'number') {
+                return val.toLocaleString('pt-BR');
+            }
+            return val ?? '—';
         }
 
-        /* ── DATA POR EXTENSO ────────────────────────────────────────────── */
         function atualizarData() {
             const el = document.getElementById('data-tv');
             if (!el) return;
-            const agora = new Date();
-            const formatada = agora.toLocaleDateString('pt-BR', {
+            const formatada = new Date().toLocaleDateString('pt-BR', {
                 timeZone: 'America/Sao_Paulo',
                 weekday: 'long',
                 day: '2-digit',
@@ -502,162 +292,71 @@
             el.textContent = formatada.charAt(0).toUpperCase() + formatada.slice(1);
         }
 
-        /* ── PAINEL 1: CONTRATOS PETROBRAS (RJ) ──────────────────────────── */
-        async function carregarContratosPetrobrasRJ() {
-            try {
-                const resp = await fetch(`${ARQUIVO_CONTRATOS}?_=${Date.now()}`, { cache: 'no-store' });
-                if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-                const d = await resp.json();
+        async function carregarTodasVisoes() {
+            const container = document.getElementById('painel-container');
+            const tagStatus = document.getElementById('tag-status');
+            const visoesCarregadas = [];
 
-                const k = d.kpis_rj || {};
-                document.getElementById('kpi-fechado-valor').textContent = k.fechado_ano_valor || '—';
-                document.getElementById('kpi-fechado-qtd').textContent   = `${fmtInt(k.fechado_ano_qtd)} contratos no ano`;
-                document.getElementById('kpi-share-rj').textContent      = k.share_rj_nacional || '—';
-                document.getElementById('kpi-share-detalhe').textContent = k.share_rj_detalhe || 'Recorte estadual';
-                document.getElementById('kpi-entradas-qtd').textContent  = k.entradas_mes_atual || '—';
-                document.getElementById('kpi-entradas-val').textContent  = k.entradas_mes_valor || '';
-                document.getElementById('kpi-expirados-qtd').textContent = k.expirados_mes_atual || '—';
-                document.getElementById('kpi-expirados-val').textContent = k.expirados_mes_valor || '';
+            for (const caminho of ARQUIVOS_VISOES) {
+                try {
+                    const resp = await fetch(`${caminho}?_=${Date.now()}`, { cache: 'no-store' });
+                    if (!resp.ok) throw new Error(`HTTP ${resp.status} em ${caminho}`);
+                    const dados = await resp.json();
+                    visoesCarregadas.push(dados);
+                } catch (err) {
+                    console.warn('Falha ao ler visão JSON:', caminho, err);
+                }
+            }
 
-                const meses = Array.isArray(d.fluxo_mensal_rj) ? d.fluxo_mensal_rj : [];
-                const chartEl = document.getElementById('chart-mensal-rj');
-                chartEl.style.setProperty('--cols-mes', meses.length || 12);
-                const maxQtd = Math.max(1, ...meses.flatMap(m => [Number(m.entradas_qtd) || 0, Number(m.expirados_qtd) || 0]));
+            if (visoesCarregadas.length === 0) {
+                tagStatus.textContent = 'Erro ao ler JSON';
+                container.innerHTML = `
+                    <section class="slide-item frame-visivel">
+                        <div class="visao-header ambar">
+                            <div class="visao-titulo">Nenhum arquivo JSON encontrado</div>
+                        </div>
+                    </section>
+                `;
+                return;
+            }
 
-                chartEl.innerHTML = meses.map(m => {
-                    const ent = Number(m.entradas_qtd) || 0;
-                    const exp = Number(m.expirados_qtd) || 0;
-                    const hEnt = Math.max(6, Math.round((ent / maxQtd) * 82));
-                    const hExp = Math.max(6, Math.round((exp / maxQtd) * 82));
-                    const valMi = m.valor_fechado_mi != null
-                        ? `${Number(m.valor_fechado_mi).toLocaleString('pt-BR', { maximumFractionDigits: 1 })}M`
-                        : '';
+            container.innerHTML = visoesCarregadas.map((v, idx) => {
+                const visivelClass = idx === 0 ? 'frame-visivel' : 'frame-oculto';
+                const cols         = Number(v.colunas) || (v.kpis && v.kpis.length <= 6 ? 3 : 4);
+                const corHeader    = v.cor_destaque === 'verde' ? 'verde' : (v.cor_destaque === 'ambar' ? 'ambar' : '');
+                const kpisHtml     = (v.kpis || []).map((k, kIdx) => {
+                    const destaqueClass = k.destaque ? 'destaque-azul' : '';
                     return `
-                        <div class="mes-col">
-                            <div class="mes-valor-mi">${valMi}</div>
-                            <div class="barras-par">
-                                <div class="barra-m barra-entrada" style="height:${hEnt}%;"><span>${ent}</span></div>
-                                <div class="barra-m barra-expirado" style="height:${hExp}%;"><span>${exp}</span></div>
-                            </div>
-                            <div class="mes-label">${m.mes || ''}</div>
+                        <div class="kpi-card ${destaqueClass}">
+                            <div class="kpi-valor">${formatarValorKPI(k.valor)}</div>
+                            <div class="kpi-label">${k.label || ''}</div>
+                            ${k.detalhe ? `<div class="kpi-detalhe">${k.detalhe}</div>` : ''}
                         </div>
                     `;
                 }).join('');
 
-                const polos = Array.isArray(d.polos_rj) ? d.polos_rj.slice(0, 5) : [];
-                document.getElementById('lista-polos-rj').innerHTML = polos.map(p => `
-                    <div class="linha-barra">
-                        <div class="linha-topo">
-                            <span class="linha-nome" title="${p.nome}">${p.nome}</span>
-                            <span class="linha-val">${p.valor_texto} <small>(${fmtInt(p.qtd)})</small></span>
+                return `
+                    <section class="slide-item ${visivelClass}">
+                        <div class="visao-header ${corHeader}">
+                            <div class="visao-titulo">${v.titulo_visao || `Visão ${idx + 1}`}</div>
+                            <div class="visao-meta">
+                                ${v.ultima_atualizacao ? `<span class="visao-atualizacao">Atualizado: ${v.ultima_atualizacao}</span>` : ''}
+                                <span class="visao-badge">Visão ${idx + 1} de ${visoesCarregadas.length}</span>
+                            </div>
                         </div>
-                        <div class="trilho-barra"><div class="fill-barra" style="width:${p.pct || 0}%;"></div></div>
-                    </div>
-                `).join('');
+                        <div class="kpis-grid" style="--cols:${cols};">
+                            ${kpisHtml}
+                        </div>
+                    </section>
+                `;
+            }).join('');
 
-                const frentes = Array.isArray(d.frentes_rj) ? d.frentes_rj.slice(0, 4) : [];
-                document.getElementById('lista-frentes-rj').innerHTML = frentes.map(f => `
-                    <div class="linha-barra">
-                        <div class="linha-topo">
-                            <span class="linha-nome" title="${f.nome}">${f.nome}</span>
-                            <span class="linha-val">${f.valor_texto}</span>
-                        </div>
-                        <div class="trilho-barra"><div class="fill-barra" style="width:${f.pct || 0}%;"></div></div>
-                    </div>
-                `).join('');
-            } catch (err) {
-                console.warn('Erro ao carregar contratos_petrobras.json:', err);
-            }
+            slidesAtivos = Array.from(container.querySelectorAll('.slide-item'));
+            tagStatus.textContent = visoesCarregadas.length === 1
+                ? '1 Visão Ativa'
+                : `${visoesCarregadas.length} Visões em Rotação`;
         }
 
-        /* ── PAINEL 2: LICITAÇÕES PÚBLICAS ──────────────────────────────── */
-        async function carregarLicitacoesPublicas() {
-            try {
-                const resp = await fetch(`${ARQUIVO_LICITACOES}?_=${Date.now()}`, { cache: 'no-store' });
-                if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-                const d = await resp.json();
-
-                const k = d.kpis || {};
-                document.getElementById('lic-kpi-total').textContent      = fmtInt(k.total_licitacoes);
-                document.getElementById('lic-kpi-abertas').textContent    = fmtInt(k.em_aberto_prazo);
-                document.getElementById('lic-kpi-rj-abertas').textContent = `${fmtInt(k.mencao_rj_abertas)} com menção ao RJ`;
-                document.getElementById('lic-kpi-encerradas').textContent = fmtInt(k.encerradas_prazo);
-                document.getElementById('lic-kpi-rj').textContent         = fmtInt(k.mencao_rj);
-
-                const abr = Array.isArray(d.por_abrangencia) ? d.por_abrangencia : [];
-                if (abr.length > 0) {
-                    document.getElementById('lic-kpi-abrang').textContent =
-                        abr.map(a => `${a.nome}: ${fmtInt(a.qtd)}`).join(' • ');
-                }
-
-                const serie = Array.isArray(d.serie_mensal) ? d.serie_mensal : [];
-                const chartLic = document.getElementById('chart-licitacoes-mes');
-                chartLic.style.setProperty('--cols-mes', serie.length || 12);
-                const maxTot = Math.max(1, ...serie.map(s => Number(s.total) || 0));
-
-                chartLic.innerHTML = serie.map(s => {
-                    const tot = Number(s.total) || 0;
-                    const abe = Number(s.em_aberto) || 0;
-                    const hTot = Math.max(6, Math.round((tot / maxTot) * 82));
-                    const hAbe = abe > 0 ? Math.max(6, Math.round((abe / maxTot) * 82)) : 0;
-                    return `
-                        <div class="mes-col">
-                            <div class="mes-valor-mi">${abe > 0 ? `${abe} ab.` : ''}</div>
-                            <div class="barras-par">
-                                <div class="barra-m barra-entrada" style="height:${hTot}%;"><span>${tot}</span></div>
-                                ${abe > 0 ? `<div class="barra-m barra-expirado" style="height:${hAbe}%;"><span>${abe}</span></div>` : ''}
-                            </div>
-                            <div class="mes-label">${s.periodo || ''}</div>
-                        </div>
-                    `;
-                }).join('');
-
-                // Consolida empresas com mesma grafia ignorando caixa alta/baixa
-                const mapaEmp = new Map();
-                for (const item of (Array.isArray(d.por_empresa) ? d.por_empresa : [])) {
-                    const nomeOrig = (item.nome || 'Não informado').trim();
-                    const chave = nomeOrig.toLowerCase();
-                    const atual = mapaEmp.get(chave);
-                    if (atual) {
-                        atual.qtd += Number(item.qtd) || 0;
-                    } else {
-                        mapaEmp.set(chave, { nome: nomeOrig, qtd: Number(item.qtd) || 0 });
-                    }
-                }
-                const empresasTop = Array.from(mapaEmp.values())
-                    .sort((a, b) => b.qtd - a.qtd)
-                    .slice(0, 4);
-                const maxEmp = Math.max(1, ...empresasTop.map(e => e.qtd));
-
-                document.getElementById('lista-lic-empresas').innerHTML = empresasTop.map(e => {
-                    const pct = Math.max(8, Math.round((e.qtd / maxEmp) * 100));
-                    return `
-                        <div class="linha-barra">
-                            <div class="linha-topo">
-                                <span class="linha-nome" title="${e.nome}">${e.nome}</span>
-                                <span class="linha-val">${fmtInt(e.qtd)}</span>
-                            </div>
-                            <div class="trilho-barra"><div class="fill-barra" style="width:${pct}%;"></div></div>
-                        </div>
-                    `;
-                }).join('');
-
-                const destaques = Array.isArray(d.destaques_abertos) ? d.destaques_abertos.slice(0, 3) : [];
-                document.getElementById('lista-lic-destaques').innerHTML = destaques.map(item => `
-                    <div class="card-aberta">
-                        <div class="card-aberta-topo">
-                            <span>#${item.numero || ''} • ${item.empresa || ''}</span>
-                            <span class="card-aberta-prazo">Fim: ${item.data_fim || '—'}</span>
-                        </div>
-                        <div class="card-aberta-obj">${item.objeto || ''}</div>
-                    </div>
-                `).join('');
-            } catch (err) {
-                console.warn('Erro ao carregar licitacoes_publicas.json:', err);
-            }
-        }
-
-        /* ── ROTAÇÃO ENTRE PAINÉIS COM TRANSIÇÃO CLEAN ─────────────────── */
         function iniciarBarraProgresso() {
             const barra = document.getElementById('progresso');
             barra.style.transition = 'none';
@@ -668,14 +367,14 @@
         }
 
         function proximoSlide() {
-            if (slides.length <= 1) return;
-            slides[indiceAtual].classList.replace('frame-visivel', 'frame-oculto');
-            indiceAtual = (indiceAtual + 1) % slides.length;
-            slides[indiceAtual].classList.replace('frame-oculto', 'frame-visivel');
+            if (slidesAtivos.length <= 1) return;
+            slidesAtivos[indiceAtual].classList.replace('frame-visivel', 'frame-oculto');
+            indiceAtual = (indiceAtual + 1) % slidesAtivos.length;
+            slidesAtivos[indiceAtual].classList.replace('frame-oculto', 'frame-visivel');
             iniciarBarraProgresso();
         }
 
-        /* ── NOTÍCIAS (FOCO EM PETRÓLEO + DEDUPLICAÇÃO) ──────────────────── */
+        // ── NOTÍCIAS DE ÓLEO & GÁS ────────────────────────────────────────
         const FEEDS_RSS = [
             'https://br.investing.com/rss/commodities_11.rss',
             'https://br.investing.com/rss/news_11.rss'
@@ -774,19 +473,14 @@
             });
         }
 
-        /* ── INICIALIZAÇÃO ───────────────────────────────────────────────── */
         atualizarData();
         setInterval(atualizarData, 3600000);
 
-        document.addEventListener('DOMContentLoaded', () => {
-            carregarContratosPetrobrasRJ();
-            carregarLicitacoesPublicas();
-            setInterval(() => {
-                carregarContratosPetrobrasRJ();
-                carregarLicitacoesPublicas();
-            }, 900000);
+        document.addEventListener('DOMContentLoaded', async () => {
+            await carregarTodasVisoes();
+            setInterval(carregarTodasVisoes, 900000);
 
-            if (slides.length > 1) {
+            if (slidesAtivos.length > 1) {
                 iniciarBarraProgresso();
                 setInterval(proximoSlide, TEMPO_TROCA_MS);
             }
