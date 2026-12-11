@@ -50,7 +50,7 @@
         .top-left { display: flex; align-items: center; gap: 16px; }
         .ondas-firjan {
             width: 48px; height: 38px; flex-shrink: 0;
-            color: #1e3a8a; /* Tom sobre tom discreto */
+            color: #1e3a8a;
         }
         .divisor-header { width: 1.5px; height: 32px; background-color: var(--borda-sutil); }
         .top-title {
@@ -95,7 +95,6 @@
             z-index: 2;
         }
 
-        /* Cabeçalho interno autoexplicativo de cada dashboard */
         .slide-header {
             display: flex; justify-content: space-between; align-items: baseline;
             padding-bottom: 8px; border-bottom: 1px solid var(--borda-sutil);
@@ -147,7 +146,7 @@
             letter-spacing: 0.5px; color: #ffffff; margin-bottom: 10px;
         }
 
-        /* ── PAINEL 1: ANIVERSARIANTES GGP ───────────────────────────────── */
+        /* ── PAINEL 1: ANIVERSARIANTES GGP + PRÓXIMAS FÉRIAS ────────────── */
         .banner-hoje {
             display: none;
             background: linear-gradient(120deg, rgba(0, 51, 160, 0.85), rgba(30, 58, 138, 0.6));
@@ -176,7 +175,7 @@
 
         .aniv-grid {
             flex: 1 1 0; min-height: 0;
-            display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+            display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px;
         }
         .aniv-lista {
             display: flex; flex-direction: column; gap: 9px;
@@ -198,7 +197,7 @@
         .pessoa-sub { font-size: 13px; color: var(--texto-secundario); margin-top: 2px; }
         .data-tag {
             font-size: 16px; font-weight: 800; color: var(--firjan-azul-claro);
-            font-variant-numeric: tabular-nums;
+            font-variant-numeric: tabular-nums; white-space: nowrap;
         }
         .tag-hoje {
             background: var(--ouro); color: #090e1a;
@@ -328,11 +327,11 @@
 
     <main id="painel-container">
 
-        <!-- SLIDE 1: ANIVERSARIANTES GGP -->
+        <!-- SLIDE 1: ANIVERSARIANTES GGP + PRÓXIMAS FÉRIAS -->
         <section class="slide-item frame-visivel" id="slide-aniversariantes">
             <div class="slide-header">
                 <h2 id="aniv-titulo-painel">Aniversariantes GGP • Celebrações da Equipe</h2>
-                <span id="aniv-subtitulo-mes">Mês atual e próximos aniversários</span>
+                <span id="aniv-subtitulo-mes">Mês atual, próximos aniversários e próximas férias</span>
             </div>
 
             <div class="banner-hoje" id="banner-hoje">
@@ -352,6 +351,14 @@
                 <div class="box-card">
                     <div class="box-titulo">Próximos Aniversariantes</div>
                     <div class="aniv-lista" id="lista-proximos-aniv"></div>
+                </div>
+
+                <div class="box-card">
+                    <div class="box-titulo" style="display:flex; justify-content:space-between;">
+                        <span>Próximas Férias</span>
+                        <span style="color:var(--firjan-azul-claro);" id="badge-proximas-ferias">0</span>
+                    </div>
+                    <div class="aniv-lista" id="lista-proximas-ferias"></div>
                 </div>
             </div>
         </section>
@@ -449,6 +456,7 @@
 
     <script>
         const ARQUIVO_ANIV = './aniversariantes_ggp.json';
+        const ARQUIVO_FERIAS_MES = './ferias_mes.json';
         const ARQUIVO_COMP = './compulsorio_pgen.json';
         const ARQUIVO_RDO  = './resultados_rdo.json';
         const TEMPO_TROCA_MS = 15000;
@@ -472,6 +480,13 @@
                 minimumFractionDigits: dec,
                 maximumFractionDigits: dec
             });
+        }
+
+        function fmtDataCurta(iso) {
+            if (!iso) return '—';
+            const p = String(iso).split('-');
+            if (p.length !== 3) return iso;
+            return `${p[2]}/${p[1]}`;
         }
 
         function atualizarData() {
@@ -503,7 +518,7 @@
             iniciarBarraProgresso();
         }
 
-        /* ── 1. ANIVERSARIANTES GGP ──────────────────────────────────────── */
+        /* ── 1. ANIVERSARIANTES GGP + PRÓXIMAS FÉRIAS ────────────────────── */
         function diasAteProximoAniversario(dia, mes, hoje) {
             const anoAtual = hoje.getFullYear();
             const inicioHoje = new Date(anoAtual, hoje.getMonth(), hoje.getDate());
@@ -603,6 +618,39 @@
             }
         }
 
+        async function carregarProximasFerias() {
+            try {
+                const resp = await fetch(`${ARQUIVO_FERIAS_MES}?_=${Date.now()}`, { cache: 'no-store' });
+                if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+                const dados = await resp.json();
+
+                const proxLista = Array.isArray(dados.proximas_ferias) ? dados.proximas_ferias : [];
+                document.getElementById('badge-proximas-ferias').textContent = `${proxLista.length}`;
+
+                const el = document.getElementById('lista-proximas-ferias');
+                if (proxLista.length === 0) {
+                    el.innerHTML = `<div class="vazio-msg">Sem próximas férias registradas.</div>`;
+                    return;
+                }
+
+                el.innerHTML = proxLista.slice(0, 5).map(item => {
+                    const diasTxt = item.qtd_dias ? `${item.qtd_dias}d • ` : '';
+                    const gerTxt = item.gerencia ? `${item.gerencia} • ` : '';
+                    return `
+                        <div class="pessoa-card ${item.em_andamento ? 'hoje' : ''}">
+                            <div>
+                                <div class="pessoa-nome">${item.nome}</div>
+                                <div class="pessoa-sub">${gerTxt}${diasTxt}${item.em_andamento ? 'Em férias' : 'Agendado'}</div>
+                            </div>
+                            <div class="data-tag">${fmtDataCurta(item.proxima_inicio)} – ${fmtDataCurta(item.proxima_termino)}</div>
+                        </div>
+                    `;
+                }).join('');
+            } catch (err) {
+                console.warn('Erro ao carregar ferias_mes.json:', err);
+            }
+        }
+
         /* ── 2. COMPULSÓRIO PGEN ─────────────────────────────────────────── */
         function renderizarGraficoLinha(serie) {
             const wrap = document.getElementById('grafico-linha-pct');
@@ -671,7 +719,6 @@
                 const serie = Array.isArray(d.serie_anual) ? d.serie_anual : [];
                 renderizarGraficoLinha(serie);
 
-                // Variação anual
                 const pillEl = document.getElementById('pgen-pill-var');
                 if (serie.length >= 2) {
                     const ult = serie[serie.length - 1];
@@ -681,7 +728,6 @@
                     pillEl.textContent = `${sinal}${fmtPt(varPct, 1)}% vs. ${ant.ano}`;
                 }
 
-                // Top 3 CNAEs
                 const top3 = Array.isArray(d.top_cnaes) ? d.top_cnaes.slice(0, 3) : [];
                 document.getElementById('pgen-top3-lista').innerHTML = top3.map(c => `
                     <div class="cnae-item">
@@ -695,7 +741,6 @@
                     </div>
                 `).join('');
 
-                // SENAI vs SESI
                 const senaiPct = Number(r.senai_pct ?? 40);
                 const sesiPct  = Number(r.sesi_pct ?? 60);
                 document.getElementById('pgen-leg-senai').textContent =
@@ -731,7 +776,6 @@
                     kpisTopo = d.kpis_destaque.slice(0, 3);
                     blocos = Array.isArray(d.blocos) ? d.blocos.slice(0, 2) : [];
                 } else if (Array.isArray(d.kpis) && d.kpis.length > 0) {
-                    // Compatibilidade automática com formato plano de 8 KPIs
                     const mapa = Object.fromEntries(d.kpis.map(k => [k.label.toLowerCase(), k]));
                     const opp = mapa['oportunidades'] || d.kpis[1] || d.kpis[0];
                     const emp = mapa['empresas presentes'] || d.kpis[2] || d.kpis[1];
@@ -868,6 +912,7 @@
         /* ── INICIALIZAÇÃO ───────────────────────────────────────────────── */
         function atualizarTodosDados() {
             carregarAniversariantes();
+            carregarProximasFerias();
             carregarCompulsorio();
             carregarRdo();
         }
