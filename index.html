@@ -85,8 +85,8 @@
         .slide-item {
             position: absolute; top: 0; left: 0;
             width: 100%; height: 100%;
-            padding: 16px 28px;
-            display: flex; flex-direction: column; gap: 14px;
+            padding: 15px 28px;
+            display: flex; flex-direction: column; gap: 13px;
             transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
                         transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
             will-change: opacity, transform;
@@ -104,18 +104,18 @@
             z-index: 2;
         }
 
-        /* Faixa de Título Autoexplicativo de cada Dashboard */
+        /* Título autoexplicativo de cada dashboard */
         .dash-header {
             display: flex; justify-content: space-between; align-items: baseline;
             border-bottom: 1px solid var(--borda-sutil);
             padding-bottom: 8px; gap: 16px;
         }
         .dash-titulo {
-            font-size: 19px; font-weight: 800; color: #ffffff;
+            font-size: 18.5px; font-weight: 800; color: #ffffff;
             letter-spacing: 0.3px;
         }
         .dash-desc {
-            font-size: 13.5px; font-weight: 500; color: var(--firjan-azul-claro);
+            font-size: 13px; font-weight: 500; color: var(--firjan-azul-claro);
             white-space: nowrap;
         }
 
@@ -126,7 +126,7 @@
         .kpi-card {
             background-color: var(--bg-superficie);
             border: 1.5px solid var(--borda-sutil);
-            border-radius: 10px; padding: 14px 20px;
+            border-radius: 10px; padding: 13px 20px;
         }
         .kpi-card.verde { border-left: 5px solid #22c55e; }
         .kpi-card.azul  { border-left: 5px solid var(--firjan-azul-destaque); }
@@ -143,14 +143,14 @@
             font-variant-numeric: tabular-nums;
         }
         .kpi-detalhe {
-            font-size: 13.5px; font-weight: 600; color: var(--firjan-azul-claro);
+            font-size: 13px; font-weight: 600; color: var(--firjan-azul-claro);
             margin-top: 4px;
         }
 
-        /* Áreas inferiores dos dashboards */
+        /* Áreas inferiores */
         .bottom-grid-comp {
             flex: 1 1 0; min-height: 0;
-            display: grid; grid-template-columns: 1.65fr 1fr; gap: 16px;
+            display: grid; grid-template-columns: 1.6fr 1fr; gap: 16px;
         }
         .bottom-grid-rdo {
             flex: 1 1 0; min-height: 0;
@@ -159,13 +159,14 @@
         .box-card {
             background-color: var(--bg-superficie);
             border: 1.5px solid var(--borda-sutil);
-            border-radius: 10px; padding: 15px 20px;
+            border-radius: 10px; padding: 14px 20px;
             display: flex; flex-direction: column; min-height: 0;
         }
         .box-titulo {
-            font-size: 14.5px; font-weight: 800; text-transform: uppercase;
+            font-size: 14px; font-weight: 800; text-transform: uppercase;
             letter-spacing: 0.5px; color: #ffffff; margin-bottom: 10px;
             padding-bottom: 8px; border-bottom: 1px solid var(--borda-sutil);
+            display: flex; justify-content: space-between; align-items: center; gap: 8px;
         }
 
         /* Gráfico de linha SVG (Compulsório) */
@@ -177,41 +178,75 @@
             width: 100%; height: 100%; overflow: visible;
         }
 
-        /* Termômetro visual (Compulsório) */
-        .indicador-visual-box {
-            flex: 1; display: flex; flex-direction: column;
-            justify-content: center; align-items: center; gap: 18px;
-            padding: 8px 12px;
+        /* Raio-X PGEN (Variação + Top 3 CNAEs + SENAI/SESI) */
+        .pill-var {
+            font-size: 12px; font-weight: 800;
+            padding: 3px 9px; border-radius: 999px;
+            background: rgba(34, 197, 94, 0.16);
+            color: #4ade80;
+            border: 1px solid rgba(34, 197, 94, 0.35);
+            white-space: nowrap;
         }
-        .termometro-trilha {
-            width: 100%; height: 32px;
-            background-color: #090e1a;
-            border: 1.5px solid var(--borda-sutil);
+        .pill-var.negativa {
+            background: rgba(245, 158, 11, 0.16);
+            color: #fbbf24;
+            border-color: rgba(245, 158, 11, 0.35);
+        }
+        .raiox-corpo {
+            display: flex; flex-direction: column; justify-content: space-between;
+            gap: 12px; flex: 1; min-height: 0;
+        }
+        .sub-rotulo {
+            font-size: 11.5px; font-weight: 700; text-transform: uppercase;
+            color: var(--texto-secundario); letter-spacing: 0.4px;
+            margin-bottom: 6px;
+        }
+        .top3-lista {
+            display: flex; flex-direction: column; gap: 8px;
+        }
+        .top3-item { display: flex; flex-direction: column; gap: 3px; }
+        .top3-topo {
+            display: flex; justify-content: space-between; align-items: baseline;
+            font-size: 13px; gap: 8px;
+        }
+        .top3-nome {
+            color: #ffffff; font-weight: 700;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }
+        .top3-val {
+            color: var(--firjan-azul-claro); font-weight: 800;
+            font-variant-numeric: tabular-nums; white-space: nowrap;
+        }
+        .trilho-fina {
+            height: 8px; width: 100%; background-color: #090e1a;
+            border-radius: 999px; overflow: hidden; border: 1px solid var(--borda-sutil);
+        }
+        .fill-fina {
+            height: 100%;
+            background: linear-gradient(90deg, var(--firjan-azul), var(--firjan-azul-destaque));
             border-radius: 999px;
-            padding: 4px;
-            display: flex; align-items: center;
         }
-        .termometro-preenchimento {
-            height: 100%; border-radius: 999px;
-            background: linear-gradient(90deg, #0033A0 0%, #3b82ff 55%, #22c55e 100%);
-            transition: width 0.7s ease;
+        .inst-bloco {
+            display: flex; flex-direction: column; gap: 6px;
+            padding-top: 9px; border-top: 1px solid var(--borda-sutil);
         }
-        .faixas-visuais {
-            width: 100%; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+        .inst-legendas {
+            display: flex; justify-content: space-between;
+            font-size: 12px; font-weight: 700; gap: 8px;
         }
-        .faixa-bloco {
-            height: 12px; border-radius: 6px;
-            background-color: #1b2846; opacity: 0.35;
-            transition: opacity 0.4s ease, transform 0.4s ease;
+        .barra-dupla {
+            height: 11px; width: 100%; border-radius: 999px; overflow: hidden;
+            display: flex; background-color: #090e1a; border: 1px solid var(--borda-sutil);
         }
-        .faixa-bloco.ativa {
-            opacity: 1; transform: scaleY(1.15);
-            background: linear-gradient(90deg, var(--firjan-azul-destaque), #22c55e);
+        .seg-senai {
+            height: 100%;
+            background: linear-gradient(90deg, #0033A0, #3b82ff);
+            transition: width 0.6s ease;
         }
-        .legenda-visual-simples {
-            width: 100%; display: flex; justify-content: space-between;
-            font-size: 12.5px; font-weight: 700; color: var(--texto-secundario);
-            text-transform: uppercase; letter-spacing: 0.4px;
+        .seg-sesi {
+            height: 100%;
+            background: linear-gradient(90deg, #16a34a, #22c55e);
+            transition: width 0.6s ease;
         }
 
         /* Barras horizontais (Resultados RdO) */
@@ -302,8 +337,8 @@
         <!-- DASHBOARD 1: ARRECADAÇÃO COMPULSÓRIA PGEN -->
         <section class="slide-item frame-visivel" id="slide-compulsorio" data-tag="Compulsório PGEN">
             <div class="dash-header">
-                <div class="dash-titulo">Arrecadação Compulsória PGEN • Participação na Indústria (<span class="ano-ref">2025</span>)</div>
-                <div class="dash-desc">Peso dos CNAEs de Petróleo, Gás, Energias e Naval sobre o total Firjan</div>
+                <div class="dash-titulo">Compulsório PGEN • Peso na Arrecadação da Indústria (<span class="ano-ref">2025</span>)</div>
+                <div class="dash-desc">Participação dos CNAEs de Petróleo, Gás, Energias e Naval sobre o total</div>
             </div>
 
             <div class="kpi-row-3">
@@ -323,61 +358,71 @@
 
             <div class="bottom-grid-comp">
                 <div class="box-card">
-                    <div class="box-titulo">Evolução da Participação PGEN ao Longo dos Anos (%)</div>
+                    <div class="box-titulo">
+                        <span>Evolução da Participação PGEN ao Longo dos Anos (%)</span>
+                    </div>
                     <div class="linha-svg-wrap" id="grafico-linha-pct"></div>
                 </div>
 
                 <div class="box-card">
-                    <div class="box-titulo">Termômetro de Peso Setorial</div>
-                    <div class="indicador-visual-box">
-                        <div class="termometro-trilha">
-                            <div class="termometro-preenchimento" id="termometro-fill" style="width: 0%;"></div>
+                    <div class="box-titulo">
+                        <span>Raio-X do PGEN (<span class="ano-ref">2025</span>)</span>
+                        <span class="pill-var" id="pgen-pill-var">—</span>
+                    </div>
+
+                    <div class="raiox-corpo">
+                        <div>
+                            <div class="sub-rotulo">Principais CNAEs PGEN</div>
+                            <div class="top3-lista" id="pgen-top3-lista"></div>
                         </div>
-                        <div class="faixas-visuais" id="faixas-visuais">
-                            <div class="faixa-bloco"></div>
-                            <div class="faixa-bloco"></div>
-                            <div class="faixa-bloco"></div>
-                            <div class="faixa-bloco"></div>
-                        </div>
-                        <div class="legenda-visual-simples">
-                            <span>Baixo peso</span>
-                            <span>Relevante</span>
-                            <span>Peso elevado</span>
+
+                        <div class="inst-bloco">
+                            <div class="inst-legendas">
+                                <span style="color:var(--firjan-azul-claro);" id="pgen-leg-senai">SENAI • —</span>
+                                <span style="color:#4ade80;" id="pgen-leg-sesi">SESI • —</span>
+                            </div>
+                            <div class="barra-dupla">
+                                <div class="seg-senai" id="barra-pgen-senai" style="width:40%;"></div>
+                                <div class="seg-sesi" id="barra-pgen-sesi" style="width:60%;"></div>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- DASHBOARD 2: RESULTADOS RDO (REDE DE OPORTUNIDADES) -->
+        <!-- DASHBOARD 2: RESULTADOS RDO -->
         <section class="slide-item frame-oculto" id="slide-rdo" data-tag="Resultados RdO">
             <div class="dash-header">
                 <div class="dash-titulo" id="rdo-titulo">Resultados RdO • Rede de Oportunidades Óleo, Gás e Naval</div>
-                <div class="dash-desc" id="rdo-subtitulo">Consolidado de Conexões, Demandas Mapeadas e Base de Fornecedores</div>
+                <div class="dash-desc" id="rdo-subtitulo">Indicadores Consolidados do Programa</div>
             </div>
 
             <div class="kpi-row-3" id="rdo-kpis-destaque">
                 <div class="kpi-card azul">
                     <div class="kpi-label">Oportunidades Mapeadas</div>
                     <div class="kpi-valor">—</div>
+                    <div class="kpi-detalhe">Edições do programa</div>
                 </div>
                 <div class="kpi-card verde">
                     <div class="kpi-label">Empresas Presentes</div>
                     <div class="kpi-valor">—</div>
+                    <div class="kpi-detalhe">Extratos personalizados</div>
                 </div>
                 <div class="kpi-card ambar">
                     <div class="kpi-label">Nota do Programa</div>
                     <div class="kpi-valor">—</div>
+                    <div class="kpi-detalhe">Avaliação dos participantes</div>
                 </div>
             </div>
 
             <div class="bottom-grid-rdo" id="rdo-blocos-container">
                 <div class="box-card">
-                    <div class="box-titulo">Base Qualificada • Forms de Bens e Serviços</div>
+                    <div class="box-titulo"><span>Base Qualificada • Forms de Bens e Serviços</span></div>
                     <div class="rdo-lista" id="rdo-bloco-esq"></div>
                 </div>
                 <div class="box-card">
-                    <div class="box-titulo">Tração &amp; Entregas do Programa</div>
+                    <div class="box-titulo"><span>Tração &amp; Entregas do Programa</span></div>
                     <div class="rdo-lista" id="rdo-bloco-dir"></div>
                 </div>
             </div>
@@ -490,13 +535,44 @@
             `;
         }
 
-        function renderizarIndicadorVisual(pct) {
-            const clamped = Math.max(5, Math.min(100, Number(pct) || 0));
-            document.getElementById('termometro-fill').style.width = `${clamped}%`;
+        function renderizarRaioXPgen(d) {
+            const r = d.resumo_peso || {};
+            const serie = Array.isArray(d.serie_anual) ? d.serie_anual : [];
 
-            const blocos = Array.from(document.querySelectorAll('#faixas-visuais .faixa-bloco'));
-            const qtdAtivos = Math.max(1, Math.min(4, Math.ceil((clamped / 100) * 4)));
-            blocos.forEach((b, i) => b.classList.toggle('ativa', i < qtdAtivos));
+            const pillEl = document.getElementById('pgen-pill-var');
+            if (serie.length >= 2) {
+                const ult = Number(serie[serie.length - 1].pgen_mi) || 0;
+                const ant = Number(serie[serie.length - 2].pgen_mi) || 0;
+                if (ant > 0) {
+                    const varPct = ((ult - ant) / ant) * 100;
+                    const sinal = varPct >= 0 ? '+' : '';
+                    pillEl.textContent = `${sinal}${fmtPt(varPct, 1)}% vs. ${serie[serie.length - 2].ano}`;
+                    pillEl.classList.toggle('negativa', varPct < 0);
+                }
+            }
+
+            const top3 = Array.isArray(d.top_cnaes) ? d.top_cnaes.slice(0, 3) : [];
+            const maxCnae = Math.max(1, ...top3.map(c => Number(c.valor_mi) || 0));
+            document.getElementById('pgen-top3-lista').innerHTML = top3.map(c => {
+                const nomeCurto = (c.nome || '').replace(/^\d+\s*-\s*/, '');
+                const largura = Math.max(12, Math.round(((Number(c.valor_mi) || 0) / maxCnae) * 100));
+                return `
+                    <div class="top3-item">
+                        <div class="top3-topo">
+                            <span class="top3-nome" title="${c.nome}">${nomeCurto}</span>
+                            <span class="top3-val">${c.valor_texto}</span>
+                        </div>
+                        <div class="trilho-fina"><div class="fill-fina" style="width:${largura}%;"></div></div>
+                    </div>
+                `;
+            }).join('');
+
+            const senaiPct = Number(r.senai_pct ?? 0);
+            const sesiPct  = Number(r.sesi_pct ?? 0);
+            document.getElementById('pgen-leg-senai').textContent = `SENAI ${fmtPt(senaiPct, 1)}% (${r.senai_pgen_texto || '—'})`;
+            document.getElementById('pgen-leg-sesi').textContent  = `SESI ${fmtPt(sesiPct, 1)}% (${r.sesi_pgen_texto || '—'})`;
+            document.getElementById('barra-pgen-senai').style.width = `${Math.max(4, Math.min(96, senaiPct))}%`;
+            document.getElementById('barra-pgen-sesi').style.width  = `${Math.max(4, Math.min(96, sesiPct))}%`;
         }
 
         async function carregarCompulsorio() {
@@ -517,7 +593,7 @@
                 document.getElementById('kpi-pct').textContent   = `${fmtPt(pct, 1)}%`;
 
                 renderizarGraficoLinha(d.serie_anual || []);
-                renderizarIndicadorVisual(pct);
+                renderizarRaioXPgen(d);
             } catch (err) {
                 console.warn('Erro ao carregar compulsorio_pgen.json:', err);
             }
@@ -538,7 +614,6 @@
                         `Consolidado de Conexões e Base de Fornecedores • Atualizado em ${d.ultima_atualizacao}`;
                 }
 
-                // Suporta tanto o JSON hierarquizado (kpis_destaque + blocos) quanto o plano (kpis)
                 let destaques = Array.isArray(d.kpis_destaque) ? d.kpis_destaque : null;
                 let blocos    = Array.isArray(d.blocos) ? d.blocos : null;
 
@@ -582,7 +657,7 @@
                 if (blocos) {
                     document.getElementById('rdo-blocos-container').innerHTML = blocos.slice(0, 2).map(b => `
                         <div class="box-card">
-                            <div class="box-titulo">${b.titulo || ''}</div>
+                            <div class="box-titulo"><span>${b.titulo || ''}</span></div>
                             <div class="rdo-lista">
                                 ${(b.itens || []).map(it => `
                                     <div class="rdo-item">
