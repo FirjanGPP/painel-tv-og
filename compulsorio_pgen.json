@@ -1,0 +1,125 @@
+{
+  "atualizado_em": "11/12/2026",
+  "ano_referencia": 2025,
+  "resumo_peso": {
+    "arrecadacao_pgen_texto": "R$ 529,9 mi",
+    "arrecadacao_total_texto": "R$ 1,14 bi",
+    "arrecadacao_nao_pgen_texto": "R$ 607,0 mi",
+    "pct_pgen": 46.61,
+    "pct_nao_pgen": 53.39,
+    "cnaes_pgen_qtd": 33,
+    "senai_pgen_texto": "R$ 211,6 mi",
+    "sesi_pgen_texto": "R$ 318,2 mi",
+    "senai_pct": 39.9,
+    "sesi_pct": 60.1
+  },
+  "top_cnaes": [
+    {
+      "cnae": 600,
+      "nome": "600 - EXTRACAO DE PETROLEO E GAS NATURAL",
+      "valor_mi": 162.27,
+      "valor_texto": "R$ 162,3 mi",
+      "pct": 100
+    },
+    {
+      "cnae": 1921,
+      "nome": "1921 - FABRICACAO DE PRODUTOS DO REFINO DE PETROLEO",
+      "valor_mi": 143.35,
+      "valor_texto": "R$ 143,4 mi",
+      "pct": 88
+    },
+    {
+      "cnae": 910,
+      "nome": "910 - ATIVIDADES DE APOIO A EXTRACAO DE PETROLEO E GAS NATURAL",
+      "valor_mi": 84.39,
+      "valor_texto": "R$ 84,4 mi",
+      "pct": 52
+    },
+    {
+      "cnae": 3511,
+      "nome": "3511 - GERACAO DE ENERGIA ELETRICA",
+      "valor_mi": 26.71,
+      "valor_texto": "R$ 26,7 mi",
+      "pct": 16
+    },
+    {
+      "cnae": 2851,
+      "nome": "2851 - FABRICACAO DE MAQUINAS E EQUIPAMENTOS PARA A PROSPECCAO E EXTRACAO DE PETROLEO",
+      "valor_mi": 26.02,
+      "valor_texto": "R$ 26,0 mi",
+      "pct": 16
+    }
+  ],
+  "serie_anual": [
+    {
+      "ano": 2016,
+      "total_mi": 186.55,
+      "pgen_mi": 79.11,
+      "nao_pgen_mi": 107.44,
+      "pct_pgen": 42.41
+    },
+    {
+      "ano": 2017,
+      "total_mi": 841.18,
+      "pgen_mi": 368.16,
+      "nao_pgen_mi": 473.01,
+      "pct_pgen": 43.77
+    },
+    {
+      "ano": 2018,
+      "total_mi": 745.37,
+      "pgen_mi": 324.4,
+      "nao_pgen_mi": 420.97,
+      "pct_pgen": 43.52
+    },
+    {
+      "ano": 2019,
+      "total_mi": 828.18,
+      "pgen_mi": 373.47,
+      "nao_pgen_mi": 454.71,
+      "pct_pgen": 45.09
+    },
+    {
+      "ano": 2020,
+      "total_mi": 719.78,
+      "pgen_mi": 319.14,
+      "nao_pgen_mi": 400.64,
+      "pct_pgen": 44.34
+    },
+    {
+      "ano": 2021,
+      "total_mi": 789.58,
+      "pgen_mi": 344.33,
+      "nao_pgen_mi": 445.25,
+      "pct_pgen": 43.61
+    },
+    {
+      "ano": 2022,
+      "total_mi": 847.47,
+      "pgen_mi": 381.67,
+      "nao_pgen_mi": 465.8,
+      "pct_pgen": 45.04
+    },
+    {
+      "ano": 2023,
+      "total_mi": 959.57,
+      "pgen_mi": 455.66,
+      "nao_pgen_mi": 503.91,
+      "pct_pgen": 47.49
+    },
+    {
+      "ano": 2024,
+      "total_mi": 1043.61,
+      "pgen_mi": 507.57,
+      "nao_pgen_mi": 536.04,
+      "pct_pgen": 48.64
+    },
+    {
+      "ano": 2025,
+      "total_mi": 1136.83,
+      "pgen_mi": 529.87,
+      "nao_pgen_mi": 606.96,
+      "pct_pgen": 46.61
+    }
+  ]
+}
