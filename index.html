@@ -27,6 +27,16 @@
             display: flex; flex-direction: column;
         }
 
+        /* ── BARRA DE PROGRESSO DA ROTAÇÃO ───────────────────────────────── */
+        #progresso-wrap {
+            flex-shrink: 0; height: 3px; width: 100%;
+            background-color: #162038;
+        }
+        #progresso {
+            height: 100%; width: 0%;
+            background: linear-gradient(90deg, var(--firjan-azul), var(--firjan-azul-destaque));
+        }
+
         /* ── CABEÇALHO ───────────────────────────────────────────────────── */
         #top-bar {
             flex-shrink: 0; height: 70px; padding: 0 28px;
@@ -46,6 +56,16 @@
             color: #ffffff; text-transform: uppercase;
         }
         .top-subtitle { font-size: 13px; color: var(--texto-secundario); }
+        .top-right { display: flex; align-items: center; gap: 12px; }
+        .tag-painel-ativo {
+            background-color: rgba(0, 51, 160, 0.35);
+            border: 1px solid rgba(139, 178, 255, 0.35);
+            color: var(--firjan-azul-claro);
+            padding: 6px 14px; border-radius: 7px;
+            font-size: 13px; font-weight: 700;
+            letter-spacing: 0.4px; text-transform: uppercase;
+            white-space: nowrap;
+        }
         .data-box {
             background-color: var(--bg-cartao);
             border: 1px solid var(--borda-sutil);
@@ -54,12 +74,49 @@
             white-space: nowrap;
         }
 
-        /* ── ÁREA CENTRAL ────────────────────────────────────────────────── */
+        /* ── ÁREA CENTRAL MULTIPAINEL ────────────────────────────────────── */
         #painel-container {
             flex: 1 1 0; min-height: 0;
-            width: 100%; padding: 18px 28px;
+            position: relative; width: 100%;
             background: radial-gradient(circle at top right, rgba(0, 51, 160, 0.20) 0%, var(--bg-fundo) 65%);
-            display: flex; flex-direction: column; gap: 16px;
+            overflow: hidden;
+        }
+
+        .slide-item {
+            position: absolute; top: 0; left: 0;
+            width: 100%; height: 100%;
+            padding: 16px 28px;
+            display: flex; flex-direction: column; gap: 14px;
+            transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: opacity, transform;
+        }
+        .frame-oculto {
+            opacity: 0;
+            transform: translateY(10px) scale(0.994);
+            pointer-events: none;
+            z-index: 1;
+        }
+        .frame-visivel {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            pointer-events: auto;
+            z-index: 2;
+        }
+
+        /* Faixa de Título Autoexplicativo de cada Dashboard */
+        .dash-header {
+            display: flex; justify-content: space-between; align-items: baseline;
+            border-bottom: 1px solid var(--borda-sutil);
+            padding-bottom: 8px; gap: 16px;
+        }
+        .dash-titulo {
+            font-size: 19px; font-weight: 800; color: #ffffff;
+            letter-spacing: 0.3px;
+        }
+        .dash-desc {
+            font-size: 13.5px; font-weight: 500; color: var(--firjan-azul-claro);
+            white-space: nowrap;
         }
 
         /* 3 KPIs principais */
@@ -69,37 +126,49 @@
         .kpi-card {
             background-color: var(--bg-superficie);
             border: 1.5px solid var(--borda-sutil);
-            border-radius: 10px; padding: 16px 22px;
+            border-radius: 10px; padding: 14px 20px;
         }
         .kpi-card.verde { border-left: 5px solid #22c55e; }
         .kpi-card.azul  { border-left: 5px solid var(--firjan-azul-destaque); }
         .kpi-card.ciano { border-left: 5px solid #38bdf8; }
+        .kpi-card.ambar { border-left: 5px solid #f59e0b; }
 
         .kpi-label {
-            font-size: 13px; font-weight: 700; text-transform: uppercase;
+            font-size: 12.5px; font-weight: 700; text-transform: uppercase;
             letter-spacing: 0.6px; color: var(--texto-secundario);
         }
         .kpi-valor {
-            font-size: 40px; font-weight: 800; color: #ffffff;
-            margin-top: 6px; font-variant-numeric: tabular-nums;
+            font-size: 38px; font-weight: 800; color: #ffffff;
+            margin-top: 4px; line-height: 1.1;
+            font-variant-numeric: tabular-nums;
+        }
+        .kpi-detalhe {
+            font-size: 13.5px; font-weight: 600; color: var(--firjan-azul-claro);
+            margin-top: 4px;
         }
 
-        /* Área inferior: Gráfico de Linha (% ao longo dos anos) + Indicador Visual */
-        .bottom-grid {
+        /* Áreas inferiores dos dashboards */
+        .bottom-grid-comp {
             flex: 1 1 0; min-height: 0;
             display: grid; grid-template-columns: 1.65fr 1fr; gap: 16px;
+        }
+        .bottom-grid-rdo {
+            flex: 1 1 0; min-height: 0;
+            display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px;
         }
         .box-card {
             background-color: var(--bg-superficie);
             border: 1.5px solid var(--borda-sutil);
-            border-radius: 10px; padding: 16px 20px;
+            border-radius: 10px; padding: 15px 20px;
             display: flex; flex-direction: column; min-height: 0;
         }
         .box-titulo {
-            font-size: 15px; font-weight: 800; text-transform: uppercase;
+            font-size: 14.5px; font-weight: 800; text-transform: uppercase;
             letter-spacing: 0.5px; color: #ffffff; margin-bottom: 10px;
+            padding-bottom: 8px; border-bottom: 1px solid var(--borda-sutil);
         }
 
+        /* Gráfico de linha SVG (Compulsório) */
         .linha-svg-wrap {
             flex: 1; min-height: 0; width: 100%;
             display: flex; align-items: center; justify-content: center;
@@ -108,7 +177,7 @@
             width: 100%; height: 100%; overflow: visible;
         }
 
-        /* Indicador visual (sem números extras) */
+        /* Termômetro visual (Compulsório) */
         .indicador-visual-box {
             flex: 1; display: flex; flex-direction: column;
             justify-content: center; align-items: center; gap: 18px;
@@ -143,6 +212,31 @@
             width: 100%; display: flex; justify-content: space-between;
             font-size: 12.5px; font-weight: 700; color: var(--texto-secundario);
             text-transform: uppercase; letter-spacing: 0.4px;
+        }
+
+        /* Barras horizontais (Resultados RdO) */
+        .rdo-lista {
+            flex: 1; display: flex; flex-direction: column;
+            justify-content: center; gap: 14px;
+        }
+        .rdo-item { display: flex; flex-direction: column; gap: 6px; }
+        .rdo-topo {
+            display: flex; justify-content: space-between; align-items: baseline;
+            font-size: 15px;
+        }
+        .rdo-nome { font-weight: 700; color: #ffffff; }
+        .rdo-val {
+            font-size: 20px; font-weight: 800; color: var(--firjan-azul-claro);
+            font-variant-numeric: tabular-nums;
+        }
+        .rdo-trilho {
+            height: 12px; width: 100%; background-color: #090e1a;
+            border-radius: 999px; overflow: hidden; border: 1px solid var(--borda-sutil);
+        }
+        .rdo-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--firjan-azul), var(--firjan-azul-destaque));
+            border-radius: 999px;
         }
 
         /* ── BARRA DE NOTÍCIAS ───────────────────────────────────────────── */
@@ -182,6 +276,8 @@
 </head>
 <body>
 
+    <div id="progresso-wrap"><div id="progresso"></div></div>
+
     <header id="top-bar">
         <div class="top-left">
             <svg class="ondas-firjan" viewBox="0 0 120 96" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Ondas Firjan">
@@ -192,56 +288,101 @@
             <div class="divisor-header"></div>
             <div>
                 <div class="top-title">PAINEL DE GESTÃO À VISTA PGEN</div>
-                <div class="top-subtitle">Compulsório • Petróleo, Gás, Energias e Naval</div>
+                <div class="top-subtitle">Gerência de Projetos de Petróleo, Gás, Energias e Naval</div>
             </div>
         </div>
-        <span class="data-box" id="data-tv">--/--/----</span>
+        <div class="top-right">
+            <span class="tag-painel-ativo" id="tag-painel-atual">1/2 • Compulsório PGEN</span>
+            <span class="data-box" id="data-tv">--/--/----</span>
+        </div>
     </header>
 
     <main id="painel-container">
-        <!-- 1. KPIs PRINCIPAIS -->
-        <div class="kpi-row-3">
-            <div class="kpi-card verde">
-                <div class="kpi-label">Arrecadação PGEN (<span class="ano-ref">2025</span>)</div>
-                <div class="kpi-valor" id="kpi-pgen">—</div>
-            </div>
-            <div class="kpi-card azul">
-                <div class="kpi-label">Arrecadação Total (<span class="ano-ref">2025</span>)</div>
-                <div class="kpi-valor" id="kpi-total">—</div>
-            </div>
-            <div class="kpi-card ciano">
-                <div class="kpi-label">Peso do PGEN no Total</div>
-                <div class="kpi-valor" id="kpi-pct">—</div>
-            </div>
-        </div>
 
-        <!-- 2. GRÁFICO DE LINHA (% AO LONGO DOS ANOS) + INDICADOR VISUAL -->
-        <div class="bottom-grid">
-            <div class="box-card">
-                <div class="box-titulo">Participação PGEN ao Longo dos Anos (%)</div>
-                <div class="linha-svg-wrap" id="grafico-linha-pct"></div>
+        <!-- DASHBOARD 1: ARRECADAÇÃO COMPULSÓRIA PGEN -->
+        <section class="slide-item frame-visivel" id="slide-compulsorio" data-tag="Compulsório PGEN">
+            <div class="dash-header">
+                <div class="dash-titulo">Arrecadação Compulsória PGEN • Participação na Indústria (<span class="ano-ref">2025</span>)</div>
+                <div class="dash-desc">Peso dos CNAEs de Petróleo, Gás, Energias e Naval sobre o total Firjan</div>
             </div>
 
-            <div class="box-card">
-                <div class="box-titulo">Termômetro de Peso Setorial</div>
-                <div class="indicador-visual-box">
-                    <div class="termometro-trilha">
-                        <div class="termometro-preenchimento" id="termometro-fill" style="width: 0%;"></div>
-                    </div>
-                    <div class="faixas-visuais" id="faixas-visuais">
-                        <div class="faixa-bloco"></div>
-                        <div class="faixa-bloco"></div>
-                        <div class="faixa-bloco"></div>
-                        <div class="faixa-bloco"></div>
-                    </div>
-                    <div class="legenda-visual-simples">
-                        <span>Baixo peso</span>
-                        <span>Relevante</span>
-                        <span>Peso elevado</span>
+            <div class="kpi-row-3">
+                <div class="kpi-card verde">
+                    <div class="kpi-label">Arrecadação PGEN (<span class="ano-ref">2025</span>)</div>
+                    <div class="kpi-valor" id="kpi-pgen">—</div>
+                </div>
+                <div class="kpi-card azul">
+                    <div class="kpi-label">Arrecadação Total (<span class="ano-ref">2025</span>)</div>
+                    <div class="kpi-valor" id="kpi-total">—</div>
+                </div>
+                <div class="kpi-card ciano">
+                    <div class="kpi-label">Peso do PGEN no Total</div>
+                    <div class="kpi-valor" id="kpi-pct">—</div>
+                </div>
+            </div>
+
+            <div class="bottom-grid-comp">
+                <div class="box-card">
+                    <div class="box-titulo">Evolução da Participação PGEN ao Longo dos Anos (%)</div>
+                    <div class="linha-svg-wrap" id="grafico-linha-pct"></div>
+                </div>
+
+                <div class="box-card">
+                    <div class="box-titulo">Termômetro de Peso Setorial</div>
+                    <div class="indicador-visual-box">
+                        <div class="termometro-trilha">
+                            <div class="termometro-preenchimento" id="termometro-fill" style="width: 0%;"></div>
+                        </div>
+                        <div class="faixas-visuais" id="faixas-visuais">
+                            <div class="faixa-bloco"></div>
+                            <div class="faixa-bloco"></div>
+                            <div class="faixa-bloco"></div>
+                            <div class="faixa-bloco"></div>
+                        </div>
+                        <div class="legenda-visual-simples">
+                            <span>Baixo peso</span>
+                            <span>Relevante</span>
+                            <span>Peso elevado</span>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
+        </section>
+
+        <!-- DASHBOARD 2: RESULTADOS RDO (REDE DE OPORTUNIDADES) -->
+        <section class="slide-item frame-oculto" id="slide-rdo" data-tag="Resultados RdO">
+            <div class="dash-header">
+                <div class="dash-titulo" id="rdo-titulo">Resultados RdO • Rede de Oportunidades Óleo, Gás e Naval</div>
+                <div class="dash-desc" id="rdo-subtitulo">Consolidado de Conexões, Demandas Mapeadas e Base de Fornecedores</div>
+            </div>
+
+            <div class="kpi-row-3" id="rdo-kpis-destaque">
+                <div class="kpi-card azul">
+                    <div class="kpi-label">Oportunidades Mapeadas</div>
+                    <div class="kpi-valor">—</div>
+                </div>
+                <div class="kpi-card verde">
+                    <div class="kpi-label">Empresas Presentes</div>
+                    <div class="kpi-valor">—</div>
+                </div>
+                <div class="kpi-card ambar">
+                    <div class="kpi-label">Nota do Programa</div>
+                    <div class="kpi-valor">—</div>
+                </div>
+            </div>
+
+            <div class="bottom-grid-rdo" id="rdo-blocos-container">
+                <div class="box-card">
+                    <div class="box-titulo">Base Qualificada • Forms de Bens e Serviços</div>
+                    <div class="rdo-lista" id="rdo-bloco-esq"></div>
+                </div>
+                <div class="box-card">
+                    <div class="box-titulo">Tração &amp; Entregas do Programa</div>
+                    <div class="rdo-lista" id="rdo-bloco-dir"></div>
+                </div>
+            </div>
+        </section>
+
     </main>
 
     <div id="news-bar">
@@ -261,13 +402,25 @@
     </div>
 
     <script>
-        const ARQUIVO_JSON = './compulsorio_pgen.json';
+        const ARQUIVO_COMPULSORIO = './compulsorio_pgen.json';
+        const ARQUIVO_RDO         = './resultados_rdo.json';
+        const TEMPO_TROCA_MS      = 60000;
+
+        const slides    = Array.from(document.querySelectorAll('.slide-item'));
+        let indiceAtual = 0;
 
         function fmtPt(num, dec = 1) {
             return Number(num || 0).toLocaleString('pt-BR', {
                 minimumFractionDigits: dec,
                 maximumFractionDigits: dec
             });
+        }
+
+        function fmtValorRdo(v) {
+            if (typeof v === 'number') {
+                return Number.isInteger(v) ? v.toLocaleString('pt-BR') : fmtPt(v, 1);
+            }
+            return v ?? '—';
         }
 
         function atualizarData() {
@@ -280,11 +433,21 @@
             el.textContent = s.charAt(0).toUpperCase() + s.slice(1);
         }
 
+        function atualizarTagCabecalho() {
+            const tagEl = document.getElementById('tag-painel-atual');
+            const atual = slides[indiceAtual];
+            if (tagEl && atual) {
+                const nome = atual.dataset.tag || 'Indicadores';
+                tagEl.textContent = `${indiceAtual + 1}/${slides.length} • ${nome}`;
+            }
+        }
+
+        /* ── DASHBOARD 1: COMPULSÓRIO PGEN ───────────────────────────────── */
         function renderizarGraficoLinha(serie) {
             const wrap = document.getElementById('grafico-linha-pct');
             if (!Array.isArray(serie) || serie.length === 0) return;
 
-            const w = 760, h = 230;
+            const w = 760, h = 220;
             const padL = 44, padR = 20, padT = 24, padB = 34;
             const plotW = w - padL - padR;
             const plotH = h - padT - padB;
@@ -336,9 +499,9 @@
             blocos.forEach((b, i) => b.classList.toggle('ativa', i < qtdAtivos));
         }
 
-        async function carregarPainel() {
+        async function carregarCompulsorio() {
             try {
-                const resp = await fetch(`${ARQUIVO_JSON}?_=${Date.now()}`, { cache: 'no-store' });
+                const resp = await fetch(`${ARQUIVO_COMPULSORIO}?_=${Date.now()}`, { cache: 'no-store' });
                 if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
                 const d = await resp.json();
 
@@ -360,6 +523,107 @@
             }
         }
 
+        /* ── DASHBOARD 2: RESULTADOS RDO ─────────────────────────────────── */
+        async function carregarResultadosRdo() {
+            try {
+                const resp = await fetch(`${ARQUIVO_RDO}?_=${Date.now()}`, { cache: 'no-store' });
+                if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+                const d = await resp.json();
+
+                if (d.titulo_visao) {
+                    document.getElementById('rdo-titulo').textContent = d.titulo_visao;
+                }
+                if (d.ultima_atualizacao) {
+                    document.getElementById('rdo-subtitulo').textContent =
+                        `Consolidado de Conexões e Base de Fornecedores • Atualizado em ${d.ultima_atualizacao}`;
+                }
+
+                // Suporta tanto o JSON hierarquizado (kpis_destaque + blocos) quanto o plano (kpis)
+                let destaques = Array.isArray(d.kpis_destaque) ? d.kpis_destaque : null;
+                let blocos    = Array.isArray(d.blocos) ? d.blocos : null;
+
+                if (!destaques && Array.isArray(d.kpis)) {
+                    const mapa = Object.fromEntries(d.kpis.map(k => [k.label, k]));
+                    destaques = [
+                        { label: 'Oportunidades Mapeadas', valor: mapa['Oportunidades']?.valor ?? d.kpis[1]?.valor, detalhe: `Em ${mapa['Edições']?.valor ?? 30} edições realizadas`, cor: 'azul' },
+                        { label: 'Empresas Presentes', valor: mapa['Empresas Presentes']?.valor ?? d.kpis[2]?.valor, detalhe: `${mapa['Extratos Personalizados']?.valor ?? 370} extratos personalizados`, cor: 'verde' },
+                        { label: 'Nota do Programa', valor: mapa['Nota do Programa']?.valor ?? d.kpis[7]?.valor, detalhe: 'Avaliação dos participantes (0–10)', cor: 'ambar' }
+                    ];
+                    blocos = [
+                        {
+                            titulo: 'Base Qualificada • Forms de Bens e Serviços',
+                            itens: [
+                                { nome: 'Bens e Serviços Potenciais', valor: mapa['Bens e Serviços Potenciais']?.valor ?? 0, pct: 100 },
+                                { nome: 'Fornecedores Potenciais', valor: mapa['Fornecedores Potenciais']?.valor ?? 0, pct: 68 },
+                                { nome: 'Respostas ao Forms', valor: mapa['Respostas ao Forms']?.valor ?? 0, pct: 35 }
+                            ]
+                        },
+                        {
+                            titulo: 'Tração & Entregas do Programa',
+                            itens: [
+                                { nome: 'Extratos Personalizados', valor: mapa['Extratos Personalizados']?.valor ?? 0, pct: 85 },
+                                { nome: 'Edições Realizadas', valor: mapa['Edições']?.valor ?? 0, pct: 60 }
+                            ]
+                        }
+                    ];
+                }
+
+                if (destaques) {
+                    const cores = ['azul', 'verde', 'ambar'];
+                    document.getElementById('rdo-kpis-destaque').innerHTML = destaques.slice(0, 3).map((k, idx) => `
+                        <div class="kpi-card ${k.cor || cores[idx % 3]}">
+                            <div class="kpi-label">${k.label || ''}</div>
+                            <div class="kpi-valor">${fmtValorRdo(k.valor)}</div>
+                            ${k.detalhe ? `<div class="kpi-detalhe">${k.detalhe}</div>` : ''}
+                        </div>
+                    `).join('');
+                }
+
+                if (blocos) {
+                    document.getElementById('rdo-blocos-container').innerHTML = blocos.slice(0, 2).map(b => `
+                        <div class="box-card">
+                            <div class="box-titulo">${b.titulo || ''}</div>
+                            <div class="rdo-lista">
+                                ${(b.itens || []).map(it => `
+                                    <div class="rdo-item">
+                                        <div class="rdo-topo">
+                                            <span class="rdo-nome">${it.nome || ''}</span>
+                                            <span class="rdo-val">${fmtValorRdo(it.valor)}</span>
+                                        </div>
+                                        <div class="rdo-trilho">
+                                            <div class="rdo-fill" style="width:${Math.max(8, Math.min(100, Number(it.pct) || 50))}%;"></div>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    `).join('');
+                }
+            } catch (err) {
+                console.warn('Erro ao carregar resultados_rdo.json:', err);
+            }
+        }
+
+        /* ── ROTAÇÃO ENTRE OS DASHBOARDS ─────────────────────────────────── */
+        function iniciarBarraProgresso() {
+            const barra = document.getElementById('progresso');
+            barra.style.transition = 'none';
+            barra.style.width = '0%';
+            void barra.offsetWidth;
+            barra.style.transition = `width ${TEMPO_TROCA_MS}ms linear`;
+            barra.style.width = '100%';
+        }
+
+        function proximoSlide() {
+            if (slides.length <= 1) return;
+            slides[indiceAtual].classList.replace('frame-visivel', 'frame-oculto');
+            indiceAtual = (indiceAtual + 1) % slides.length;
+            slides[indiceAtual].classList.replace('frame-oculto', 'frame-visivel');
+            atualizarTagCabecalho();
+            iniciarBarraProgresso();
+        }
+
+        /* ── NOTÍCIAS DE ÓLEO & GÁS ──────────────────────────────────────── */
         const FEEDS_RSS = [
             'https://br.investing.com/rss/commodities_11.rss',
             'https://br.investing.com/rss/news_11.rss'
@@ -420,16 +684,29 @@
 
             requestAnimationFrame(() => {
                 const larguraTotal = ticker.scrollWidth + window.innerWidth;
-                ticker.style.animationDuration = `${Math.max(45, Math.round(larguraTotal / 90))}s`;
+                const duracaoSeg   = Math.max(45, Math.round(larguraTotal / 90));
+                ticker.style.animationDuration = `${duracaoSeg}s`;
             });
         }
 
+        /* ── INICIALIZAÇÃO ───────────────────────────────────────────────── */
         atualizarData();
         setInterval(atualizarData, 3600000);
 
         document.addEventListener('DOMContentLoaded', () => {
-            carregarPainel();
-            setInterval(carregarPainel, 900000);
+            carregarCompulsorio();
+            carregarResultadosRdo();
+            setInterval(() => {
+                carregarCompulsorio();
+                carregarResultadosRdo();
+            }, 900000);
+
+            atualizarTagCabecalho();
+            if (slides.length > 1) {
+                iniciarBarraProgresso();
+                setInterval(proximoSlide, TEMPO_TROCA_MS);
+            }
+
             carregarNoticiasDinamicas();
             setInterval(carregarNoticiasDinamicas, 1800000);
         });
