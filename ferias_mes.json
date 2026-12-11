@@ -1,0 +1,119 @@
+{
+  "equipe": "GGP",
+  "titulo": "Férias do Mês - GGP",
+  "mes_referencia": 12,
+  "ano_referencia": 2026,
+  "ferias_mes": [],
+  "proximas_ferias": [
+    {
+      "nome": "Priscila Lima Dos Santos Gomes",
+      "gerencia": "GRP",
+      "proxima_inicio": "2027-01-04",
+      "proxima_termino": "2027-01-24",
+      "qtd_dias": 21,
+      "em_andamento": false,
+      "periodos_futuros": [
+        {
+          "inicio": "2027-01-04",
+          "termino": "2027-01-24",
+          "qtd_dias": 21,
+          "em_andamento": false
+        }
+      ],
+      "observacoes": []
+    },
+    {
+      "nome": "Letícia Cristina Pereira Copque",
+      "gerencia": "GGP",
+      "proxima_inicio": "2027-01-04",
+      "proxima_termino": "2027-01-24",
+      "qtd_dias": 21,
+      "em_andamento": false,
+      "periodos_futuros": [
+        {
+          "inicio": "2027-01-04",
+          "termino": "2027-01-24",
+          "qtd_dias": 21,
+          "em_andamento": false
+        }
+      ],
+      "observacoes": [
+        "30 dias em Maio de 2026"
+      ]
+    },
+    {
+      "nome": "Juliana De Castro Lattari",
+      "gerencia": "GRP",
+      "proxima_inicio": "2027-01-25",
+      "proxima_termino": "2027-02-08",
+      "qtd_dias": 15,
+      "em_andamento": false,
+      "periodos_futuros": [
+        {
+          "inicio": "2027-01-25",
+          "termino": "2027-02-08",
+          "qtd_dias": 15,
+          "em_andamento": false
+        }
+      ],
+      "observacoes": [
+        "depois 18/01 - 01/02/2027"
+      ]
+    },
+    {
+      "nome": "Carolina de Moraes Ribeiro",
+      "gerencia": "GRP",
+      "proxima_inicio": "2027-02-15",
+      "proxima_termino": "2027-03-01",
+      "qtd_dias": 15,
+      "em_andamento": false,
+      "periodos_futuros": [
+        {
+          "inicio": "2027-02-15",
+          "termino": "2027-03-01",
+          "qtd_dias": 15,
+          "em_andamento": false
+        }
+      ],
+      "observacoes": [
+        "15/07/2025 a 03/08/2025 - +19 dias"
+      ]
+    },
+    {
+      "nome": "Manuella Goncalves Lopes",
+      "gerencia": "GRP",
+      "proxima_inicio": "2027-04-26",
+      "proxima_termino": "2027-05-11",
+      "qtd_dias": 16,
+      "em_andamento": false,
+      "periodos_futuros": [
+        {
+          "inicio": "2027-04-26",
+          "termino": "2027-05-11",
+          "qtd_dias": 16,
+          "em_andamento": false
+        }
+      ],
+      "observacoes": []
+    },
+    {
+      "nome": "Wilson Koji Matsumoto",
+      "gerencia": "GPP",
+      "proxima_inicio": "2027-08-01",
+      "proxima_termino": "2027-08-30",
+      "qtd_dias": 30,
+      "em_andamento": false,
+      "periodos_futuros": [
+        {
+          "inicio": "2027-08-01",
+          "termino": "2027-08-30",
+          "qtd_dias": 30,
+          "em_andamento": false
+        }
+      ],
+      "observacoes": [
+        "30 dias em Agosto de 2026"
+      ]
+    }
+  ]
+}
