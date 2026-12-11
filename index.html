@@ -6,41 +6,49 @@
     <title>Painel de Gestão à Vista PGEN — Firjan</title>
     <style>
         :root {
-            --firjan-azul: #0033A0;
-            --firjan-azul-destaque: #3b82ff;
-            --firjan-azul-claro: #8bb2ff;
-            --bg-fundo: #090e1a;
-            --bg-superficie: #10182b;
-            --bg-cartao: #152038;
-            --borda-sutil: #263659;
-            --texto-principal: #f4f7fc;
-            --texto-secundario: #b3c0d9;
+            /* Paleta institucional Firjan + superfície escura padrão TradingView */
+            --firjan-azul: #003bd1;
+            --firjan-azul-ii: #0e65e5;
+            --firjan-azul-claro: #83c7e5;
+            --firjan-cinza: #393230;
+            --firjan-cinza-ii: #9c9897;
+            --firjan-verde: #b2d465;
+            --firjan-laranja: #ec8112;
+
+            --tv-bg: #131722;
+            --tv-surface: #1e222d;
+            --tv-surface-elevada: #242936;
+            --tv-border: #2a2e39;
+            --tv-text: #d1d4dc;
+            --tv-text-muted: #787b86;
+            --branco-puro: #ffffff;
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
 
         body, html {
             height: 100vh; width: 100vw;
-            overflow: hidden; background-color: var(--bg-fundo);
-            color: var(--texto-principal);
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            background-color: var(--tv-bg);
+            color: var(--tv-text);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
             display: flex; flex-direction: column;
         }
 
         /* ── BARRA DE PROGRESSO DA ROTAÇÃO ───────────────────────────────── */
         #progresso-wrap {
             flex-shrink: 0; height: 3px; width: 100%;
-            background-color: #162038;
+            background-color: var(--tv-surface);
         }
         #progresso {
             height: 100%; width: 0%;
-            background: linear-gradient(90deg, var(--firjan-azul), var(--firjan-azul-destaque));
+            background-color: var(--firjan-azul-ii);
         }
 
-        /* ── CABEÇALHO ───────────────────────────────────────────────────── */
+        /* ── CABEÇALHO SUPERIOR INSTITUCIONAL ────────────────────────────── */
         #top-bar {
             flex-shrink: 0; height: 70px; padding: 0 28px;
-            background: linear-gradient(90deg, #0d1526 0%, var(--bg-superficie) 50%, #0d1526 100%);
+            background-color: var(--tv-surface);
             border-bottom: 2px solid var(--firjan-azul);
             display: flex; justify-content: space-between; align-items: center;
             gap: 20px;
@@ -48,29 +56,30 @@
         .top-left { display: flex; align-items: center; gap: 16px; }
         .ondas-firjan {
             width: 48px; height: 38px; flex-shrink: 0;
-            color: var(--firjan-azul-destaque);
+            color: var(--firjan-azul-ii);
         }
-        .divisor-header { width: 1.5px; height: 34px; background-color: var(--borda-sutil); }
+        .divisor-header { width: 1px; height: 34px; background-color: var(--tv-border); }
         .top-title {
-            font-size: 20px; font-weight: 800; letter-spacing: 0.5px;
-            color: #ffffff; text-transform: uppercase;
+            font-size: 20px; font-weight: 800; letter-spacing: 0.4px;
+            color: var(--branco-puro); text-transform: uppercase; line-height: 1.15;
         }
-        .top-subtitle { font-size: 13px; color: var(--texto-secundario); }
+        .top-subtitle { font-size: 13px; font-weight: 500; color: var(--tv-text-muted); }
         .top-right { display: flex; align-items: center; gap: 12px; }
         .tag-painel-ativo {
-            background-color: rgba(0, 51, 160, 0.35);
-            border: 1px solid rgba(139, 178, 255, 0.35);
-            color: var(--firjan-azul-claro);
-            padding: 6px 14px; border-radius: 7px;
-            font-size: 13px; font-weight: 700;
+            background-color: var(--firjan-azul);
+            border: 1px solid var(--firjan-azul-ii);
+            color: var(--branco-puro);
+            padding: 6px 14px; border-radius: 6px;
+            font-size: 12.5px; font-weight: 700;
             letter-spacing: 0.4px; text-transform: uppercase;
             white-space: nowrap;
         }
         .data-box {
-            background-color: var(--bg-cartao);
-            border: 1px solid var(--borda-sutil);
-            padding: 7px 16px; border-radius: 7px;
-            font-weight: 700; font-size: 15px;
+            background-color: var(--tv-bg);
+            border: 1px solid var(--tv-border);
+            padding: 7px 16px; border-radius: 6px;
+            font-weight: 700; font-size: 14.5px;
+            color: var(--tv-text);
             white-space: nowrap;
         }
 
@@ -78,15 +87,15 @@
         #painel-container {
             flex: 1 1 0; min-height: 0;
             position: relative; width: 100%;
-            background: radial-gradient(circle at top right, rgba(0, 51, 160, 0.20) 0%, var(--bg-fundo) 65%);
+            background-color: var(--tv-bg);
             overflow: hidden;
         }
 
         .slide-item {
             position: absolute; top: 0; left: 0;
             width: 100%; height: 100%;
-            padding: 15px 28px;
-            display: flex; flex-direction: column; gap: 13px;
+            padding: 16px 28px;
+            display: flex; flex-direction: column; gap: 14px;
             transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
                         transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
             will-change: opacity, transform;
@@ -104,18 +113,21 @@
             z-index: 2;
         }
 
-        /* Título autoexplicativo de cada dashboard */
+        /* Faixa de Título Autoexplicativo de cada Dashboard */
         .dash-header {
             display: flex; justify-content: space-between; align-items: baseline;
-            border-bottom: 1px solid var(--borda-sutil);
-            padding-bottom: 8px; gap: 16px;
+            background-color: var(--tv-surface);
+            border: 1px solid var(--tv-border);
+            border-left: 4px solid var(--firjan-azul);
+            border-radius: 6px;
+            padding: 9px 16px; gap: 16px;
         }
         .dash-titulo {
-            font-size: 18.5px; font-weight: 800; color: #ffffff;
+            font-size: 18px; font-weight: 800; color: var(--branco-puro);
             letter-spacing: 0.3px;
         }
         .dash-desc {
-            font-size: 13px; font-weight: 500; color: var(--firjan-azul-claro);
+            font-size: 13px; font-weight: 500; color: var(--tv-text-muted);
             white-space: nowrap;
         }
 
@@ -124,21 +136,21 @@
             display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
         }
         .kpi-card {
-            background-color: var(--bg-superficie);
-            border: 1.5px solid var(--borda-sutil);
-            border-radius: 10px; padding: 13px 20px;
+            background-color: var(--tv-surface);
+            border: 1px solid var(--tv-border);
+            border-radius: 6px; padding: 14px 20px;
         }
-        .kpi-card.verde { border-left: 5px solid #22c55e; }
-        .kpi-card.azul  { border-left: 5px solid var(--firjan-azul-destaque); }
-        .kpi-card.ciano { border-left: 5px solid #38bdf8; }
-        .kpi-card.ambar { border-left: 5px solid #f59e0b; }
+        .kpi-card.azul   { border-top: 3px solid var(--firjan-azul-ii); }
+        .kpi-card.verde  { border-top: 3px solid var(--firjan-verde); }
+        .kpi-card.ciano  { border-top: 3px solid var(--firjan-azul-claro); }
+        .kpi-card.laranja { border-top: 3px solid var(--firjan-laranja); }
 
         .kpi-label {
-            font-size: 12.5px; font-weight: 700; text-transform: uppercase;
-            letter-spacing: 0.6px; color: var(--texto-secundario);
+            font-size: 12px; font-weight: 700; text-transform: uppercase;
+            letter-spacing: 0.6px; color: var(--tv-text-muted);
         }
         .kpi-valor {
-            font-size: 38px; font-weight: 800; color: #ffffff;
+            font-size: 38px; font-weight: 800; color: var(--branco-puro);
             margin-top: 4px; line-height: 1.1;
             font-variant-numeric: tabular-nums;
         }
@@ -147,26 +159,25 @@
             margin-top: 4px;
         }
 
-        /* Áreas inferiores */
+        /* Áreas inferiores dos dashboards */
         .bottom-grid-comp {
             flex: 1 1 0; min-height: 0;
-            display: grid; grid-template-columns: 1.6fr 1fr; gap: 16px;
+            display: grid; grid-template-columns: 1.65fr 1fr; gap: 16px;
         }
         .bottom-grid-rdo {
             flex: 1 1 0; min-height: 0;
             display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px;
         }
         .box-card {
-            background-color: var(--bg-superficie);
-            border: 1.5px solid var(--borda-sutil);
-            border-radius: 10px; padding: 14px 20px;
+            background-color: var(--tv-surface);
+            border: 1px solid var(--tv-border);
+            border-radius: 6px; padding: 15px 20px;
             display: flex; flex-direction: column; min-height: 0;
         }
         .box-titulo {
             font-size: 14px; font-weight: 800; text-transform: uppercase;
-            letter-spacing: 0.5px; color: #ffffff; margin-bottom: 10px;
-            padding-bottom: 8px; border-bottom: 1px solid var(--borda-sutil);
-            display: flex; justify-content: space-between; align-items: center; gap: 8px;
+            letter-spacing: 0.5px; color: var(--branco-puro); margin-bottom: 10px;
+            padding-bottom: 8px; border-bottom: 1px solid var(--tv-border);
         }
 
         /* Gráfico de linha SVG (Compulsório) */
@@ -178,75 +189,41 @@
             width: 100%; height: 100%; overflow: visible;
         }
 
-        /* Raio-X PGEN (Variação + Top 3 CNAEs + SENAI/SESI) */
-        .pill-var {
-            font-size: 12px; font-weight: 800;
-            padding: 3px 9px; border-radius: 999px;
-            background: rgba(34, 197, 94, 0.16);
-            color: #4ade80;
-            border: 1px solid rgba(34, 197, 94, 0.35);
-            white-space: nowrap;
+        /* Bloco Raio-X PGEN */
+        .raiox-grid {
+            flex: 1; display: flex; flex-direction: column;
+            justify-content: space-between; gap: 10px; min-height: 0;
         }
-        .pill-var.negativa {
-            background: rgba(245, 158, 11, 0.16);
-            color: #fbbf24;
-            border-color: rgba(245, 158, 11, 0.35);
+        .raiox-topo-var {
+            display: flex; justify-content: space-between; align-items: center;
+            background-color: var(--tv-bg);
+            border: 1px solid var(--tv-border);
+            border-radius: 6px; padding: 8px 12px;
         }
-        .raiox-corpo {
-            display: flex; flex-direction: column; justify-content: space-between;
-            gap: 12px; flex: 1; min-height: 0;
+        .raiox-var-titulo {
+            font-size: 12px; font-weight: 700; text-transform: uppercase;
+            color: var(--tv-text-muted);
         }
-        .sub-rotulo {
+        .raiox-pill {
+            background-color: var(--firjan-azul);
+            color: var(--branco-puro);
+            font-size: 12.5px; font-weight: 800;
+            padding: 3px 10px; border-radius: 4px;
+            font-variant-numeric: tabular-nums;
+        }
+        .raiox-subtitulo {
             font-size: 11.5px; font-weight: 700; text-transform: uppercase;
-            color: var(--texto-secundario); letter-spacing: 0.4px;
-            margin-bottom: 6px;
+            letter-spacing: 0.4px; color: var(--tv-text-muted); margin-bottom: 4px;
         }
-        .top3-lista {
-            display: flex; flex-direction: column; gap: 8px;
+        .raiox-inst-barra {
+            height: 10px; width: 100%; background-color: var(--tv-bg);
+            border: 1px solid var(--tv-border); border-radius: 999px;
+            overflow: hidden; display: flex; margin: 6px 0;
         }
-        .top3-item { display: flex; flex-direction: column; gap: 3px; }
-        .top3-topo {
-            display: flex; justify-content: space-between; align-items: baseline;
-            font-size: 13px; gap: 8px;
-        }
-        .top3-nome {
-            color: #ffffff; font-weight: 700;
-            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-        }
-        .top3-val {
-            color: var(--firjan-azul-claro); font-weight: 800;
-            font-variant-numeric: tabular-nums; white-space: nowrap;
-        }
-        .trilho-fina {
-            height: 8px; width: 100%; background-color: #090e1a;
-            border-radius: 999px; overflow: hidden; border: 1px solid var(--borda-sutil);
-        }
-        .fill-fina {
-            height: 100%;
-            background: linear-gradient(90deg, var(--firjan-azul), var(--firjan-azul-destaque));
-            border-radius: 999px;
-        }
-        .inst-bloco {
-            display: flex; flex-direction: column; gap: 6px;
-            padding-top: 9px; border-top: 1px solid var(--borda-sutil);
-        }
-        .inst-legendas {
-            display: flex; justify-content: space-between;
-            font-size: 12px; font-weight: 700; gap: 8px;
-        }
-        .barra-dupla {
-            height: 11px; width: 100%; border-radius: 999px; overflow: hidden;
-            display: flex; background-color: #090e1a; border: 1px solid var(--borda-sutil);
-        }
-        .seg-senai {
-            height: 100%;
-            background: linear-gradient(90deg, #0033A0, #3b82ff);
-            transition: width 0.6s ease;
-        }
-        .seg-sesi {
-            height: 100%;
-            background: linear-gradient(90deg, #16a34a, #22c55e);
-            transition: width 0.6s ease;
+        .raiox-legenda {
+            display: flex; justify-content: space-between; align-items: center;
+            font-size: 12px; font-weight: 700; color: var(--tv-text);
+            gap: 8px; flex-wrap: wrap;
         }
 
         /* Barras horizontais (Resultados RdO) */
@@ -259,32 +236,32 @@
             display: flex; justify-content: space-between; align-items: baseline;
             font-size: 15px;
         }
-        .rdo-nome { font-weight: 700; color: #ffffff; }
+        .rdo-nome { font-weight: 700; color: var(--branco-puro); }
         .rdo-val {
             font-size: 20px; font-weight: 800; color: var(--firjan-azul-claro);
             font-variant-numeric: tabular-nums;
         }
         .rdo-trilho {
-            height: 12px; width: 100%; background-color: #090e1a;
-            border-radius: 999px; overflow: hidden; border: 1px solid var(--borda-sutil);
+            height: 12px; width: 100%; background-color: var(--tv-bg);
+            border-radius: 999px; overflow: hidden; border: 1px solid var(--tv-border);
         }
         .rdo-fill {
             height: 100%;
-            background: linear-gradient(90deg, var(--firjan-azul), var(--firjan-azul-destaque));
+            background-color: var(--firjan-azul-ii);
             border-radius: 999px;
         }
 
         /* ── BARRA DE NOTÍCIAS ───────────────────────────────────────────── */
         #news-bar {
-            flex-shrink: 0; height: 68px; background-color: #070b14;
-            color: var(--texto-principal); display: flex; align-items: center;
+            flex-shrink: 0; height: 68px; background-color: var(--tv-surface);
+            color: var(--tv-text); display: flex; align-items: center;
             overflow: hidden; border-top: 2px solid var(--firjan-azul); position: relative;
         }
         #news-label {
-            background-color: var(--firjan-azul); color: #ffffff; font-weight: 800;
+            background-color: var(--firjan-azul); color: var(--branco-puro); font-weight: 800;
             padding: 0 22px; height: 100%; display: flex; align-items: center;
             position: absolute; left: 0; z-index: 10;
-            text-transform: uppercase; font-size: 19px;
+            text-transform: uppercase; font-size: 18px; letter-spacing: 0.4px;
         }
         #news-ticker-container {
             flex-grow: 1; overflow: hidden; padding-left: 175px; white-space: nowrap;
@@ -292,7 +269,7 @@
         #news-ticker {
             display: inline-block; white-space: nowrap;
             animation: tickerScroll 180s linear infinite;
-            font-size: 22px; font-weight: 600;
+            font-size: 22px; font-weight: 600; color: var(--branco-puro);
             will-change: transform; transform: translateZ(0);
         }
         .news-item { margin-right: 70px; }
@@ -305,7 +282,7 @@
         /* ── RODAPÉ TRADINGVIEW ──────────────────────────────────────────── */
         #ticker-footer {
             flex-shrink: 0; height: 76px; width: 100%;
-            background-color: var(--bg-fundo); border-top: 1px solid var(--borda-sutil);
+            background-color: var(--tv-bg); border-top: 1px solid var(--tv-border);
         }
     </style>
 </head>
@@ -322,8 +299,8 @@
             </svg>
             <div class="divisor-header"></div>
             <div>
-                <div class="top-title">PAINEL DE GESTÃO À VISTA PGEN</div>
-                <div class="top-subtitle">Gerência de Projetos de Petróleo, Gás, Energias e Naval</div>
+                <div class="top-title">Painel de Gestão à Vista PGEN</div>
+                <div class="top-subtitle">Gerência de Projetos de Petróleo, Gás, Energias e Naval • Firjan</div>
             </div>
         </div>
         <div class="top-right">
@@ -337,8 +314,8 @@
         <!-- DASHBOARD 1: ARRECADAÇÃO COMPULSÓRIA PGEN -->
         <section class="slide-item frame-visivel" id="slide-compulsorio" data-tag="Compulsório PGEN">
             <div class="dash-header">
-                <div class="dash-titulo">Compulsório PGEN • Peso na Arrecadação da Indústria (<span class="ano-ref">2025</span>)</div>
-                <div class="dash-desc">Participação dos CNAEs de Petróleo, Gás, Energias e Naval sobre o total</div>
+                <div class="dash-titulo">Arrecadação Compulsória PGEN • Participação no estado do Rio (<span class="ano-ref">2025</span>)</div>
+                <div class="dash-desc">CNAEs de Petróleo, Gás, Energias e Naval sobre o total da Firjan</div>
             </div>
 
             <div class="kpi-row-3">
@@ -358,32 +335,35 @@
 
             <div class="bottom-grid-comp">
                 <div class="box-card">
-                    <div class="box-titulo">
-                        <span>Evolução da Participação PGEN ao Longo dos Anos (%)</span>
-                    </div>
+                    <div class="box-titulo">Evolução da Participação PGEN ao Longo dos Anos (%)</div>
                     <div class="linha-svg-wrap" id="grafico-linha-pct"></div>
                 </div>
 
                 <div class="box-card">
-                    <div class="box-titulo">
-                        <span>Raio-X do PGEN (<span class="ano-ref">2025</span>)</span>
-                        <span class="pill-var" id="pgen-pill-var">—</span>
-                    </div>
-
-                    <div class="raiox-corpo">
-                        <div>
-                            <div class="sub-rotulo">Principais CNAEs PGEN</div>
-                            <div class="top3-lista" id="pgen-top3-lista"></div>
+                    <div class="box-titulo">Raio-X do Compulsório PGEN</div>
+                    <div class="raiox-grid">
+                        <div class="raiox-topo-var">
+                            <span class="raiox-var-titulo">Variação Anual PGEN</span>
+                            <span class="raiox-pill" id="pgen-pill-var">—</span>
                         </div>
 
-                        <div class="inst-bloco">
-                            <div class="inst-legendas">
-                                <span style="color:var(--firjan-azul-claro);" id="pgen-leg-senai">SENAI • —</span>
-                                <span style="color:#4ade80;" id="pgen-leg-sesi">SESI • —</span>
-                            </div>
-                            <div class="barra-dupla">
-                                <div class="seg-senai" id="barra-pgen-senai" style="width:40%;"></div>
-                                <div class="seg-sesi" id="barra-pgen-sesi" style="width:60%;"></div>
+                        <div>
+                            <div class="raiox-subtitulo">Principais CNAEs PGEN</div>
+                            <div id="pgen-top3-lista" style="display:flex; flex-direction:column; gap:7px;"></div>
+                        </div>
+
+                        <div>
+                            <div class="raiox-subtitulo">Firjan SENAI e Firjan SESI</div>
+                            <div class="raiox-barra-inst-wrap">
+                                <div class="raiox-inst-barra">
+                                    <div id="barra-pgen-senai" style="width:50%; height:100%; background-color:var(--firjan-azul-ii);"></div>
+                                    <div id="barra-pgen-sesi" style="width:50%; height:100%; background-color:var(--firjan-verde);"></div>
+                                </div>
+                                <div class="raiox-legenda">
+                                    <span id="pgen-leg-senai">Firjan SENAI —</span>
+                                    <span id="pgen-leg-sesi">Firjan SESI —</span>
+                                    <span id="pgen-qtd-cnaes-txt" style="color:var(--tv-text-muted);">—</span>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -391,38 +371,35 @@
             </div>
         </section>
 
-        <!-- DASHBOARD 2: RESULTADOS RDO -->
+        <!-- DASHBOARD 2: RESULTADOS RDO (REDE DE OPORTUNIDADES) -->
         <section class="slide-item frame-oculto" id="slide-rdo" data-tag="Resultados RdO">
             <div class="dash-header">
                 <div class="dash-titulo" id="rdo-titulo">Resultados RdO • Rede de Oportunidades Óleo, Gás e Naval</div>
-                <div class="dash-desc" id="rdo-subtitulo">Indicadores Consolidados do Programa</div>
+                <div class="dash-desc" id="rdo-subtitulo">Consolidado de Conexões e Base de Fornecedores • Firjan</div>
             </div>
 
             <div class="kpi-row-3" id="rdo-kpis-destaque">
                 <div class="kpi-card azul">
                     <div class="kpi-label">Oportunidades Mapeadas</div>
                     <div class="kpi-valor">—</div>
-                    <div class="kpi-detalhe">Edições do programa</div>
                 </div>
                 <div class="kpi-card verde">
                     <div class="kpi-label">Empresas Presentes</div>
                     <div class="kpi-valor">—</div>
-                    <div class="kpi-detalhe">Extratos personalizados</div>
                 </div>
-                <div class="kpi-card ambar">
+                <div class="kpi-card laranja">
                     <div class="kpi-label">Nota do Programa</div>
                     <div class="kpi-valor">—</div>
-                    <div class="kpi-detalhe">Avaliação dos participantes</div>
                 </div>
             </div>
 
             <div class="bottom-grid-rdo" id="rdo-blocos-container">
                 <div class="box-card">
-                    <div class="box-titulo"><span>Base Qualificada • Forms de Bens e Serviços</span></div>
+                    <div class="box-titulo">Base Qualificada • Forms de Bens e Serviços</div>
                     <div class="rdo-lista" id="rdo-bloco-esq"></div>
                 </div>
                 <div class="box-card">
-                    <div class="box-titulo"><span>Tração &amp; Entregas do Programa</span></div>
+                    <div class="box-titulo">Tração &amp; Entregas do Programa</div>
                     <div class="rdo-lista" id="rdo-bloco-dir"></div>
                 </div>
             </div>
@@ -519,17 +496,17 @@
                 <svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Gráfico de linha do percentual PGEN por ano">
                     <defs>
                         <linearGradient id="areaPgenGrad" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0%" stop-color="#3b82ff" stop-opacity="0.35"/>
-                            <stop offset="100%" stop-color="#3b82ff" stop-opacity="0.02"/>
+                            <stop offset="0%" stop-color="#0e65e5" stop-opacity="0.32"/>
+                            <stop offset="100%" stop-color="#0e65e5" stop-opacity="0.02"/>
                         </linearGradient>
                     </defs>
-                    <line x1="${padL}" y1="${padT + plotH}" x2="${w - padR}" y2="${padT + plotH}" stroke="#263659" stroke-width="1.5"/>
+                    <line x1="${padL}" y1="${padT + plotH}" x2="${w - padR}" y2="${padT + plotH}" stroke="#2a2e39" stroke-width="1.5"/>
                     <polygon points="${areaPts}" fill="url(#areaPgenGrad)"/>
-                    <polyline fill="none" stroke="#3b82ff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" points="${polylinePts}"/>
+                    <polyline fill="none" stroke="#0e65e5" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" points="${polylinePts}"/>
                     ${pontos.map(p => `
-                        <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="5" fill="#22c55e" stroke="#090e1a" stroke-width="2"/>
-                        <text x="${p.x.toFixed(1)}" y="${(p.y - 10).toFixed(1)}" text-anchor="middle" fill="#e2e8f0" font-size="11.5" font-weight="700">${fmtPt(p.pct, 1)}%</text>
-                        <text x="${p.x.toFixed(1)}" y="${(padT + plotH + 20).toFixed(1)}" text-anchor="middle" fill="#b3c0d9" font-size="12" font-weight="700">${p.ano}</text>
+                        <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="5" fill="#b2d465" stroke="#131722" stroke-width="2"/>
+                        <text x="${p.x.toFixed(1)}" y="${(p.y - 10).toFixed(1)}" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="700">${fmtPt(p.pct, 1)}%</text>
+                        <text x="${p.x.toFixed(1)}" y="${(padT + plotH + 20).toFixed(1)}" text-anchor="middle" fill="#787b86" font-size="12" font-weight="700">${p.ano}</text>
                     `).join('')}
                 </svg>
             `;
@@ -547,7 +524,6 @@
                     const varPct = ((ult - ant) / ant) * 100;
                     const sinal = varPct >= 0 ? '+' : '';
                     pillEl.textContent = `${sinal}${fmtPt(varPct, 1)}% vs. ${serie[serie.length - 2].ano}`;
-                    pillEl.classList.toggle('negativa', varPct < 0);
                 }
             }
 
@@ -557,27 +533,31 @@
                 const nomeCurto = (c.nome || '').replace(/^\d+\s*-\s*/, '');
                 const largura = Math.max(12, Math.round(((Number(c.valor_mi) || 0) / maxCnae) * 100));
                 return `
-                    <div class="top3-item">
-                        <div class="top3-topo">
-                            <span class="top3-nome" title="${c.nome}">${nomeCurto}</span>
-                            <span class="top3-val">${c.valor_texto}</span>
+                    <div style="display:flex; flex-direction:column; gap:3px;">
+                        <div style="display:flex; justify-content:space-between; font-size:13px; gap:8px;">
+                            <span style="color:#ffffff; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="${c.nome}">${nomeCurto}</span>
+                            <span style="color:var(--firjan-azul-claro); font-weight:800; font-variant-numeric:tabular-nums; white-space:nowrap;">${c.valor_texto}</span>
                         </div>
-                        <div class="trilho-fina"><div class="fill-fina" style="width:${largura}%;"></div></div>
+                        <div style="height:8px; width:100%; background:var(--tv-bg); border-radius:999px; overflow:hidden; border:1px solid var(--tv-border);">
+                            <div style="width:${largura}%; height:100%; background-color:var(--firjan-azul-ii); border-radius:999px;"></div>
+                        </div>
                     </div>
                 `;
             }).join('');
 
             const senaiPct = Number(r.senai_pct ?? 0);
             const sesiPct  = Number(r.sesi_pct ?? 0);
-            document.getElementById('pgen-leg-senai').textContent = `SENAI ${fmtPt(senaiPct, 1)}% (${r.senai_pgen_texto || '—'})`;
-            document.getElementById('pgen-leg-sesi').textContent  = `SESI ${fmtPt(sesiPct, 1)}% (${r.sesi_pgen_texto || '—'})`;
+            document.getElementById('pgen-leg-senai').textContent = `Firjan SENAI ${fmtPt(senaiPct, 1)}% (${r.senai_pgen_texto || '—'})`;
+            document.getElementById('pgen-leg-sesi').textContent  = `Firjan SESI ${fmtPt(sesiPct, 1)}% (${r.sesi_pgen_texto || '—'})`;
             document.getElementById('barra-pgen-senai').style.width = `${Math.max(4, Math.min(96, senaiPct))}%`;
             document.getElementById('barra-pgen-sesi').style.width  = `${Math.max(4, Math.min(96, sesiPct))}%`;
+            document.getElementById('pgen-qtd-cnaes-txt').textContent = `${r.cnaes_pgen_qtd ?? '—'} CNAEs PGEN`;
         }
 
         async function carregarCompulsorio() {
             try {
-                const resp = await fetch(`${ARQUIVO_COMPULSORIO}?_=${Date.now()}`, { cache: 'no-store' });
+                const urlJson = new URL(ARQUIVO_COMPULSORIO, window.location.href).href;
+                const resp = await fetch(`${urlJson}?_=${Date.now()}`, { cache: 'no-store' });
                 if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
                 const d = await resp.json();
 
@@ -602,7 +582,8 @@
         /* ── DASHBOARD 2: RESULTADOS RDO ─────────────────────────────────── */
         async function carregarResultadosRdo() {
             try {
-                const resp = await fetch(`${ARQUIVO_RDO}?_=${Date.now()}`, { cache: 'no-store' });
+                const urlJson = new URL(ARQUIVO_RDO, window.location.href).href;
+                const resp = await fetch(`${urlJson}?_=${Date.now()}`, { cache: 'no-store' });
                 if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
                 const d = await resp.json();
 
@@ -611,7 +592,7 @@
                 }
                 if (d.ultima_atualizacao) {
                     document.getElementById('rdo-subtitulo').textContent =
-                        `Consolidado de Conexões e Base de Fornecedores • Atualizado em ${d.ultima_atualizacao}`;
+                        `Consolidado de Conexões e Base de Fornecedores • Firjan • Atualizado em ${d.ultima_atualizacao}`;
                 }
 
                 let destaques = Array.isArray(d.kpis_destaque) ? d.kpis_destaque : null;
@@ -622,7 +603,7 @@
                     destaques = [
                         { label: 'Oportunidades Mapeadas', valor: mapa['Oportunidades']?.valor ?? d.kpis[1]?.valor, detalhe: `Em ${mapa['Edições']?.valor ?? 30} edições realizadas`, cor: 'azul' },
                         { label: 'Empresas Presentes', valor: mapa['Empresas Presentes']?.valor ?? d.kpis[2]?.valor, detalhe: `${mapa['Extratos Personalizados']?.valor ?? 370} extratos personalizados`, cor: 'verde' },
-                        { label: 'Nota do Programa', valor: mapa['Nota do Programa']?.valor ?? d.kpis[7]?.valor, detalhe: 'Avaliação dos participantes (0–10)', cor: 'ambar' }
+                        { label: 'Nota do Programa', valor: mapa['Nota do Programa']?.valor ?? d.kpis[7]?.valor, detalhe: 'Avaliação dos participantes (0–10)', cor: 'laranja' }
                     ];
                     blocos = [
                         {
@@ -644,7 +625,7 @@
                 }
 
                 if (destaques) {
-                    const cores = ['azul', 'verde', 'ambar'];
+                    const cores = ['azul', 'verde', 'laranja'];
                     document.getElementById('rdo-kpis-destaque').innerHTML = destaques.slice(0, 3).map((k, idx) => `
                         <div class="kpi-card ${k.cor || cores[idx % 3]}">
                             <div class="kpi-label">${k.label || ''}</div>
@@ -657,7 +638,7 @@
                 if (blocos) {
                     document.getElementById('rdo-blocos-container').innerHTML = blocos.slice(0, 2).map(b => `
                         <div class="box-card">
-                            <div class="box-titulo"><span>${b.titulo || ''}</span></div>
+                            <div class="box-titulo">${b.titulo || ''}</div>
                             <div class="rdo-lista">
                                 ${(b.itens || []).map(it => `
                                     <div class="rdo-item">
