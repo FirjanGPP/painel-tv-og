@@ -3,276 +3,357 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Painel de Gestão à Vista PGEN — Firjan</title>
+    <title>Gestão à Vista PGEN — Firjan</title>
     <style>
         :root {
-            /* Paleta institucional Firjan + superfície escura padrão TradingView */
-            --firjan-azul: #003bd1;
-            --firjan-azul-ii: #0e65e5;
-            --firjan-azul-claro: #83c7e5;
-            --firjan-cinza: #393230;
-            --firjan-cinza-ii: #9c9897;
-            --firjan-verde: #b2d465;
-            --firjan-laranja: #ec8112;
-
-            --tv-bg: #131722;
-            --tv-surface: #1e222d;
-            --tv-surface-elevada: #242936;
-            --tv-border: #2a2e39;
-            --tv-text: #d1d4dc;
-            --tv-text-muted: #787b86;
-            --branco-puro: #ffffff;
+            --firjan-azul: #0033A0;
+            --firjan-azul-destaque: #3b82ff;
+            --firjan-azul-claro: #9ec0ff;
+            --bg-fundo: #090e1a;
+            --bg-superficie: #10182b;
+            --bg-cartao: #16223c;
+            --borda-sutil: #293b61;
+            --texto-principal: #f8fafc;
+            --texto-secundario: #c2d0e8;
+            --ouro: #fbbf24;
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
 
         body, html {
             height: 100vh; width: 100vw;
-            overflow: hidden;
-            background-color: var(--tv-bg);
-            color: var(--tv-text);
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            overflow: hidden; background-color: var(--bg-fundo);
+            color: var(--texto-principal);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             display: flex; flex-direction: column;
         }
 
         /* ── BARRA DE PROGRESSO DA ROTAÇÃO ───────────────────────────────── */
         #progresso-wrap {
-            flex-shrink: 0; height: 3px; width: 100%;
-            background-color: var(--tv-surface);
+            flex-shrink: 0; height: 4px; width: 100%;
+            background-color: #162038;
         }
         #progresso {
             height: 100%; width: 0%;
-            background-color: var(--firjan-azul-ii);
+            background: linear-gradient(90deg, var(--firjan-azul), var(--firjan-azul-destaque));
         }
 
         /* ── CABEÇALHO SUPERIOR INSTITUCIONAL ────────────────────────────── */
         #top-bar {
-            flex-shrink: 0; height: 70px; padding: 0 28px;
-            background-color: var(--tv-surface);
+            flex-shrink: 0; height: 74px; padding: 0 32px;
+            background: linear-gradient(90deg, #0d1526 0%, var(--bg-superficie) 50%, #0d1526 100%);
             border-bottom: 2px solid var(--firjan-azul);
             display: flex; justify-content: space-between; align-items: center;
             gap: 20px;
         }
-        .top-left { display: flex; align-items: center; gap: 16px; }
+        .top-left { display: flex; align-items: center; gap: 18px; }
         .ondas-firjan {
-            width: 48px; height: 38px; flex-shrink: 0;
-            color: var(--firjan-azul-ii);
+            width: 50px; height: 40px; flex-shrink: 0;
+            color: var(--firjan-azul-destaque);
         }
-        .divisor-header { width: 1px; height: 34px; background-color: var(--tv-border); }
+        .divisor-header { width: 1.5px; height: 38px; background-color: var(--borda-sutil); }
         .top-title {
-            font-size: 20px; font-weight: 800; letter-spacing: 0.4px;
-            color: var(--branco-puro); text-transform: uppercase; line-height: 1.15;
+            font-size: 22px; font-weight: 800; letter-spacing: 0.6px;
+            color: #ffffff; text-transform: uppercase; line-height: 1.1;
         }
-        .top-subtitle { font-size: 13px; font-weight: 500; color: var(--tv-text-muted); }
-        .top-right { display: flex; align-items: center; gap: 12px; }
-        .tag-painel-ativo {
-            background-color: var(--firjan-azul);
-            border: 1px solid var(--firjan-azul-ii);
-            color: var(--branco-puro);
-            padding: 6px 14px; border-radius: 6px;
-            font-size: 12.5px; font-weight: 700;
-            letter-spacing: 0.4px; text-transform: uppercase;
-            white-space: nowrap;
+        .top-subtitle {
+            font-size: 14.5px; font-weight: 500; color: var(--texto-secundario);
+        }
+        .top-right { display: flex; align-items: center; gap: 14px; }
+        .tag-status {
+            background-color: rgba(0, 51, 160, 0.45);
+            border: 1px solid rgba(158, 192, 255, 0.45);
+            color: var(--firjan-azul-claro);
+            padding: 7px 16px; border-radius: 8px;
+            font-size: 14.5px; font-weight: 800; letter-spacing: 0.5px;
+            text-transform: uppercase; white-space: nowrap;
         }
         .data-box {
-            background-color: var(--tv-bg);
-            border: 1px solid var(--tv-border);
-            padding: 7px 16px; border-radius: 6px;
-            font-weight: 700; font-size: 14.5px;
-            color: var(--tv-text);
+            background-color: var(--bg-cartao);
+            border: 1px solid var(--borda-sutil);
+            padding: 7px 16px; border-radius: 8px;
+            font-weight: 700; font-size: 16px; color: #ffffff;
             white-space: nowrap;
         }
 
-        /* ── ÁREA CENTRAL MULTIPAINEL ────────────────────────────────────── */
+        /* ── ÁREA CENTRAL DE SLIDES ──────────────────────────────────────── */
         #painel-container {
             flex: 1 1 0; min-height: 0;
             position: relative; width: 100%;
-            background-color: var(--tv-bg);
+            background: radial-gradient(circle at top right, rgba(0, 51, 160, 0.20) 0%, var(--bg-fundo) 65%);
             overflow: hidden;
         }
-
         .slide-item {
             position: absolute; top: 0; left: 0;
             width: 100%; height: 100%;
-            padding: 16px 28px;
+            padding: 16px 32px 18px;
             display: flex; flex-direction: column; gap: 14px;
             transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
                         transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
             will-change: opacity, transform;
         }
         .frame-oculto {
-            opacity: 0;
-            transform: translateY(10px) scale(0.994);
-            pointer-events: none;
-            z-index: 1;
+            opacity: 0; transform: translateY(10px) scale(0.994);
+            pointer-events: none; z-index: 1;
         }
         .frame-visivel {
-            opacity: 1;
-            transform: translateY(0) scale(1);
-            pointer-events: auto;
-            z-index: 2;
+            opacity: 1; transform: translateY(0) scale(1);
+            pointer-events: auto; z-index: 2;
         }
 
-        /* Faixa de Título Autoexplicativo de cada Dashboard */
-        .dash-header {
-            display: flex; justify-content: space-between; align-items: baseline;
-            background-color: var(--tv-surface);
-            border: 1px solid var(--tv-border);
-            border-left: 4px solid var(--firjan-azul);
-            border-radius: 6px;
-            padding: 9px 16px; gap: 16px;
+        /* CABEÇALHO INTERNO DE CADA VISÃO */
+        .visao-header {
+            flex-shrink: 0;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 8px 18px;
+            background-color: rgba(16, 24, 43, 0.9);
+            border: 1px solid var(--borda-sutil);
+            border-left: 6px solid var(--firjan-azul-destaque);
+            border-radius: 10px;
+            gap: 16px;
         }
-        .dash-titulo {
-            font-size: 18px; font-weight: 800; color: var(--branco-puro);
-            letter-spacing: 0.3px;
+        .visao-header.verde { border-left-color: #22c55e; }
+        .visao-header.ambar { border-left-color: #f59e0b; }
+        .visao-header.ouro  { border-left-color: var(--ouro); }
+
+        .visao-titulo {
+            font-size: 21px; font-weight: 800; letter-spacing: 0.5px;
+            color: #ffffff; text-transform: uppercase;
         }
-        .dash-desc {
-            font-size: 13px; font-weight: 500; color: var(--tv-text-muted);
+        .visao-meta {
+            display: flex; align-items: center; gap: 12px;
             white-space: nowrap;
         }
+        .visao-atualizacao {
+            font-size: 14px; font-weight: 600; color: var(--texto-secundario);
+        }
+        .visao-badge {
+            font-size: 14px; font-weight: 800; color: var(--firjan-azul-claro);
+            background-color: var(--bg-cartao);
+            border: 1px solid var(--borda-sutil);
+            padding: 4px 12px; border-radius: 999px;
+        }
 
-        /* 3 KPIs principais */
-        .kpi-row-3 {
-            display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+        /* ── LAYOUT VISÕES DE INDICADORES (JSON) ─────────────────────────── */
+        .kpi-grid-3 {
+            flex-shrink: 0;
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
         }
-        .kpi-card {
-            background-color: var(--tv-surface);
-            border: 1px solid var(--tv-border);
-            border-radius: 6px; padding: 14px 20px;
+        .kpi-hero {
+            background: linear-gradient(160deg, var(--bg-superficie) 0%, var(--bg-cartao) 100%);
+            border: 1.5px solid var(--borda-sutil);
+            border-left: 7px solid var(--firjan-azul-destaque);
+            border-radius: 14px;
+            padding: 18px 24px;
+            display: flex; flex-direction: column; justify-content: center;
         }
-        .kpi-card.azul   { border-top: 3px solid var(--firjan-azul-ii); }
-        .kpi-card.verde  { border-top: 3px solid var(--firjan-verde); }
-        .kpi-card.ciano  { border-top: 3px solid var(--firjan-azul-claro); }
-        .kpi-card.laranja { border-top: 3px solid var(--firjan-laranja); }
+        .kpi-hero.verde { border-left-color: #22c55e; }
+        .kpi-hero.ambar { border-left-color: #f59e0b; }
 
-        .kpi-label {
-            font-size: 12px; font-weight: 700; text-transform: uppercase;
-            letter-spacing: 0.6px; color: var(--tv-text-muted);
+        .kpi-hero-label {
+            font-size: 15.5px; font-weight: 800; text-transform: uppercase;
+            letter-spacing: 0.6px; color: var(--texto-secundario);
         }
-        .kpi-valor {
-            font-size: 38px; font-weight: 800; color: var(--branco-puro);
-            margin-top: 4px; line-height: 1.1;
+        .kpi-hero-valor {
+            font-size: clamp(48px, 4.3vw, 66px);
+            font-weight: 800; color: #ffffff;
+            line-height: 1.05; margin: 6px 0 4px;
             font-variant-numeric: tabular-nums;
         }
-        .kpi-detalhe {
-            font-size: 13px; font-weight: 600; color: var(--firjan-azul-claro);
-            margin-top: 4px;
+        .kpi-hero-detalhe {
+            font-size: 16px; font-weight: 700; color: var(--firjan-azul-claro);
         }
 
-        /* Áreas inferiores dos dashboards */
-        .bottom-grid-comp {
+        /* Grade alternativa para JSONs com apenas lista de "kpis" (ex.: 8 grandes números) */
+        .kpis-grid-auto {
             flex: 1 1 0; min-height: 0;
-            display: grid; grid-template-columns: 1.65fr 1fr; gap: 16px;
+            display: grid;
+            grid-template-columns: repeat(var(--cols, 4), 1fr);
+            gap: 20px;
         }
-        .bottom-grid-rdo {
+        .kpi-card-grande {
+            background: linear-gradient(160deg, var(--bg-superficie) 0%, var(--bg-cartao) 100%);
+            border: 1.5px solid var(--borda-sutil);
+            border-top: 5px solid var(--firjan-azul-destaque);
+            border-radius: 14px;
+            padding: 20px 24px;
+            display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+            text-align: center;
+        }
+        .kpi-card-grande .val {
+            font-size: clamp(46px, 4.2vw, 68px);
+            font-weight: 800; color: #ffffff;
+            line-height: 1.05; font-variant-numeric: tabular-nums;
+            margin-bottom: 10px;
+        }
+        .kpi-card-grande .lbl {
+            font-size: clamp(16px, 1.35vw, 21px);
+            font-weight: 800; color: #ffffff;
+            text-transform: uppercase; letter-spacing: 0.4px;
+        }
+        .kpi-card-grande .det {
+            font-size: 14.5px; font-weight: 600;
+            color: var(--firjan-azul-claro); margin-top: 6px;
+        }
+
+        .blocos-grid-2 {
             flex: 1 1 0; min-height: 0;
-            display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px;
+            display: grid; grid-template-columns: 1.25fr 1fr; gap: 20px;
         }
-        .box-card {
-            background-color: var(--tv-surface);
-            border: 1px solid var(--tv-border);
-            border-radius: 6px; padding: 15px 20px;
+        .box-bloco {
+            background-color: var(--bg-superficie);
+            border: 1.5px solid var(--borda-sutil);
+            border-radius: 14px;
+            padding: 18px 24px;
             display: flex; flex-direction: column; min-height: 0;
         }
-        .box-titulo {
-            font-size: 14px; font-weight: 800; text-transform: uppercase;
-            letter-spacing: 0.5px; color: var(--branco-puro); margin-bottom: 10px;
-            padding-bottom: 8px; border-bottom: 1px solid var(--tv-border);
-        }
-
-        /* Gráfico de linha SVG (Compulsório) */
-        .linha-svg-wrap {
-            flex: 1; min-height: 0; width: 100%;
-            display: flex; align-items: center; justify-content: center;
-        }
-        .linha-svg-wrap svg {
-            width: 100%; height: 100%; overflow: visible;
-        }
-
-        /* Bloco Raio-X PGEN */
-        .raiox-grid {
-            flex: 1; display: flex; flex-direction: column;
-            justify-content: space-between; gap: 10px; min-height: 0;
-        }
-        .raiox-topo-var {
+        .box-bloco-titulo {
+            font-size: 18px; font-weight: 800; text-transform: uppercase;
+            letter-spacing: 0.5px; color: #ffffff;
+            padding-bottom: 12px; margin-bottom: 12px;
+            border-bottom: 1px solid var(--borda-sutil);
             display: flex; justify-content: space-between; align-items: center;
-            background-color: var(--tv-bg);
-            border: 1px solid var(--tv-border);
-            border-radius: 6px; padding: 8px 12px;
         }
-        .raiox-var-titulo {
-            font-size: 12px; font-weight: 700; text-transform: uppercase;
-            color: var(--tv-text-muted);
-        }
-        .raiox-pill {
-            background-color: var(--firjan-azul);
-            color: var(--branco-puro);
-            font-size: 12.5px; font-weight: 800;
-            padding: 3px 10px; border-radius: 4px;
-            font-variant-numeric: tabular-nums;
-        }
-        .raiox-subtitulo {
-            font-size: 11.5px; font-weight: 700; text-transform: uppercase;
-            letter-spacing: 0.4px; color: var(--tv-text-muted); margin-bottom: 4px;
-        }
-        .raiox-inst-barra {
-            height: 10px; width: 100%; background-color: var(--tv-bg);
-            border: 1px solid var(--tv-border); border-radius: 999px;
-            overflow: hidden; display: flex; margin: 6px 0;
-        }
-        .raiox-legenda {
-            display: flex; justify-content: space-between; align-items: center;
-            font-size: 12px; font-weight: 700; color: var(--tv-text);
-            gap: 8px; flex-wrap: wrap;
-        }
-
-        /* Barras horizontais (Resultados RdO) */
-        .rdo-lista {
+        .lista-metricas {
             flex: 1; display: flex; flex-direction: column;
-            justify-content: center; gap: 14px;
+            justify-content: space-around; gap: 12px;
         }
-        .rdo-item { display: flex; flex-direction: column; gap: 6px; }
-        .rdo-topo {
+        .metrica-item {
+            display: flex; flex-direction: column; gap: 7px;
+        }
+        .metrica-topo {
             display: flex; justify-content: space-between; align-items: baseline;
-            font-size: 15px;
+            gap: 12px;
         }
-        .rdo-nome { font-weight: 700; color: var(--branco-puro); }
-        .rdo-val {
-            font-size: 20px; font-weight: 800; color: var(--firjan-azul-claro);
+        .metrica-nome {
+            font-size: 19px; font-weight: 700; color: #ffffff;
+        }
+        .metrica-valor {
+            font-size: 26px; font-weight: 800; color: var(--firjan-azul-claro);
             font-variant-numeric: tabular-nums;
         }
-        .rdo-trilho {
-            height: 12px; width: 100%; background-color: var(--tv-bg);
-            border-radius: 999px; overflow: hidden; border: 1px solid var(--tv-border);
+        .trilho {
+            height: 12px; width: 100%; background-color: #090e1a;
+            border-radius: 999px; overflow: hidden; border: 1px solid var(--borda-sutil);
         }
-        .rdo-fill {
+        .trilho-fill {
             height: 100%;
-            background-color: var(--firjan-azul-ii);
+            background: linear-gradient(90deg, var(--firjan-azul), var(--firjan-azul-destaque));
             border-radius: 999px;
+        }
+
+        /* ── LAYOUT PÁGINA ANIVERSARIANTES GGP ────────────────────────────── */
+        .banner-aniv-hoje {
+            display: none;
+            flex-shrink: 0;
+            background: linear-gradient(120deg, rgba(0, 51, 160, 0.85), rgba(30, 58, 138, 0.65));
+            border: 2px solid var(--ouro);
+            border-radius: 12px;
+            padding: 14px 22px;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            box-shadow: 0 8px 26px rgba(251, 191, 36, 0.16);
+            animation: pulsarOuro 2.6s infinite ease-in-out;
+        }
+        .banner-aniv-hoje.ativo { display: flex; }
+
+        @keyframes pulsarOuro {
+            0%, 100% { border-color: var(--ouro); }
+            50% { border-color: #fef08a; }
+        }
+
+        .banner-aniv-titulo {
+            font-size: 18px; font-weight: 900; text-transform: uppercase;
+            letter-spacing: 0.8px; color: var(--ouro); white-space: nowrap;
+        }
+        .banner-aniv-nomes {
+            display: flex; flex-wrap: wrap; gap: 12px; justify-content: flex-end;
+        }
+        .chip-hoje {
+            background-color: rgba(9, 14, 26, 0.78);
+            border: 1.5px solid var(--ouro);
+            color: #ffffff;
+            padding: 8px 18px;
+            border-radius: 10px;
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .aniv-grid-2 {
+            flex: 1 1 0; min-height: 0;
+            display: grid; grid-template-columns: 1.15fr 1fr; gap: 20px;
+        }
+        .aniv-lista {
+            flex: 1; display: flex; flex-direction: column;
+            gap: 10px; overflow: hidden; justify-content: flex-start;
+        }
+        .aniv-card {
+            background-color: var(--bg-cartao);
+            border: 1px solid var(--borda-sutil);
+            border-left: 6px solid var(--firjan-azul-destaque);
+            border-radius: 10px;
+            padding: 12px 18px;
+            display: flex; justify-content: space-between; align-items: center;
+            gap: 14px;
+        }
+        .aniv-card.eh-hoje {
+            border-color: var(--ouro);
+            border-left: 7px solid var(--ouro);
+            background: rgba(251, 191, 36, 0.16);
+        }
+        .aniv-card.ja-passou {
+            opacity: 0.62;
+            border-left-color: #64748b;
+        }
+        .aniv-nome {
+            font-size: 21px; font-weight: 800; color: #ffffff;
+        }
+        .aniv-status {
+            font-size: 14.5px; font-weight: 600; color: var(--texto-secundario);
+            margin-top: 2px;
+        }
+        .aniv-data {
+            font-size: 20px; font-weight: 800; color: var(--firjan-azul-claro);
+            font-variant-numeric: tabular-nums; white-space: nowrap;
+        }
+        .tag-hoje-pill {
+            display: inline-block; background-color: var(--ouro); color: #090e1a;
+            font-size: 12.5px; font-weight: 900; text-transform: uppercase;
+            padding: 2px 9px; border-radius: 6px; margin-left: 8px;
+        }
+        .tag-breve {
+            color: #4ade80; font-weight: 800; margin-left: 6px;
+        }
+        .aniv-vazio {
+            flex: 1; display: flex; align-items: center; justify-content: center;
+            color: var(--texto-secundario); font-size: 18px; text-align: center;
+            background-color: rgba(22, 34, 60, 0.45); border-radius: 10px; padding: 20px;
         }
 
         /* ── BARRA DE NOTÍCIAS ───────────────────────────────────────────── */
         #news-bar {
-            flex-shrink: 0; height: 68px; background-color: var(--tv-surface);
-            color: var(--tv-text); display: flex; align-items: center;
+            flex-shrink: 0; height: 74px; background-color: #070b14;
+            color: var(--texto-principal); display: flex; align-items: center;
             overflow: hidden; border-top: 2px solid var(--firjan-azul); position: relative;
         }
         #news-label {
-            background-color: var(--firjan-azul); color: var(--branco-puro); font-weight: 800;
-            padding: 0 22px; height: 100%; display: flex; align-items: center;
+            background-color: var(--firjan-azul); color: #ffffff; font-weight: 800;
+            padding: 0 26px; height: 100%; display: flex; align-items: center;
             position: absolute; left: 0; z-index: 10;
-            text-transform: uppercase; font-size: 18px; letter-spacing: 0.4px;
+            text-transform: uppercase; font-size: 22px; letter-spacing: 0.6px;
         }
         #news-ticker-container {
-            flex-grow: 1; overflow: hidden; padding-left: 175px; white-space: nowrap;
+            flex-grow: 1; overflow: hidden; padding-left: 195px; white-space: nowrap;
         }
         #news-ticker {
             display: inline-block; white-space: nowrap;
             animation: tickerScroll 180s linear infinite;
-            font-size: 22px; font-weight: 600; color: var(--branco-puro);
+            font-size: 25px; font-weight: 600;
             will-change: transform; transform: translateZ(0);
         }
-        .news-item { margin-right: 70px; }
+        .news-item { margin-right: 75px; }
         .news-item::before { content: "•"; color: var(--firjan-azul-claro); margin-right: 18px; }
         @keyframes tickerScroll {
             0%   { transform: translateX(100vw); }
@@ -281,8 +362,8 @@
 
         /* ── RODAPÉ TRADINGVIEW ──────────────────────────────────────────── */
         #ticker-footer {
-            flex-shrink: 0; height: 76px; width: 100%;
-            background-color: var(--tv-bg); border-top: 1px solid var(--tv-border);
+            flex-shrink: 0; height: 78px; width: 100%;
+            background-color: var(--bg-fundo); border-top: 1px solid var(--borda-sutil);
         }
     </style>
 </head>
@@ -299,113 +380,17 @@
             </svg>
             <div class="divisor-header"></div>
             <div>
-                <div class="top-title">Painel de Gestão à Vista PGEN</div>
-                <div class="top-subtitle">Gerência de Projetos de Petróleo, Gás, Energias e Naval • Firjan</div>
+                <div class="top-title">Gestão à Vista PGEN</div>
+                <div class="top-subtitle">Petróleo, Gás, Energias e Naval</div>
             </div>
         </div>
         <div class="top-right">
-            <span class="tag-painel-ativo" id="tag-painel-atual">1/2 • Compulsório PGEN</span>
+            <span class="tag-status" id="tag-status">Carregando...</span>
             <span class="data-box" id="data-tv">--/--/----</span>
         </div>
     </header>
 
-    <main id="painel-container">
-
-        <!-- DASHBOARD 1: ARRECADAÇÃO COMPULSÓRIA PGEN -->
-        <section class="slide-item frame-visivel" id="slide-compulsorio" data-tag="Compulsório PGEN">
-            <div class="dash-header">
-                <div class="dash-titulo">Arrecadação Compulsória PGEN • Participação no estado do Rio (<span class="ano-ref">2025</span>)</div>
-                <div class="dash-desc">CNAEs de Petróleo, Gás, Energias e Naval sobre o total da Firjan</div>
-            </div>
-
-            <div class="kpi-row-3">
-                <div class="kpi-card verde">
-                    <div class="kpi-label">Arrecadação PGEN (<span class="ano-ref">2025</span>)</div>
-                    <div class="kpi-valor" id="kpi-pgen">—</div>
-                </div>
-                <div class="kpi-card azul">
-                    <div class="kpi-label">Arrecadação Total (<span class="ano-ref">2025</span>)</div>
-                    <div class="kpi-valor" id="kpi-total">—</div>
-                </div>
-                <div class="kpi-card ciano">
-                    <div class="kpi-label">Peso do PGEN no Total</div>
-                    <div class="kpi-valor" id="kpi-pct">—</div>
-                </div>
-            </div>
-
-            <div class="bottom-grid-comp">
-                <div class="box-card">
-                    <div class="box-titulo">Evolução da Participação PGEN ao Longo dos Anos (%)</div>
-                    <div class="linha-svg-wrap" id="grafico-linha-pct"></div>
-                </div>
-
-                <div class="box-card">
-                    <div class="box-titulo">Raio-X do Compulsório PGEN</div>
-                    <div class="raiox-grid">
-                        <div class="raiox-topo-var">
-                            <span class="raiox-var-titulo">Variação Anual PGEN</span>
-                            <span class="raiox-pill" id="pgen-pill-var">—</span>
-                        </div>
-
-                        <div>
-                            <div class="raiox-subtitulo">Principais CNAEs PGEN</div>
-                            <div id="pgen-top3-lista" style="display:flex; flex-direction:column; gap:7px;"></div>
-                        </div>
-
-                        <div>
-                            <div class="raiox-subtitulo">Firjan SENAI e Firjan SESI</div>
-                            <div class="raiox-barra-inst-wrap">
-                                <div class="raiox-inst-barra">
-                                    <div id="barra-pgen-senai" style="width:50%; height:100%; background-color:var(--firjan-azul-ii);"></div>
-                                    <div id="barra-pgen-sesi" style="width:50%; height:100%; background-color:var(--firjan-verde);"></div>
-                                </div>
-                                <div class="raiox-legenda">
-                                    <span id="pgen-leg-senai">Firjan SENAI —</span>
-                                    <span id="pgen-leg-sesi">Firjan SESI —</span>
-                                    <span id="pgen-qtd-cnaes-txt" style="color:var(--tv-text-muted);">—</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- DASHBOARD 2: RESULTADOS RDO (REDE DE OPORTUNIDADES) -->
-        <section class="slide-item frame-oculto" id="slide-rdo" data-tag="Resultados RdO">
-            <div class="dash-header">
-                <div class="dash-titulo" id="rdo-titulo">Resultados RdO • Rede de Oportunidades Óleo, Gás e Naval</div>
-                <div class="dash-desc" id="rdo-subtitulo">Consolidado de Conexões e Base de Fornecedores • Firjan</div>
-            </div>
-
-            <div class="kpi-row-3" id="rdo-kpis-destaque">
-                <div class="kpi-card azul">
-                    <div class="kpi-label">Oportunidades Mapeadas</div>
-                    <div class="kpi-valor">—</div>
-                </div>
-                <div class="kpi-card verde">
-                    <div class="kpi-label">Empresas Presentes</div>
-                    <div class="kpi-valor">—</div>
-                </div>
-                <div class="kpi-card laranja">
-                    <div class="kpi-label">Nota do Programa</div>
-                    <div class="kpi-valor">—</div>
-                </div>
-            </div>
-
-            <div class="bottom-grid-rdo" id="rdo-blocos-container">
-                <div class="box-card">
-                    <div class="box-titulo">Base Qualificada • Forms de Bens e Serviços</div>
-                    <div class="rdo-lista" id="rdo-bloco-esq"></div>
-                </div>
-                <div class="box-card">
-                    <div class="box-titulo">Tração &amp; Entregas do Programa</div>
-                    <div class="rdo-lista" id="rdo-bloco-dir"></div>
-                </div>
-            </div>
-        </section>
-
-    </main>
+    <main id="painel-container"></main>
 
     <div id="news-bar">
         <div id="news-label">Óleo &amp; Gás</div>
@@ -424,247 +409,289 @@
     </div>
 
     <script>
-        const ARQUIVO_COMPULSORIO = './compulsorio_pgen.json';
-        const ARQUIVO_RDO         = './resultados_rdo.json';
-        const TEMPO_TROCA_MS      = 15000;
-        const INTERVALO_RELOAD_PAGINA_MS = 3600000;
-setInterval(() => {
-    window.location.reload();
-}, INTERVALO_RELOAD_PAGINA_MS);
+        // ══════════════════════════════════════════════════════════════════
+        // ARQUIVOS JSON CARREGADOS NA ROTAÇÃO
+        // ══════════════════════════════════════════════════════════════════
+        const ARQUIVOS_VISOES = [
+            './resultados_rdo.json'
+            // Se você tiver o compulsorio_pgen.json na mesma pasta, basta descomentar:
+            // './compulsorio_pgen.json'
+        ];
+        const ARQUIVO_ANIVERSARIANTES = './aniversariantes_ggp.json';
 
-        const slides    = Array.from(document.querySelectorAll('.slide-item'));
-        let indiceAtual = 0;
+        const NOMES_MESES = [
+            'Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho',
+            'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'
+        ];
 
-        function fmtPt(num, dec = 1) {
-            return Number(num || 0).toLocaleString('pt-BR', {
-                minimumFractionDigits: dec,
-                maximumFractionDigits: dec
-            });
+        const TEMPO_TROCA_MS = 60000;
+        let slidesAtivos     = [];
+        let indiceAtual      = 0;
+
+        function pad2(n) {
+            return String(n).padStart(2, '0');
         }
 
-        function fmtValorRdo(v) {
-            if (typeof v === 'number') {
-                return Number.isInteger(v) ? v.toLocaleString('pt-BR') : fmtPt(v, 1);
-            }
-            return v ?? '—';
+        function fmtVal(val) {
+            return typeof val === 'number' ? val.toLocaleString('pt-BR') : (val ?? '—');
         }
 
         function atualizarData() {
             const el = document.getElementById('data-tv');
             if (!el) return;
-            const s = new Date().toLocaleDateString('pt-BR', {
+            const formatada = new Date().toLocaleDateString('pt-BR', {
                 timeZone: 'America/Sao_Paulo',
-                weekday: 'long', day: '2-digit', month: 'long', year: 'numeric'
+                weekday: 'long',
+                day: '2-digit',
+                month: 'long',
+                year: 'numeric'
             });
-            el.textContent = s.charAt(0).toUpperCase() + s.slice(1);
+            el.textContent = formatada.charAt(0).toUpperCase() + formatada.slice(1);
         }
 
-        function atualizarTagCabecalho() {
-            const tagEl = document.getElementById('tag-painel-atual');
-            const atual = slides[indiceAtual];
-            if (tagEl && atual) {
-                const nome = atual.dataset.tag || 'Indicadores';
-                tagEl.textContent = `${indiceAtual + 1}/${slides.length} • ${nome}`;
+        function diasAteProximoAniversario(dia, mes, hoje) {
+            const anoAtual = hoje.getFullYear();
+            const inicioHoje = new Date(anoAtual, hoje.getMonth(), hoje.getDate());
+            let alvo = new Date(anoAtual, mes - 1, dia);
+            if (alvo < inicioHoje) {
+                alvo = new Date(anoAtual + 1, mes - 1, dia);
             }
+            return Math.round((alvo - inicioHoje) / (1000 * 60 * 60 * 24));
         }
 
-        /* ── DASHBOARD 1: COMPULSÓRIO PGEN ───────────────────────────────── */
-        function renderizarGraficoLinha(serie) {
-            const wrap = document.getElementById('grafico-linha-pct');
-            if (!Array.isArray(serie) || serie.length === 0) return;
+        // ── MONTAGEM DO SLIDE DE ANIVERSARIANTES GGP ──────────────────────
+        function montarHtmlAniversariantes(dadosAniv, idxSlide, totalSlides) {
+            const hoje = new Date();
+            const diaHoje = hoje.getDate();
+            const mesHoje = hoje.getMonth() + 1;
+            const nomeMesAtual = NOMES_MESES[mesHoje - 1];
 
-            const w = 760, h = 220;
-            const padL = 44, padR = 20, padT = 24, padB = 34;
-            const plotW = w - padL - padR;
-            const plotH = h - padT - padB;
+            const lista = Array.isArray(dadosAniv?.aniversariantes) ? dadosAniv.aniversariantes : [];
+            const hojeLista = lista.filter(p => Number(p.dia) === diaHoje && Number(p.mes) === mesHoje);
 
-            const valores = serie.map(d => Number(d.pct_pgen) || 0);
-            const minV = Math.max(0, Math.floor((Math.min(...valores) - 3) / 5) * 5);
-            const maxV = Math.min(100, Math.ceil((Math.max(...valores) + 3) / 5) * 5);
-            const span = Math.max(1, maxV - minV);
+            const doMes = lista
+                .filter(p => Number(p.mes) === mesHoje)
+                .sort((a, b) => Number(a.dia) - Number(b.dia));
 
-            const pontos = serie.map((d, idx) => {
-                const x = padL + (serie.length === 1 ? plotW / 2 : (idx / (serie.length - 1)) * plotW);
-                const y = padT + plotH - (((Number(d.pct_pgen) || 0) - minV) / span) * plotH;
-                return { x, y, ano: d.ano, pct: Number(d.pct_pgen) || 0 };
-            });
+            const proximos = lista
+                .map(p => ({
+                    ...p,
+                    diasFaltando: diasAteProximoAniversario(Number(p.dia), Number(p.mes), hoje)
+                }))
+                .sort((a, b) => a.diasFaltando - b.diasFaltando)
+                .slice(0, 5);
 
-            const polylinePts = pontos.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
-            const areaPts = [
-                `${pontos[0].x.toFixed(1)},${(padT + plotH).toFixed(1)}`,
-                ...pontos.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`),
-                `${pontos[pontos.length - 1].x.toFixed(1)},${(padT + plotH).toFixed(1)}`
-            ].join(' ');
+            const bannerHojeHtml = hojeLista.length > 0 ? `
+                <div class="banner-aniv-hoje ativo">
+                    <div class="banner-aniv-titulo">Parabéns hoje! Aniversariantes do dia</div>
+                    <div class="banner-aniv-nomes">
+                        ${hojeLista.map(p => `<span class="chip-hoje">${p.nome} (${pad2(p.dia)}/${pad2(p.mes)})</span>`).join('')}
+                    </div>
+                </div>
+            ` : '';
 
-            wrap.innerHTML = `
-                <svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Gráfico de linha do percentual PGEN por ano">
-                    <defs>
-                        <linearGradient id="areaPgenGrad" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0%" stop-color="#0e65e5" stop-opacity="0.32"/>
-                            <stop offset="100%" stop-color="#0e65e5" stop-opacity="0.02"/>
-                        </linearGradient>
-                    </defs>
-                    <line x1="${padL}" y1="${padT + plotH}" x2="${w - padR}" y2="${padT + plotH}" stroke="#2a2e39" stroke-width="1.5"/>
-                    <polygon points="${areaPts}" fill="url(#areaPgenGrad)"/>
-                    <polyline fill="none" stroke="#0e65e5" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" points="${polylinePts}"/>
-                    ${pontos.map(p => `
-                        <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="5" fill="#b2d465" stroke="#131722" stroke-width="2"/>
-                        <text x="${p.x.toFixed(1)}" y="${(p.y - 10).toFixed(1)}" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="700">${fmtPt(p.pct, 1)}%</text>
-                        <text x="${p.x.toFixed(1)}" y="${(padT + plotH + 20).toFixed(1)}" text-anchor="middle" fill="#787b86" font-size="12" font-weight="700">${p.ano}</text>
-                    `).join('')}
-                </svg>
+            const cardsMesHtml = doMes.length === 0
+                ? `<div class="aniv-vazio">Nenhum aniversariante cadastrado em ${nomeMesAtual}.</div>`
+                : doMes.map(p => {
+                    const ehHoje = Number(p.dia) === diaHoje;
+                    const jaPassou = Number(p.dia) < diaHoje;
+                    const cls = ehHoje ? 'eh-hoje' : (jaPassou ? 'ja-passou' : '');
+                    const status = ehHoje
+                        ? 'Comemorando hoje <span class="tag-hoje-pill">Hoje</span>'
+                        : (jaPassou ? 'Já comemorado neste mês' : 'Ainda neste mês');
+                    return `
+                        <div class="aniv-card ${cls}">
+                            <div>
+                                <div class="aniv-nome">${p.nome}</div>
+                                <div class="aniv-status">${status}</div>
+                            </div>
+                            <div class="aniv-data">${pad2(p.dia)}/${pad2(p.mes)}</div>
+                        </div>
+                    `;
+                }).join('');
+
+            const cardsProxHtml = proximos.length === 0
+                ? `<div class="aniv-vazio">Sem próximos aniversários cadastrados.</div>`
+                : proximos.map(p => {
+                    const ehHoje = p.diasFaltando === 0;
+                    const labelTempo = ehHoje
+                        ? '<span class="tag-hoje-pill">É hoje!</span>'
+                        : (p.diasFaltando === 1
+                            ? '<span class="tag-breve">• Amanhã</span>'
+                            : `<span class="tag-breve">• Em ${p.diasFaltando} dias</span>`);
+                    return `
+                        <div class="aniv-card ${ehHoje ? 'eh-hoje' : ''}">
+                            <div>
+                                <div class="aniv-nome">${p.nome}</div>
+                                <div class="aniv-status">${NOMES_MESES[Number(p.mes) - 1]} ${labelTempo}</div>
+                            </div>
+                            <div class="aniv-data">${pad2(p.dia)}/${pad2(p.mes)}</div>
+                        </div>
+                    `;
+                }).join('');
+
+            const visivelClass = idxSlide === 0 ? 'frame-visivel' : 'frame-oculto';
+            const corHeader = hojeLista.length > 0 ? 'ouro' : '';
+
+            return `
+                <section class="slide-item ${visivelClass}">
+                    <div class="visao-header ${corHeader}">
+                        <div class="visao-titulo">${dadosAniv?.titulo || 'Aniversariantes GGP'} • ${nomeMesAtual}</div>
+                        <div class="visao-meta">
+                            <span class="visao-atualizacao">${doMes.length} ${doMes.length === 1 ? 'aniversariante' : 'aniversariantes'} no mês</span>
+                            <span class="visao-badge">Visão ${idxSlide + 1} de ${totalSlides}</span>
+                        </div>
+                    </div>
+                    ${bannerHojeHtml}
+                    <div class="aniv-grid-2">
+                        <div class="box-bloco">
+                            <div class="box-bloco-titulo">
+                                <span>Aniversariantes de ${nomeMesAtual}</span>
+                                <span style="font-size:14px; color:var(--firjan-azul-claro);">${doMes.length} no mês</span>
+                            </div>
+                            <div class="aniv-lista">${cardsMesHtml}</div>
+                        </div>
+                        <div class="box-bloco">
+                            <div class="box-bloco-titulo">
+                                <span>Próximos Aniversariantes</span>
+                                <span style="font-size:14px; color:var(--firjan-azul-claro);">Agenda</span>
+                            </div>
+                            <div class="aniv-lista">${cardsProxHtml}</div>
+                        </div>
+                    </div>
+                </section>
             `;
         }
 
-        function renderizarRaioXPgen(d) {
-            const r = d.resumo_peso || {};
-            const serie = Array.isArray(d.serie_anual) ? d.serie_anual : [];
+        // ── MONTAGEM DE SLIDES DE INDICADORES JSON ────────────────────────
+        function montarHtmlVisaoJson(v, idx, totalSlides) {
+            const visivelClass = idx === 0 ? 'frame-visivel' : 'frame-oculto';
+            const corHeader    = v.cor_destaque === 'verde' ? 'verde' : (v.cor_destaque === 'ambar' ? 'ambar' : '');
 
-            const pillEl = document.getElementById('pgen-pill-var');
-            if (serie.length >= 2) {
-                const ult = Number(serie[serie.length - 1].pgen_mi) || 0;
-                const ant = Number(serie[serie.length - 2].pgen_mi) || 0;
-                if (ant > 0) {
-                    const varPct = ((ult - ant) / ant) * 100;
-                    const sinal = varPct >= 0 ? '+' : '';
-                    pillEl.textContent = `${sinal}${fmtPt(varPct, 1)}% vs. ${serie[serie.length - 2].ano}`;
-                }
-            }
-
-            const top3 = Array.isArray(d.top_cnaes) ? d.top_cnaes.slice(0, 3) : [];
-            const maxCnae = Math.max(1, ...top3.map(c => Number(c.valor_mi) || 0));
-            document.getElementById('pgen-top3-lista').innerHTML = top3.map(c => {
-                const nomeCurto = (c.nome || '').replace(/^\d+\s*-\s*/, '');
-                const largura = Math.max(12, Math.round(((Number(c.valor_mi) || 0) / maxCnae) * 100));
-                return `
-                    <div style="display:flex; flex-direction:column; gap:3px;">
-                        <div style="display:flex; justify-content:space-between; font-size:13px; gap:8px;">
-                            <span style="color:#ffffff; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="${c.nome}">${nomeCurto}</span>
-                            <span style="color:var(--firjan-azul-claro); font-weight:800; font-variant-numeric:tabular-nums; white-space:nowrap;">${c.valor_texto}</span>
-                        </div>
-                        <div style="height:8px; width:100%; background:var(--tv-bg); border-radius:999px; overflow:hidden; border:1px solid var(--tv-border);">
-                            <div style="width:${largura}%; height:100%; background-color:var(--firjan-azul-ii); border-radius:999px;"></div>
-                        </div>
+            // Caso o JSON use o formato de grade simples (v.kpis sem blocos)
+            if (Array.isArray(v.kpis) && !Array.isArray(v.kpis_destaque)) {
+                const cols = Number(v.colunas) || (v.kpis.length <= 6 ? 3 : 4);
+                const cardsHtml = v.kpis.map(k => `
+                    <div class="kpi-card-grande">
+                        <div class="val">${fmtVal(k.valor)}</div>
+                        <div class="lbl">${k.label || ''}</div>
+                        ${k.detalhe ? `<div class="det">${k.detalhe}</div>` : ''}
                     </div>
-                `;
-            }).join('');
+                `).join('');
 
-            const senaiPct = Number(r.senai_pct ?? 0);
-            const sesiPct  = Number(r.sesi_pct ?? 0);
-            document.getElementById('pgen-leg-senai').textContent = `Firjan SENAI ${fmtPt(senaiPct, 1)}% (${r.senai_pgen_texto || '—'})`;
-            document.getElementById('pgen-leg-sesi').textContent  = `Firjan SESI ${fmtPt(sesiPct, 1)}% (${r.sesi_pgen_texto || '—'})`;
-            document.getElementById('barra-pgen-senai').style.width = `${Math.max(4, Math.min(96, senaiPct))}%`;
-            document.getElementById('barra-pgen-sesi').style.width  = `${Math.max(4, Math.min(96, sesiPct))}%`;
-            document.getElementById('pgen-qtd-cnaes-txt').textContent = `${r.cnaes_pgen_qtd ?? '—'} CNAEs PGEN`;
-        }
-
-        async function carregarCompulsorio() {
-            try {
-                const urlJson = new URL(ARQUIVO_COMPULSORIO, window.location.href).href;
-                const resp = await fetch(`${urlJson}?_=${Date.now()}`, { cache: 'no-store' });
-                if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-                const d = await resp.json();
-
-                if (d.ano_referencia) {
-                    document.querySelectorAll('.ano-ref').forEach(el => { el.textContent = d.ano_referencia; });
-                }
-
-                const r = d.resumo_peso || {};
-                const pct = Number(r.pct_pgen ?? 0);
-
-                document.getElementById('kpi-pgen').textContent  = r.arrecadacao_pgen_texto || '—';
-                document.getElementById('kpi-total').textContent = r.arrecadacao_total_texto || '—';
-                document.getElementById('kpi-pct').textContent   = `${fmtPt(pct, 1)}%`;
-
-                renderizarGraficoLinha(d.serie_anual || []);
-                renderizarRaioXPgen(d);
-            } catch (err) {
-                console.warn('Erro ao carregar compulsorio_pgen.json:', err);
-            }
-        }
-
-        /* ── DASHBOARD 2: RESULTADOS RDO ─────────────────────────────────── */
-        async function carregarResultadosRdo() {
-            try {
-                const urlJson = new URL(ARQUIVO_RDO, window.location.href).href;
-                const resp = await fetch(`${urlJson}?_=${Date.now()}`, { cache: 'no-store' });
-                if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-                const d = await resp.json();
-
-                if (d.titulo_visao) {
-                    document.getElementById('rdo-titulo').textContent = d.titulo_visao;
-                }
-                if (d.ultima_atualizacao) {
-                    document.getElementById('rdo-subtitulo').textContent =
-                        `Consolidado de Conexões e Base de Fornecedores • Firjan • Atualizado em ${d.ultima_atualizacao}`;
-                }
-
-                let destaques = Array.isArray(d.kpis_destaque) ? d.kpis_destaque : null;
-                let blocos    = Array.isArray(d.blocos) ? d.blocos : null;
-
-                if (!destaques && Array.isArray(d.kpis)) {
-                    const mapa = Object.fromEntries(d.kpis.map(k => [k.label, k]));
-                    destaques = [
-                        { label: 'Oportunidades Mapeadas', valor: mapa['Oportunidades']?.valor ?? d.kpis[1]?.valor, detalhe: `Em ${mapa['Edições']?.valor ?? 30} edições realizadas`, cor: 'azul' },
-                        { label: 'Empresas Presentes', valor: mapa['Empresas Presentes']?.valor ?? d.kpis[2]?.valor, detalhe: `${mapa['Extratos Personalizados']?.valor ?? 370} extratos personalizados`, cor: 'verde' },
-                        { label: 'Nota do Programa', valor: mapa['Nota do Programa']?.valor ?? d.kpis[7]?.valor, detalhe: 'Avaliação dos participantes (0–10)', cor: 'laranja' }
-                    ];
-                    blocos = [
-                        {
-                            titulo: 'Base Qualificada • Forms de Bens e Serviços',
-                            itens: [
-                                { nome: 'Bens e Serviços Potenciais', valor: mapa['Bens e Serviços Potenciais']?.valor ?? 0, pct: 100 },
-                                { nome: 'Fornecedores Potenciais', valor: mapa['Fornecedores Potenciais']?.valor ?? 0, pct: 68 },
-                                { nome: 'Respostas ao Forms', valor: mapa['Respostas ao Forms']?.valor ?? 0, pct: 35 }
-                            ]
-                        },
-                        {
-                            titulo: 'Tração & Entregas do Programa',
-                            itens: [
-                                { nome: 'Extratos Personalizados', valor: mapa['Extratos Personalizados']?.valor ?? 0, pct: 85 },
-                                { nome: 'Edições Realizadas', valor: mapa['Edições']?.valor ?? 0, pct: 60 }
-                            ]
-                        }
-                    ];
-                }
-
-                if (destaques) {
-                    const cores = ['azul', 'verde', 'laranja'];
-                    document.getElementById('rdo-kpis-destaque').innerHTML = destaques.slice(0, 3).map((k, idx) => `
-                        <div class="kpi-card ${k.cor || cores[idx % 3]}">
-                            <div class="kpi-label">${k.label || ''}</div>
-                            <div class="kpi-valor">${fmtValorRdo(k.valor)}</div>
-                            ${k.detalhe ? `<div class="kpi-detalhe">${k.detalhe}</div>` : ''}
-                        </div>
-                    `).join('');
-                }
-
-                if (blocos) {
-                    document.getElementById('rdo-blocos-container').innerHTML = blocos.slice(0, 2).map(b => `
-                        <div class="box-card">
-                            <div class="box-titulo">${b.titulo || ''}</div>
-                            <div class="rdo-lista">
-                                ${(b.itens || []).map(it => `
-                                    <div class="rdo-item">
-                                        <div class="rdo-topo">
-                                            <span class="rdo-nome">${it.nome || ''}</span>
-                                            <span class="rdo-val">${fmtValorRdo(it.valor)}</span>
-                                        </div>
-                                        <div class="rdo-trilho">
-                                            <div class="rdo-fill" style="width:${Math.max(8, Math.min(100, Number(it.pct) || 50))}%;"></div>
-                                        </div>
-                                    </div>
-                                `).join('')}
+                return `
+                    <section class="slide-item ${visivelClass}">
+                        <div class="visao-header ${corHeader}">
+                            <div class="visao-titulo">${v.titulo_visao || `Visão ${idx + 1}`}</div>
+                            <div class="visao-meta">
+                                ${v.ultima_atualizacao ? `<span class="visao-atualizacao">Atualizado: ${v.ultima_atualizacao}</span>` : ''}
+                                <span class="visao-badge">Visão ${idx + 1} de ${totalSlides}</span>
                             </div>
                         </div>
-                    `).join('');
-                }
-            } catch (err) {
-                console.warn('Erro ao carregar resultados_rdo.json:', err);
+                        <div class="kpis-grid-auto" style="--cols:${cols};">${cardsHtml}</div>
+                    </section>
+                `;
             }
+
+            // Formato padrão com 3 destaques no topo + 2 blocos na base
+            const destaquesHtml = (v.kpis_destaque || []).slice(0, 3).map(k => `
+                <div class="kpi-hero ${k.cor || ''}">
+                    <div class="kpi-hero-label">${k.label || ''}</div>
+                    <div class="kpi-hero-valor">${fmtVal(k.valor)}</div>
+                    ${k.detalhe ? `<div class="kpi-hero-detalhe">${k.detalhe}</div>` : ''}
+                </div>
+            `).join('');
+
+            const blocosHtml = (v.blocos || []).slice(0, 2).map(b => `
+                <div class="box-bloco">
+                    <div class="box-bloco-titulo">${b.titulo || ''}</div>
+                    <div class="lista-metricas">
+                        ${(b.itens || []).map(item => `
+                            <div class="metrica-item">
+                                <div class="metrica-topo">
+                                    <span class="metrica-nome">${item.nome || ''}</span>
+                                    <span class="metrica-valor">${fmtVal(item.valor)}</span>
+                                </div>
+                                <div class="trilho">
+                                    <div class="trilho-fill" style="width:${item.pct ?? 100}%;"></div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+
+            return `
+                <section class="slide-item ${visivelClass}">
+                    <div class="visao-header ${corHeader}">
+                        <div class="visao-titulo">${v.titulo_visao || `Visão ${idx + 1}`}</div>
+                        <div class="visao-meta">
+                            ${v.ultima_atualizacao ? `<span class="visao-atualizacao">Atualizado: ${v.ultima_atualizacao}</span>` : ''}
+                            <span class="visao-badge">Visão ${idx + 1} de ${totalSlides}</span>
+                        </div>
+                    </div>
+                    <div class="kpi-grid-3">${destaquesHtml}</div>
+                    <div class="blocos-grid-2">${blocosHtml}</div>
+                </section>
+            `;
         }
 
-        /* ── ROTAÇÃO ENTRE OS DASHBOARDS ─────────────────────────────────── */
+        async function carregarTodasVisoes() {
+            const container = document.getElementById('painel-container');
+            const tagStatus = document.getElementById('tag-status');
+            const visoes    = [];
+
+            for (const caminho of ARQUIVOS_VISOES) {
+                try {
+                    const urlJson = new URL(caminho, window.location.href).href;
+                    const resp = await fetch(`${urlJson}?_=${Date.now()}`, { cache: 'no-store' });
+                    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+                    visoes.push(await resp.json());
+                } catch (err) {
+                    console.warn('Erro ao ler JSON:', caminho, err);
+                }
+            }
+
+            let dadosAniv = null;
+            try {
+                const urlAniv = new URL(ARQUIVO_ANIVERSARIANTES, window.location.href).href;
+                const respAniv = await fetch(`${urlAniv}?_=${Date.now()}`, { cache: 'no-store' });
+                if (respAniv.ok) {
+                    dadosAniv = await respAniv.json();
+                }
+            } catch (err) {
+                console.warn('Erro ao ler aniversariantes_ggp.json:', err);
+            }
+
+            const totalSlides = visoes.length + (dadosAniv ? 1 : 0);
+
+            if (totalSlides === 0) {
+                tagStatus.textContent = 'Erro ao ler JSON';
+                return;
+            }
+
+            const slidesVisoesHtml = visoes
+                .map((v, idx) => montarHtmlVisaoJson(v, idx, totalSlides))
+                .join('');
+
+            const slideAnivHtml = dadosAniv
+                ? montarHtmlAniversariantes(dadosAniv, visoes.length, totalSlides)
+                : '';
+
+            container.innerHTML = slidesVisoesHtml + slideAnivHtml;
+
+            slidesAtivos = Array.from(container.querySelectorAll('.slide-item'));
+            if (indiceAtual >= slidesAtivos.length) indiceAtual = 0;
+            slidesAtivos.forEach((el, i) => {
+                el.classList.toggle('frame-visivel', i === indiceAtual);
+                el.classList.toggle('frame-oculto', i !== indiceAtual);
+            });
+
+            tagStatus.textContent = totalSlides === 1
+                ? '1 Visão Ativa'
+                : `${totalSlides} Visões em Rotação`;
+        }
+
         function iniciarBarraProgresso() {
             const barra = document.getElementById('progresso');
             barra.style.transition = 'none';
@@ -675,15 +702,14 @@ setInterval(() => {
         }
 
         function proximoSlide() {
-            if (slides.length <= 1) return;
-            slides[indiceAtual].classList.replace('frame-visivel', 'frame-oculto');
-            indiceAtual = (indiceAtual + 1) % slides.length;
-            slides[indiceAtual].classList.replace('frame-oculto', 'frame-visivel');
-            atualizarTagCabecalho();
+            if (slidesAtivos.length <= 1) return;
+            slidesAtivos[indiceAtual].classList.replace('frame-visivel', 'frame-oculto');
+            indiceAtual = (indiceAtual + 1) % slidesAtivos.length;
+            slidesAtivos[indiceAtual].classList.replace('frame-oculto', 'frame-visivel');
             iniciarBarraProgresso();
         }
 
-        /* ── NOTÍCIAS DE ÓLEO & GÁS ──────────────────────────────────────── */
+        // ── NOTÍCIAS DE ÓLEO & GÁS ────────────────────────────────────────
         const FEEDS_RSS = [
             'https://br.investing.com/rss/commodities_11.rss',
             'https://br.investing.com/rss/news_11.rss'
@@ -698,49 +724,82 @@ setInterval(() => {
             'equinor', 'shell', 'exxon', 'chevron', 'totalenergies', 'anp', 'ibama'
         ];
 
-        function normalizarChave(t) {
-            return (t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9\s]/g, '').replace(/\s+/g, ' ').trim();
+        function normalizarChave(texto) {
+            return (texto || '')
+                .toLowerCase()
+                .normalize('NFD')
+                .replace(/[̀-ͯ]/g, '')
+                .replace(/[^a-z0-9\s]/g, '')
+                .replace(/\s+/g, ' ')
+                .trim();
         }
 
-        function limparUrl(u) {
-            try { const parsed = new URL(u); return `${parsed.origin}${parsed.pathname}`; }
-            catch { return (u || '').split('?')[0].trim(); }
+        function limparUrl(url) {
+            try {
+                const u = new URL(url);
+                return `${u.origin}${u.pathname}`;
+            } catch {
+                return (url || '').split('?')[0].trim();
+            }
         }
 
-        function ehRelevantePetroleo(t) {
-            const lower = (t || '').toLowerCase();
-            return PALAVRAS_PETROLEO.some(p => lower.includes(p));
+        function ehRelevantePetroleo(titulo) {
+            const t = (titulo || '').toLowerCase();
+            return PALAVRAS_PETROLEO.some(palavra => t.includes(palavra));
         }
 
         async function carregarNoticiasDinamicas() {
             const ticker = document.getElementById('news-ticker');
             const vistosTitulo = new Set();
-            const vistosUrl = new Set();
-            const itens = [];
+            const vistosUrl    = new Set();
+            const itensUnicos  = [];
 
             for (const feedUrl of FEEDS_RSS) {
+                const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feedUrl)}&_=${Date.now()}`;
                 try {
-                    const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feedUrl)}&_=${Date.now()}`);
+                    const res  = await fetch(apiUrl);
                     const data = await res.json();
                     if (data.status === 'ok' && Array.isArray(data.items)) {
                         for (const item of data.items) {
-                            const titulo = (item.title || '').trim();
-                            if (!titulo) continue;
-                            const kTit = normalizarChave(titulo);
-                            const kUrl = limparUrl(item.link || '');
-                            if (vistosTitulo.has(kTit) || (kUrl && vistosUrl.has(kUrl))) continue;
-                            vistosTitulo.add(kTit);
-                            if (kUrl) vistosUrl.add(kUrl);
-                            itens.push({ title: titulo, foco: ehRelevantePetroleo(titulo) });
+                            const tituloLimpo = (item.title || '').trim();
+                            if (!tituloLimpo) continue;
+
+                            const chaveTitulo = normalizarChave(tituloLimpo);
+                            const chaveUrl    = limparUrl(item.link || '');
+
+                            if (vistosTitulo.has(chaveTitulo) || (chaveUrl && vistosUrl.has(chaveUrl))) {
+                                continue;
+                            }
+
+                            vistosTitulo.add(chaveTitulo);
+                            if (chaveUrl) vistosUrl.add(chaveUrl);
+
+                            itensUnicos.push({
+                                title: tituloLimpo,
+                                focoSetor: ehRelevantePetroleo(tituloLimpo)
+                            });
                         }
                     }
-                } catch {}
+                } catch (e) {
+                    console.warn('Falha ao carregar feed:', feedUrl, e);
+                }
             }
 
-            if (itens.length === 0) return;
-            const setor = itens.filter(i => i.foco);
-            const lista = setor.length >= 6 ? setor : [...setor, ...itens.filter(i => !i.foco).slice(0, 10 - setor.length)];
-            ticker.innerHTML = lista.map(i => `<span class="news-item">${i.title}</span>`).join('');
+            if (itensUnicos.length === 0) {
+                ticker.innerHTML = '<span class="news-item">Sincronizando feed de notícias de óleo, gás e energia...</span>';
+                return;
+            }
+
+            const noticiasSetor  = itensUnicos.filter(i => i.focoSetor);
+            const outrasNoticias = itensUnicos.filter(i => !i.focoSetor);
+
+            const listaFinal = noticiasSetor.length >= 6
+                ? noticiasSetor
+                : [...noticiasSetor, ...outrasNoticias.slice(0, 10 - noticiasSetor.length)];
+
+            ticker.innerHTML = listaFinal
+                .map(i => `<span class="news-item">${i.title}</span>`)
+                .join('');
 
             requestAnimationFrame(() => {
                 const larguraTotal = ticker.scrollWidth + window.innerWidth;
@@ -749,20 +808,14 @@ setInterval(() => {
             });
         }
 
-        /* ── INICIALIZAÇÃO ───────────────────────────────────────────────── */
         atualizarData();
         setInterval(atualizarData, 3600000);
 
-        document.addEventListener('DOMContentLoaded', () => {
-            carregarCompulsorio();
-            carregarResultadosRdo();
-            setInterval(() => {
-                carregarCompulsorio();
-                carregarResultadosRdo();
-            }, 900000);
+        document.addEventListener('DOMContentLoaded', async () => {
+            await carregarTodasVisoes();
+            setInterval(carregarTodasVisoes, 900000);
 
-            atualizarTagCabecalho();
-            if (slides.length > 1) {
+            if (slidesAtivos.length > 1) {
                 iniciarBarraProgresso();
                 setInterval(proximoSlide, TEMPO_TROCA_MS);
             }
