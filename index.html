@@ -7,7 +7,6 @@
     <style>
         :root {
             --firjan-azul: #0033A0;
-            --firjan-azul-vivo: #1f62e8;
             --firjan-azul-destaque: #3b82ff;
             --firjan-azul-claro: #8bb2ff;
             --bg-fundo: #090e1a;
@@ -28,267 +27,143 @@
             display: flex; flex-direction: column;
         }
 
-        /* ── BARRA DE PROGRESSO DA ROTAÇÃO ───────────────────────────────── */
-        #progresso-wrap {
-            flex-shrink: 0; height: 3px; width: 100%;
-            background-color: #162038;
-        }
-        #progresso {
-            height: 100%; width: 0%;
-            background: linear-gradient(90deg, var(--firjan-azul), var(--firjan-azul-destaque));
-        }
-
-        /* ── CABEÇALHO SUPERIOR INSTITUCIONAL ────────────────────────────── */
+        /* ── CABEÇALHO ───────────────────────────────────────────────────── */
         #top-bar {
-            flex-shrink: 0; height: 74px; padding: 0 28px;
+            flex-shrink: 0; height: 70px; padding: 0 28px;
             background: linear-gradient(90deg, #0d1526 0%, var(--bg-superficie) 50%, #0d1526 100%);
             border-bottom: 2px solid var(--firjan-azul);
             display: flex; justify-content: space-between; align-items: center;
             gap: 20px;
         }
-        .top-left { display: flex; align-items: center; gap: 18px; }
+        .top-left { display: flex; align-items: center; gap: 16px; }
         .ondas-firjan {
-            width: 50px; height: 40px; flex-shrink: 0;
+            width: 48px; height: 38px; flex-shrink: 0;
             color: var(--firjan-azul-destaque);
-            filter: drop-shadow(0 2px 10px rgba(59, 130, 255, 0.4));
         }
-        .divisor-header { width: 1.5px; height: 38px; background-color: var(--borda-sutil); }
-        .titulo-bloco { display: flex; flex-direction: column; gap: 2px; }
+        .divisor-header { width: 1.5px; height: 34px; background-color: var(--borda-sutil); }
         .top-title {
-            font-size: 21px; font-weight: 800; letter-spacing: 0.5px;
-            color: #ffffff; text-transform: uppercase; line-height: 1.1;
+            font-size: 20px; font-weight: 800; letter-spacing: 0.5px;
+            color: #ffffff; text-transform: uppercase;
         }
-        .top-subtitle { font-size: 13.5px; font-weight: 500; color: var(--texto-secundario); }
-        .top-right { display: flex; align-items: center; gap: 14px; }
-        .tag-gerencia {
-            background-color: rgba(0, 51, 160, 0.35);
-            border: 1px solid rgba(139, 178, 255, 0.35);
-            color: var(--firjan-azul-claro);
-            padding: 6px 14px; border-radius: 7px;
-            font-size: 13.5px; font-weight: 700;
-            letter-spacing: 0.4px; text-transform: uppercase;
-            white-space: nowrap;
-        }
+        .top-subtitle { font-size: 13px; color: var(--texto-secundario); }
         .data-box {
             background-color: var(--bg-cartao);
             border: 1px solid var(--borda-sutil);
             padding: 7px 16px; border-radius: 7px;
-            font-weight: 700; font-size: 15.5px;
-            color: var(--texto-principal);
+            font-weight: 700; font-size: 15px;
             white-space: nowrap;
         }
 
-        /* ── ÁREA CENTRAL MULTIPAINEL ────────────────────────────────────── */
+        /* ── ÁREA CENTRAL ────────────────────────────────────────────────── */
         #painel-container {
             flex: 1 1 0; min-height: 0;
-            position: relative; width: 100%;
+            width: 100%; padding: 18px 28px;
             background: radial-gradient(circle at top right, rgba(0, 51, 160, 0.20) 0%, var(--bg-fundo) 65%);
-            overflow: hidden;
-        }
-        .slide-item {
-            position: absolute; top: 0; left: 0;
-            width: 100%; height: 100%;
-            padding: 16px 28px;
-            transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
-                        transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
-            will-change: opacity, transform;
-        }
-        .frame-oculto {
-            opacity: 0; transform: translateY(10px) scale(0.994);
-            pointer-events: none; z-index: 1;
-        }
-        .frame-visivel {
-            opacity: 1; transform: translateY(0) scale(1);
-            pointer-events: auto; z-index: 2;
+            display: flex; flex-direction: column; gap: 16px;
         }
 
-        .painel-flex-col {
-            display: flex; flex-direction: column;
-            gap: 13px; height: 100%; width: 100%;
-        }
-        .kpi-grid-4 {
-            display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
+        /* 3 KPIs principais */
+        .kpi-row-3 {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
         }
         .kpi-card {
             background-color: var(--bg-superficie);
             border: 1.5px solid var(--borda-sutil);
-            border-radius: 10px; padding: 12px 18px;
-            display: flex; flex-direction: column; justify-content: center;
+            border-radius: 10px; padding: 16px 22px;
         }
-        .kpi-card.borda-azul  { border-left: 5px solid var(--firjan-azul-destaque); }
-        .kpi-card.borda-verde { border-left: 5px solid #22c55e; }
-        .kpi-card.borda-ambar { border-left: 5px solid #f59e0b; }
-        .kpi-card.borda-ciano { border-left: 5px solid #38bdf8; }
+        .kpi-card.verde { border-left: 5px solid #22c55e; }
+        .kpi-card.azul  { border-left: 5px solid var(--firjan-azul-destaque); }
+        .kpi-card.ciano { border-left: 5px solid #38bdf8; }
 
-        .kpi-titulo {
-            font-size: 12.5px; font-weight: 700; text-transform: uppercase;
-            letter-spacing: 0.5px; color: var(--texto-secundario);
+        .kpi-label {
+            font-size: 13px; font-weight: 700; text-transform: uppercase;
+            letter-spacing: 0.6px; color: var(--texto-secundario);
         }
-        .kpi-numero {
-            font-size: 34px; font-weight: 800; color: #ffffff;
-            line-height: 1.12; margin: 4px 0 2px;
-            font-variant-numeric: tabular-nums;
-        }
-        .kpi-sub { font-size: 13.5px; font-weight: 600; color: var(--firjan-azul-claro); }
-
-        /* Barra de peso PGEN vs. Demais CNAEs */
-        .peso-banner {
-            background-color: var(--bg-superficie);
-            border: 1.5px solid var(--borda-sutil);
-            border-radius: 10px; padding: 11px 18px;
-            display: flex; flex-direction: column; gap: 7px;
-        }
-        .peso-topo {
-            display: flex; justify-content: space-between; align-items: center;
-            font-size: 14px; font-weight: 700; gap: 12px;
-        }
-        .peso-legenda { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
-        .dot-leg {
-            display: inline-block; width: 11px; height: 11px;
-            border-radius: 3px; margin-right: 6px;
-        }
-        .peso-barra-track {
-            height: 16px; width: 100%; background-color: #090e1a;
-            border-radius: 999px; overflow: hidden;
-            display: flex; border: 1px solid var(--borda-sutil);
-        }
-        .peso-seg-pgen {
-            height: 100%;
-            background: linear-gradient(90deg, var(--firjan-azul), var(--firjan-azul-destaque));
-            transition: width 0.6s ease;
-        }
-        .peso-seg-outros {
-            height: 100%;
-            background: linear-gradient(90deg, #334875, #475569);
-            transition: width 0.6s ease;
+        .kpi-valor {
+            font-size: 40px; font-weight: 800; color: #ffffff;
+            margin-top: 6px; font-variant-numeric: tabular-nums;
         }
 
-        /* Grid principal: Gráfico Anual + Top CNAEs & Instituições */
-        .corpo-grid-2 {
+        /* Área inferior: Gráfico de Linha (% ao longo dos anos) + Indicador Visual */
+        .bottom-grid {
             flex: 1 1 0; min-height: 0;
-            display: grid; grid-template-columns: 1.45fr 1fr; gap: 16px;
+            display: grid; grid-template-columns: 1.65fr 1fr; gap: 16px;
         }
-        .box-painel {
+        .box-card {
             background-color: var(--bg-superficie);
             border: 1.5px solid var(--borda-sutil);
-            border-radius: 10px; padding: 14px 18px;
+            border-radius: 10px; padding: 16px 20px;
             display: flex; flex-direction: column; min-height: 0;
         }
-        .box-topo {
-            display: flex; justify-content: space-between; align-items: center;
-            padding-bottom: 9px; margin-bottom: 10px;
-            border-bottom: 1px solid var(--borda-sutil); gap: 10px;
-        }
-        .box-topo h2 {
+        .box-titulo {
             font-size: 15px; font-weight: 800; text-transform: uppercase;
-            letter-spacing: 0.4px; color: #ffffff;
+            letter-spacing: 0.5px; color: #ffffff; margin-bottom: 10px;
         }
 
-        /* Gráfico anual de barras verticais (PGEN vs Total) */
-        .chart-anual-grid {
-            flex: 1; display: grid;
-            grid-template-columns: repeat(var(--cols-ano, 10), 1fr);
-            gap: 6px; align-items: end; padding-top: 18px;
-            min-height: 0;
+        .linha-svg-wrap {
+            flex: 1; min-height: 0; width: 100%;
+            display: flex; align-items: center; justify-content: center;
         }
-        .ano-col {
-            height: 100%; display: flex; flex-direction: column;
-            justify-content: flex-end; align-items: center; gap: 5px;
-            min-width: 0;
-        }
-        .ano-pct-topo {
-            font-size: 11px; font-weight: 800; color: #4ade80;
-            font-variant-numeric: tabular-nums; white-space: nowrap;
-        }
-        .barras-ano-par {
-            flex: 1; width: 100%; display: flex; align-items: flex-end;
-            justify-content: center; gap: 3px;
-            border-bottom: 1px solid var(--borda-sutil); padding-bottom: 4px;
-            min-height: 0;
-        }
-        .barra-a {
-            width: 44%; max-width: 18px; border-radius: 4px 4px 0 0;
-            position: relative; display: flex; justify-content: center;
-            transition: height 0.5s ease;
-        }
-        .barra-a span {
-            position: absolute; top: -15px; font-size: 10px;
-            font-weight: 700; font-variant-numeric: tabular-nums;
-            white-space: nowrap;
-        }
-        .barra-total { background: linear-gradient(180deg, #3b82ff 0%, #0033A0 100%); }
-        .barra-total span { color: #9ec0ff; }
-        .barra-pgen  { background: linear-gradient(180deg, #22c55e 0%, #15803d 100%); }
-        .barra-pgen span  { color: #86efac; }
-        .ano-label {
-            font-size: 12px; font-weight: 700; color: #ffffff;
-            font-variant-numeric: tabular-nums;
+        .linha-svg-wrap svg {
+            width: 100%; height: 100%; overflow: visible;
         }
 
-        /* Coluna direita */
-        .stack-direita {
-            display: flex; flex-direction: column; gap: 13px; min-height: 0;
+        /* Indicador visual (sem números extras) */
+        .indicador-visual-box {
+            flex: 1; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; gap: 18px;
+            padding: 8px 12px;
         }
-        .lista-barras {
-            display: flex; flex-direction: column; justify-content: center;
-            gap: 8px; flex: 1;
-        }
-        .linha-barra { display: flex; flex-direction: column; gap: 3px; }
-        .linha-topo {
-            display: flex; justify-content: space-between; align-items: baseline;
-            font-size: 13.5px; gap: 8px;
-        }
-        .linha-nome {
-            font-weight: 700; color: #ffffff;
-            overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-        }
-        .linha-val {
-            font-weight: 800; color: var(--firjan-azul-claro);
-            font-variant-numeric: tabular-nums; white-space: nowrap;
-        }
-        .trilho-barra {
-            height: 9px; width: 100%; background-color: #090e1a;
-            border-radius: 999px; overflow: hidden; border: 1px solid var(--borda-sutil);
-        }
-        .fill-barra {
-            height: 100%;
-            background: linear-gradient(90deg, var(--firjan-azul), var(--firjan-azul-destaque));
+        .termometro-trilha {
+            width: 100%; height: 32px;
+            background-color: #090e1a;
+            border: 1.5px solid var(--borda-sutil);
             border-radius: 999px;
+            padding: 4px;
+            display: flex; align-items: center;
         }
-
-        .inst-grid-2 {
-            display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
-            flex: 1; align-items: center;
+        .termometro-preenchimento {
+            height: 100%; border-radius: 999px;
+            background: linear-gradient(90deg, #0033A0 0%, #3b82ff 55%, #22c55e 100%);
+            transition: width 0.7s ease;
         }
-        .inst-card {
-            background-color: var(--bg-cartao);
-            border: 1px solid var(--borda-sutil);
-            border-left: 4px solid var(--firjan-azul-destaque);
-            border-radius: 8px; padding: 10px 14px;
+        .faixas-visuais {
+            width: 100%; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
         }
-        .inst-nome { font-size: 12px; font-weight: 800; color: var(--texto-secundario); text-transform: uppercase; }
-        .inst-val  { font-size: 22px; font-weight: 800; color: #ffffff; margin: 2px 0; font-variant-numeric: tabular-nums; }
-        .inst-pct  { font-size: 13px; font-weight: 700; color: var(--firjan-azul-claro); }
+        .faixa-bloco {
+            height: 12px; border-radius: 6px;
+            background-color: #1b2846; opacity: 0.35;
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+        .faixa-bloco.ativa {
+            opacity: 1; transform: scaleY(1.15);
+            background: linear-gradient(90deg, var(--firjan-azul-destaque), #22c55e);
+        }
+        .legenda-visual-simples {
+            width: 100%; display: flex; justify-content: space-between;
+            font-size: 12.5px; font-weight: 700; color: var(--texto-secundario);
+            text-transform: uppercase; letter-spacing: 0.4px;
+        }
 
         /* ── BARRA DE NOTÍCIAS ───────────────────────────────────────────── */
         #news-bar {
-            flex-shrink: 0; height: 72px; background-color: #070b14;
+            flex-shrink: 0; height: 68px; background-color: #070b14;
             color: var(--texto-principal); display: flex; align-items: center;
             overflow: hidden; border-top: 2px solid var(--firjan-azul); position: relative;
         }
         #news-label {
             background-color: var(--firjan-azul); color: #ffffff; font-weight: 800;
-            padding: 0 24px; height: 100%; display: flex; align-items: center;
+            padding: 0 22px; height: 100%; display: flex; align-items: center;
             position: absolute; left: 0; z-index: 10;
-            text-transform: uppercase; font-size: 21px; letter-spacing: 0.6px;
+            text-transform: uppercase; font-size: 19px;
         }
         #news-ticker-container {
-            flex-grow: 1; overflow: hidden; padding-left: 185px; white-space: nowrap;
+            flex-grow: 1; overflow: hidden; padding-left: 175px; white-space: nowrap;
         }
         #news-ticker {
             display: inline-block; white-space: nowrap;
             animation: tickerScroll 180s linear infinite;
-            font-size: 24px; font-weight: 600;
+            font-size: 22px; font-weight: 600;
             will-change: transform; transform: translateZ(0);
         }
         .news-item { margin-right: 70px; }
@@ -300,14 +175,12 @@
 
         /* ── RODAPÉ TRADINGVIEW ──────────────────────────────────────────── */
         #ticker-footer {
-            flex-shrink: 0; height: 78px; width: 100%;
+            flex-shrink: 0; height: 76px; width: 100%;
             background-color: var(--bg-fundo); border-top: 1px solid var(--borda-sutil);
         }
     </style>
 </head>
 <body>
-
-    <div id="progresso-wrap"><div id="progresso"></div></div>
 
     <header id="top-bar">
         <div class="top-left">
@@ -317,106 +190,58 @@
                 <path d="M6 70C34 70 52 58 82 58C96 58 106 61 114 64V77C106 74 96 71 82 71C52 71 34 83 6 83V70Z" fill="currentColor"/>
             </svg>
             <div class="divisor-header"></div>
-            <div class="titulo-bloco">
+            <div>
                 <div class="top-title">PAINEL DE GESTÃO À VISTA PGEN</div>
-                <div class="top-subtitle">Gerência de Projetos de Petróleo, Gás, Energias e Naval</div>
+                <div class="top-subtitle">Compulsório • Petróleo, Gás, Energias e Naval</div>
             </div>
         </div>
-        <div class="top-right">
-            <span class="tag-gerencia">Compulsório PGEN</span>
-            <span class="data-box" id="data-tv">--/--/----</span>
-        </div>
+        <span class="data-box" id="data-tv">--/--/----</span>
     </header>
 
     <main id="painel-container">
+        <!-- 1. KPIs PRINCIPAIS -->
+        <div class="kpi-row-3">
+            <div class="kpi-card verde">
+                <div class="kpi-label">Arrecadação PGEN (<span class="ano-ref">2025</span>)</div>
+                <div class="kpi-valor" id="kpi-pgen">—</div>
+            </div>
+            <div class="kpi-card azul">
+                <div class="kpi-label">Arrecadação Total (<span class="ano-ref">2025</span>)</div>
+                <div class="kpi-valor" id="kpi-total">—</div>
+            </div>
+            <div class="kpi-card ciano">
+                <div class="kpi-label">Peso do PGEN no Total</div>
+                <div class="kpi-valor" id="kpi-pct">—</div>
+            </div>
+        </div>
 
-        <!-- DASHBOARD COMPULSÓRIO PGEN -->
-        <section class="slide-item frame-visivel" id="painel-compulsorio-pgen">
-            <div class="painel-flex-col">
-                <div class="kpi-grid-4">
-                    <div class="kpi-card borda-verde">
-                        <div class="kpi-titulo">Arrecadação PGEN (<span class="ano-ref-txt">2025</span>)</div>
-                        <div class="kpi-numero" id="pgen-kpi-valor">—</div>
-                        <div class="kpi-sub">CNAEs marcados PGEN = Sim</div>
-                    </div>
-                    <div class="kpi-card borda-azul">
-                        <div class="kpi-titulo">Arrecadação Total (<span class="ano-ref-txt">2025</span>)</div>
-                        <div class="kpi-numero" id="pgen-kpi-total">—</div>
-                        <div class="kpi-sub" id="pgen-kpi-outros">Demais CNAEs: —</div>
-                    </div>
-                    <div class="kpi-card borda-ciano">
-                        <div class="kpi-titulo">Peso do PGEN no Total</div>
-                        <div class="kpi-numero" id="pgen-kpi-pct">—</div>
-                        <div class="kpi-sub" id="pgen-kpi-peso-sub">Participação sobre o arrecadado</div>
-                    </div>
-                    <div class="kpi-card borda-ambar">
-                        <div class="kpi-titulo">CNAEs PGEN Mapeados</div>
-                        <div class="kpi-numero" id="pgen-kpi-cnaes">—</div>
-                        <div class="kpi-sub">Petróleo, Gás, Energias e Naval</div>
-                    </div>
-                </div>
+        <!-- 2. GRÁFICO DE LINHA (% AO LONGO DOS ANOS) + INDICADOR VISUAL -->
+        <div class="bottom-grid">
+            <div class="box-card">
+                <div class="box-titulo">Participação PGEN ao Longo dos Anos (%)</div>
+                <div class="linha-svg-wrap" id="grafico-linha-pct"></div>
+            </div>
 
-                <!-- Barra proporcional: Peso PGEN vs. Demais CNAEs -->
-                <div class="peso-banner">
-                    <div class="peso-topo">
-                        <span>PESO DO COMPULSÓRIO PGEN SOBRE A ARRECADAÇÃO TOTAL (<span class="ano-ref-txt">2025</span>)</span>
-                        <div class="peso-legenda">
-                            <span><i class="dot-leg" style="background:#22c55e;"></i>PGEN: <strong id="leg-pgen-pct">—</strong></span>
-                            <span><i class="dot-leg" style="background:#334875;"></i>Demais CNAEs: <strong id="leg-outros-pct">—</strong></span>
-                        </div>
+            <div class="box-card">
+                <div class="box-titulo">Termômetro de Peso Setorial</div>
+                <div class="indicador-visual-box">
+                    <div class="termometro-trilha">
+                        <div class="termometro-preenchimento" id="termometro-fill" style="width: 0%;"></div>
                     </div>
-                    <div class="peso-barra-track">
-                        <div class="peso-seg-pgen" id="barra-peso-pgen" style="width:0%;"></div>
-                        <div class="peso-seg-outros" id="barra-peso-outros" style="width:100%;"></div>
+                    <div class="faixas-visuais" id="faixas-visuais">
+                        <div class="faixa-bloco"></div>
+                        <div class="faixa-bloco"></div>
+                        <div class="faixa-bloco"></div>
+                        <div class="faixa-bloco"></div>
                     </div>
-                </div>
-
-                <!-- Gráfico Histórico Anual + Top CNAEs & Instituições -->
-                <div class="corpo-grid-2">
-                    <div class="box-painel">
-                        <div class="box-topo">
-                            <h2>Evolução Anual — Arrecadação Total vs. PGEN (R$ mi)</h2>
-                            <div class="peso-legenda" style="font-size:12px;">
-                                <span><i class="dot-leg" style="background:#3b82ff;"></i>Total</span>
-                                <span><i class="dot-leg" style="background:#22c55e;"></i>PGEN</span>
-                                <span style="color:#4ade80;">Topo: % PGEN</span>
-                            </div>
-                        </div>
-                        <div class="chart-anual-grid" id="chart-pgen-anual"></div>
-                    </div>
-
-                    <div class="stack-direita">
-                        <div class="box-painel" style="flex: 1.35;">
-                            <div class="box-topo">
-                                <h2>Top 5 CNAEs PGEN (<span class="ano-ref-txt">2025</span>)</h2>
-                                <span style="font-size:12.5px; color:var(--texto-secundario);">Contribuição</span>
-                            </div>
-                            <div class="lista-barras" id="lista-top-cnaes-pgen"></div>
-                        </div>
-
-                        <div class="box-painel" style="flex: 0.75;">
-                            <div class="box-topo">
-                                <h2>Distribuição PGEN por Instituição (<span class="ano-ref-txt">2025</span>)</h2>
-                                <span style="font-size:12.5px; color:var(--texto-secundario);">SENAI / SESI</span>
-                            </div>
-                            <div class="inst-grid-2">
-                                <div class="inst-card">
-                                    <div class="inst-nome">SENAI</div>
-                                    <div class="inst-val" id="pgen-senai-val">—</div>
-                                    <div class="inst-pct" id="pgen-senai-pct">—</div>
-                                </div>
-                                <div class="inst-card" style="border-left-color:#22c55e;">
-                                    <div class="inst-nome">SESI</div>
-                                    <div class="inst-val" id="pgen-sesi-val">—</div>
-                                    <div class="inst-pct" id="pgen-sesi-pct">—</div>
-                                </div>
-                            </div>
-                        </div>
+                    <div class="legenda-visual-simples">
+                        <span>Baixo peso</span>
+                        <span>Relevante</span>
+                        <span>Peso elevado</span>
                     </div>
                 </div>
             </div>
-        </section>
-
+        </div>
     </main>
 
     <div id="news-bar">
@@ -436,10 +261,7 @@
     </div>
 
     <script>
-        const ARQUIVO_COMPULSORIO = './compulsorio_pgen.json';
-        const TEMPO_TROCA_MS      = 60000;
-        const slides              = Array.from(document.querySelectorAll('.slide-item'));
-        let indiceAtual           = 0;
+        const ARQUIVO_JSON = './compulsorio_pgen.json';
 
         function fmtPt(num, dec = 1) {
             return Number(num || 0).toLocaleString('pt-BR', {
@@ -451,100 +273,91 @@
         function atualizarData() {
             const el = document.getElementById('data-tv');
             if (!el) return;
-            const formatada = new Date().toLocaleDateString('pt-BR', {
+            const s = new Date().toLocaleDateString('pt-BR', {
                 timeZone: 'America/Sao_Paulo',
-                weekday: 'long',
-                day: '2-digit',
-                month: 'long',
-                year: 'numeric'
+                weekday: 'long', day: '2-digit', month: 'long', year: 'numeric'
             });
-            el.textContent = formatada.charAt(0).toUpperCase() + formatada.slice(1);
+            el.textContent = s.charAt(0).toUpperCase() + s.slice(1);
         }
 
-        async function carregarCompulsorioPgen() {
+        function renderizarGraficoLinha(serie) {
+            const wrap = document.getElementById('grafico-linha-pct');
+            if (!Array.isArray(serie) || serie.length === 0) return;
+
+            const w = 760, h = 230;
+            const padL = 44, padR = 20, padT = 24, padB = 34;
+            const plotW = w - padL - padR;
+            const plotH = h - padT - padB;
+
+            const valores = serie.map(d => Number(d.pct_pgen) || 0);
+            const minV = Math.max(0, Math.floor((Math.min(...valores) - 3) / 5) * 5);
+            const maxV = Math.min(100, Math.ceil((Math.max(...valores) + 3) / 5) * 5);
+            const span = Math.max(1, maxV - minV);
+
+            const pontos = serie.map((d, idx) => {
+                const x = padL + (serie.length === 1 ? plotW / 2 : (idx / (serie.length - 1)) * plotW);
+                const y = padT + plotH - (((Number(d.pct_pgen) || 0) - minV) / span) * plotH;
+                return { x, y, ano: d.ano, pct: Number(d.pct_pgen) || 0 };
+            });
+
+            const polylinePts = pontos.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+            const areaPts = [
+                `${pontos[0].x.toFixed(1)},${(padT + plotH).toFixed(1)}`,
+                ...pontos.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`),
+                `${pontos[pontos.length - 1].x.toFixed(1)},${(padT + plotH).toFixed(1)}`
+            ].join(' ');
+
+            wrap.innerHTML = `
+                <svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Gráfico de linha do percentual PGEN por ano">
+                    <defs>
+                        <linearGradient id="areaPgenGrad" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#3b82ff" stop-opacity="0.35"/>
+                            <stop offset="100%" stop-color="#3b82ff" stop-opacity="0.02"/>
+                        </linearGradient>
+                    </defs>
+                    <line x1="${padL}" y1="${padT + plotH}" x2="${w - padR}" y2="${padT + plotH}" stroke="#263659" stroke-width="1.5"/>
+                    <polygon points="${areaPts}" fill="url(#areaPgenGrad)"/>
+                    <polyline fill="none" stroke="#3b82ff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" points="${polylinePts}"/>
+                    ${pontos.map(p => `
+                        <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="5" fill="#22c55e" stroke="#090e1a" stroke-width="2"/>
+                        <text x="${p.x.toFixed(1)}" y="${(p.y - 10).toFixed(1)}" text-anchor="middle" fill="#e2e8f0" font-size="11.5" font-weight="700">${fmtPt(p.pct, 1)}%</text>
+                        <text x="${p.x.toFixed(1)}" y="${(padT + plotH + 20).toFixed(1)}" text-anchor="middle" fill="#b3c0d9" font-size="12" font-weight="700">${p.ano}</text>
+                    `).join('')}
+                </svg>
+            `;
+        }
+
+        function renderizarIndicadorVisual(pct) {
+            const clamped = Math.max(5, Math.min(100, Number(pct) || 0));
+            document.getElementById('termometro-fill').style.width = `${clamped}%`;
+
+            const blocos = Array.from(document.querySelectorAll('#faixas-visuais .faixa-bloco'));
+            const qtdAtivos = Math.max(1, Math.min(4, Math.ceil((clamped / 100) * 4)));
+            blocos.forEach((b, i) => b.classList.toggle('ativa', i < qtdAtivos));
+        }
+
+        async function carregarPainel() {
             try {
-                const resp = await fetch(`${ARQUIVO_COMPULSORIO}?_=${Date.now()}`, { cache: 'no-store' });
+                const resp = await fetch(`${ARQUIVO_JSON}?_=${Date.now()}`, { cache: 'no-store' });
                 if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
                 const d = await resp.json();
 
-                const anoRef = d.ano_referencia || 2025;
-                document.querySelectorAll('.ano-ref-txt').forEach(el => { el.textContent = anoRef; });
+                if (d.ano_referencia) {
+                    document.querySelectorAll('.ano-ref').forEach(el => { el.textContent = d.ano_referencia; });
+                }
 
                 const r = d.resumo_peso || {};
-                const pctPgen = Number(r.pct_pgen ?? 0);
-                const pctOutros = Number(r.pct_nao_pgen ?? Math.max(0, 100 - pctPgen));
+                const pct = Number(r.pct_pgen ?? 0);
 
-                document.getElementById('pgen-kpi-valor').textContent = r.arrecadacao_pgen_texto || '—';
-                document.getElementById('pgen-kpi-total').textContent = r.arrecadacao_total_texto || '—';
-                document.getElementById('pgen-kpi-outros').textContent = `Demais CNAEs: ${r.arrecadacao_nao_pgen_texto || '—'}`;
-                document.getElementById('pgen-kpi-pct').textContent = `${fmtPt(pctPgen, 1)}%`;
-                document.getElementById('pgen-kpi-peso-sub').textContent = `${r.arrecadacao_pgen_texto || ''} de ${r.arrecadacao_total_texto || ''}`;
-                document.getElementById('pgen-kpi-cnaes').textContent = r.cnaes_pgen_qtd ?? '—';
+                document.getElementById('kpi-pgen').textContent  = r.arrecadacao_pgen_texto || '—';
+                document.getElementById('kpi-total').textContent = r.arrecadacao_total_texto || '—';
+                document.getElementById('kpi-pct').textContent   = `${fmtPt(pct, 1)}%`;
 
-                document.getElementById('leg-pgen-pct').textContent = `${fmtPt(pctPgen, 2)}% (${r.arrecadacao_pgen_texto || ''})`;
-                document.getElementById('leg-outros-pct').textContent = `${fmtPt(pctOutros, 2)}% (${r.arrecadacao_nao_pgen_texto || ''})`;
-                document.getElementById('barra-peso-pgen').style.width = `${Math.max(2, Math.min(98, pctPgen))}%`;
-                document.getElementById('barra-peso-outros').style.width = `${Math.max(2, Math.min(98, pctOutros))}%`;
-
-                document.getElementById('pgen-senai-val').textContent = r.senai_pgen_texto || '—';
-                document.getElementById('pgen-senai-pct').textContent = `${fmtPt(r.senai_pct, 1)}% do PGEN`;
-                document.getElementById('pgen-sesi-val').textContent = r.sesi_pgen_texto || '—';
-                document.getElementById('pgen-sesi-pct').textContent = `${fmtPt(r.sesi_pct, 1)}% do PGEN`;
-
-                // Gráfico histórico anual (Total vs. PGEN + % no topo)
-                const serie = Array.isArray(d.serie_anual) ? d.serie_anual : [];
-                const chartEl = document.getElementById('chart-pgen-anual');
-                chartEl.style.setProperty('--cols-ano', serie.length || 10);
-                const maxValMi = Math.max(1, ...serie.map(a => Number(a.total_mi) || 0));
-
-                chartEl.innerHTML = serie.map(a => {
-                    const totMi = Number(a.total_mi) || 0;
-                    const pgenMi = Number(a.pgen_mi) || 0;
-                    const hTot = Math.max(8, Math.round((totMi / maxValMi) * 78));
-                    const hPgen = Math.max(6, Math.round((pgenMi / maxValMi) * 78));
-                    return `
-                        <div class="ano-col">
-                            <div class="ano-pct-topo">${fmtPt(a.pct_pgen, 1)}%</div>
-                            <div class="barras-ano-par">
-                                <div class="barra-a barra-total" style="height:${hTot}%;"><span>${Math.round(totMi)}</span></div>
-                                <div class="barra-a barra-pgen" style="height:${hPgen}%;"><span>${Math.round(pgenMi)}</span></div>
-                            </div>
-                            <div class="ano-label">${a.ano}</div>
-                        </div>
-                    `;
-                }).join('');
-
-                // Top 5 CNAEs PGEN
-                const topCnaes = Array.isArray(d.top_cnaes) ? d.top_cnaes.slice(0, 5) : [];
-                document.getElementById('lista-top-cnaes-pgen').innerHTML = topCnaes.map(c => `
-                    <div class="linha-barra">
-                        <div class="linha-topo">
-                            <span class="linha-nome" title="${c.nome}">${c.nome}</span>
-                            <span class="linha-val">${c.valor_texto}</span>
-                        </div>
-                        <div class="trilho-barra"><div class="fill-barra" style="width:${c.pct || 0}%;"></div></div>
-                    </div>
-                `).join('');
+                renderizarGraficoLinha(d.serie_anual || []);
+                renderizarIndicadorVisual(pct);
             } catch (err) {
                 console.warn('Erro ao carregar compulsorio_pgen.json:', err);
             }
-        }
-
-        function iniciarBarraProgresso() {
-            const barra = document.getElementById('progresso');
-            barra.style.transition = 'none';
-            barra.style.width = '0%';
-            void barra.offsetWidth;
-            barra.style.transition = `width ${TEMPO_TROCA_MS}ms linear`;
-            barra.style.width = '100%';
-        }
-
-        function proximoSlide() {
-            if (slides.length <= 1) return;
-            slides[indiceAtual].classList.replace('frame-visivel', 'frame-oculto');
-            indiceAtual = (indiceAtual + 1) % slides.length;
-            slides[indiceAtual].classList.replace('frame-oculto', 'frame-visivel');
-            iniciarBarraProgresso();
         }
 
         const FEEDS_RSS = [
@@ -561,87 +374,53 @@
             'equinor', 'shell', 'exxon', 'chevron', 'totalenergies', 'anp', 'ibama'
         ];
 
-        function normalizarChave(texto) {
-            return (texto || '')
-                .toLowerCase()
-                .normalize('NFD')
-                .replace(/[\u0300-\u036f]/g, '')
-                .replace(/[^a-z0-9\s]/g, '')
-                .replace(/\s+/g, ' ')
-                .trim();
+        function normalizarChave(t) {
+            return (t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9\s]/g, '').replace(/\s+/g, ' ').trim();
         }
 
-        function limparUrl(url) {
-            try {
-                const u = new URL(url);
-                return `${u.origin}${u.pathname}`;
-            } catch {
-                return (url || '').split('?')[0].trim();
-            }
+        function limparUrl(u) {
+            try { const parsed = new URL(u); return `${parsed.origin}${parsed.pathname}`; }
+            catch { return (u || '').split('?')[0].trim(); }
         }
 
-        function ehRelevantePetroleo(titulo) {
-            const t = (titulo || '').toLowerCase();
-            return PALAVRAS_PETROLEO.some(palavra => t.includes(palavra));
+        function ehRelevantePetroleo(t) {
+            const lower = (t || '').toLowerCase();
+            return PALAVRAS_PETROLEO.some(p => lower.includes(p));
         }
 
         async function carregarNoticiasDinamicas() {
             const ticker = document.getElementById('news-ticker');
             const vistosTitulo = new Set();
-            const vistosUrl    = new Set();
-            const itensUnicos  = [];
+            const vistosUrl = new Set();
+            const itens = [];
 
             for (const feedUrl of FEEDS_RSS) {
-                const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feedUrl)}&_=${Date.now()}`;
                 try {
-                    const res  = await fetch(apiUrl);
+                    const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feedUrl)}&_=${Date.now()}`);
                     const data = await res.json();
                     if (data.status === 'ok' && Array.isArray(data.items)) {
                         for (const item of data.items) {
-                            const tituloLimpo = (item.title || '').trim();
-                            if (!tituloLimpo) continue;
-
-                            const chaveTitulo = normalizarChave(tituloLimpo);
-                            const chaveUrl    = limparUrl(item.link || '');
-
-                            if (vistosTitulo.has(chaveTitulo) || (chaveUrl && vistosUrl.has(chaveUrl))) {
-                                continue;
-                            }
-
-                            vistosTitulo.add(chaveTitulo);
-                            if (chaveUrl) vistosUrl.add(chaveUrl);
-
-                            itensUnicos.push({
-                                title: tituloLimpo,
-                                focoSetor: ehRelevantePetroleo(tituloLimpo)
-                            });
+                            const titulo = (item.title || '').trim();
+                            if (!titulo) continue;
+                            const kTit = normalizarChave(titulo);
+                            const kUrl = limparUrl(item.link || '');
+                            if (vistosTitulo.has(kTit) || (kUrl && vistosUrl.has(kUrl))) continue;
+                            vistosTitulo.add(kTit);
+                            if (kUrl) vistosUrl.add(kUrl);
+                            itens.push({ title: titulo, foco: ehRelevantePetroleo(titulo) });
                         }
                     }
-                } catch (e) {
-                    console.warn('Falha ao carregar feed:', feedUrl, e);
-                }
+                } catch {}
             }
 
-            if (itensUnicos.length === 0) {
-                ticker.innerHTML = '<span class="news-item">Sincronizando feed de notícias de óleo, gás e energia...</span>';
-                return;
-            }
-
-            const noticiasSetor  = itensUnicos.filter(i => i.focoSetor);
-            const outrasNoticias = itensUnicos.filter(i => !i.focoSetor);
-
-            const listaFinal = noticiasSetor.length >= 6
-                ? noticiasSetor
-                : [...noticiasSetor, ...outrasNoticias.slice(0, 10 - noticiasSetor.length)];
-
-            ticker.innerHTML = listaFinal
-                .map(i => `<span class="news-item">${i.title}</span>`)
-                .join('');
+            if (itens.length === 0) return;
+            const setor = itens.filter(i => i.foco);
+            const lista = setor.length >= 6 ? setor : [...setor, ...itens.filter(i => !i.foco).slice(0, 10 - setor.length)];
+            ticker.innerHTML = lista.map(i => `<span class="news-item">${i.title}</span>`).join('');
 
             requestAnimationFrame(() => {
                 const larguraTotal = ticker.scrollWidth + window.innerWidth;
-                const duracaoSeg   = Math.max(45, Math.round(larguraTotal / 90));
-                ticker.style.animationDuration = `${duracaoSeg}s`;
+                ticker.style.animationDuration = `${Math.max(45, Math.round(larguraTotal / 90))}s`;
             });
         }
 
@@ -649,14 +428,8 @@
         setInterval(atualizarData, 3600000);
 
         document.addEventListener('DOMContentLoaded', () => {
-            carregarCompulsorioPgen();
-            setInterval(carregarCompulsorioPgen, 900000);
-
-            if (slides.length > 1) {
-                iniciarBarraProgresso();
-                setInterval(proximoSlide, TEMPO_TROCA_MS);
-            }
-
+            carregarPainel();
+            setInterval(carregarPainel, 900000);
             carregarNoticiasDinamicas();
             setInterval(carregarNoticiasDinamicas, 1800000);
         });
