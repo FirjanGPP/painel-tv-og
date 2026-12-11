@@ -3,19 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gestão à Vista PGEN — Firjan</title>
+    <title>Painel de Gestão à Vista PGEN — Firjan</title>
     <style>
         :root {
             --firjan-azul: #0033A0;
             --firjan-azul-destaque: #3b82ff;
-            --firjan-azul-claro: #9ec0ff;
+            --firjan-azul-claro: #8bb2ff;
             --bg-fundo: #090e1a;
             --bg-superficie: #10182b;
-            --bg-cartao: #16223c;
-            --borda-sutil: #293b61;
-            --texto-principal: #f8fafc;
-            --texto-secundario: #c2d0e8;
+            --bg-cartao: #152038;
+            --borda-sutil: #263659;
+            --texto-principal: #f4f7fc;
+            --texto-secundario: #b3c0d9;
             --ouro: #fbbf24;
+            --verde: #22c55e;
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -31,329 +32,270 @@
         /* ── BARRA DE PROGRESSO DA ROTAÇÃO ───────────────────────────────── */
         #progresso-wrap {
             flex-shrink: 0; height: 4px; width: 100%;
-            background-color: #162038;
+            background-color: #131d33;
         }
         #progresso {
             height: 100%; width: 0%;
             background: linear-gradient(90deg, var(--firjan-azul), var(--firjan-azul-destaque));
         }
 
-        /* ── CABEÇALHO SUPERIOR INSTITUCIONAL ────────────────────────────── */
+        /* ── CABEÇALHO CLEAN (ONDAS TOM SOBRE TOM) ───────────────────────── */
         #top-bar {
-            flex-shrink: 0; height: 74px; padding: 0 32px;
-            background: linear-gradient(90deg, #0d1526 0%, var(--bg-superficie) 50%, #0d1526 100%);
+            flex-shrink: 0; height: 68px; padding: 0 28px;
+            background: linear-gradient(90deg, #0c1324 0%, var(--bg-superficie) 50%, #0c1324 100%);
             border-bottom: 2px solid var(--firjan-azul);
             display: flex; justify-content: space-between; align-items: center;
             gap: 20px;
         }
-        .top-left { display: flex; align-items: center; gap: 18px; }
+        .top-left { display: flex; align-items: center; gap: 16px; }
         .ondas-firjan {
-            width: 50px; height: 40px; flex-shrink: 0;
-            color: var(--firjan-azul-destaque);
+            width: 48px; height: 38px; flex-shrink: 0;
+            color: #1e3a8a; /* Tom sobre tom discreto */
         }
-        .divisor-header { width: 1.5px; height: 38px; background-color: var(--borda-sutil); }
+        .divisor-header { width: 1.5px; height: 32px; background-color: var(--borda-sutil); }
         .top-title {
-            font-size: 22px; font-weight: 800; letter-spacing: 0.6px;
-            color: #ffffff; text-transform: uppercase; line-height: 1.1;
-        }
-        .top-subtitle {
-            font-size: 14.5px; font-weight: 500; color: var(--texto-secundario);
-        }
-        .top-right { display: flex; align-items: center; gap: 14px; }
-        .tag-status {
-            background-color: rgba(0, 51, 160, 0.45);
-            border: 1px solid rgba(158, 192, 255, 0.45);
-            color: var(--firjan-azul-claro);
-            padding: 7px 16px; border-radius: 8px;
-            font-size: 14.5px; font-weight: 800; letter-spacing: 0.5px;
-            text-transform: uppercase; white-space: nowrap;
+            font-size: 20px; font-weight: 800; letter-spacing: 0.6px;
+            color: #ffffff; text-transform: uppercase;
         }
         .data-box {
             background-color: var(--bg-cartao);
             border: 1px solid var(--borda-sutil);
             padding: 7px 16px; border-radius: 8px;
-            font-weight: 700; font-size: 16px; color: #ffffff;
+            font-weight: 700; font-size: 14.5px;
+            color: var(--texto-secundario);
             white-space: nowrap;
         }
 
-        /* ── ÁREA CENTRAL DE SLIDES ──────────────────────────────────────── */
+        /* ── ÁREA CENTRAL E TRANSIÇÃO CLEAN ENTRE SLIDES ─────────────────── */
         #painel-container {
             flex: 1 1 0; min-height: 0;
             position: relative; width: 100%;
-            background: radial-gradient(circle at top right, rgba(0, 51, 160, 0.20) 0%, var(--bg-fundo) 65%);
+            background: radial-gradient(circle at top right, rgba(0, 51, 160, 0.22) 0%, var(--bg-fundo) 65%);
             overflow: hidden;
         }
+
         .slide-item {
-            position: absolute; top: 0; left: 0;
-            width: 100%; height: 100%;
-            padding: 16px 32px 18px;
+            position: absolute; inset: 0;
+            padding: 16px 28px;
             display: flex; flex-direction: column; gap: 14px;
-            transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
-                        transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
             will-change: opacity, transform;
         }
         .frame-oculto {
-            opacity: 0; transform: translateY(10px) scale(0.994);
-            pointer-events: none; z-index: 1;
+            opacity: 0;
+            transform: translateY(10px);
+            pointer-events: none;
+            z-index: 1;
         }
         .frame-visivel {
-            opacity: 1; transform: translateY(0) scale(1);
-            pointer-events: auto; z-index: 2;
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+            z-index: 2;
         }
 
-        /* CABEÇALHO INTERNO DE CADA VISÃO */
-        .visao-header {
-            flex-shrink: 0;
-            display: flex; justify-content: space-between; align-items: center;
-            padding: 8px 18px;
-            background-color: rgba(16, 24, 43, 0.9);
-            border: 1px solid var(--borda-sutil);
-            border-left: 6px solid var(--firjan-azul-destaque);
-            border-radius: 10px;
-            gap: 16px;
+        /* Cabeçalho interno autoexplicativo de cada dashboard */
+        .slide-header {
+            display: flex; justify-content: space-between; align-items: baseline;
+            padding-bottom: 8px; border-bottom: 1px solid var(--borda-sutil);
         }
-        .visao-header.verde { border-left-color: #22c55e; }
-        .visao-header.ambar { border-left-color: #f59e0b; }
-        .visao-header.ouro  { border-left-color: var(--ouro); }
-
-        .visao-titulo {
-            font-size: 21px; font-weight: 800; letter-spacing: 0.5px;
-            color: #ffffff; text-transform: uppercase;
-        }
-        .visao-meta {
-            display: flex; align-items: center; gap: 12px;
-            white-space: nowrap;
-        }
-        .visao-atualizacao {
-            font-size: 14px; font-weight: 600; color: var(--texto-secundario);
-        }
-        .visao-badge {
-            font-size: 14px; font-weight: 800; color: var(--firjan-azul-claro);
-            background-color: var(--bg-cartao);
-            border: 1px solid var(--borda-sutil);
-            padding: 4px 12px; border-radius: 999px;
-        }
-
-        /* ── LAYOUT VISÕES DE INDICADORES (JSON) ─────────────────────────── */
-        .kpi-grid-3 {
-            flex-shrink: 0;
-            display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
-        }
-        .kpi-hero {
-            background: linear-gradient(160deg, var(--bg-superficie) 0%, var(--bg-cartao) 100%);
-            border: 1.5px solid var(--borda-sutil);
-            border-left: 7px solid var(--firjan-azul-destaque);
-            border-radius: 14px;
-            padding: 18px 24px;
-            display: flex; flex-direction: column; justify-content: center;
-        }
-        .kpi-hero.verde { border-left-color: #22c55e; }
-        .kpi-hero.ambar { border-left-color: #f59e0b; }
-
-        .kpi-hero-label {
-            font-size: 15.5px; font-weight: 800; text-transform: uppercase;
-            letter-spacing: 0.6px; color: var(--texto-secundario);
-        }
-        .kpi-hero-valor {
-            font-size: clamp(48px, 4.3vw, 66px);
-            font-weight: 800; color: #ffffff;
-            line-height: 1.05; margin: 6px 0 4px;
-            font-variant-numeric: tabular-nums;
-        }
-        .kpi-hero-detalhe {
-            font-size: 16px; font-weight: 700; color: var(--firjan-azul-claro);
-        }
-
-        /* Grade alternativa para JSONs com apenas lista de "kpis" (ex.: 8 grandes números) */
-        .kpis-grid-auto {
-            flex: 1 1 0; min-height: 0;
-            display: grid;
-            grid-template-columns: repeat(var(--cols, 4), 1fr);
-            gap: 20px;
-        }
-        .kpi-card-grande {
-            background: linear-gradient(160deg, var(--bg-superficie) 0%, var(--bg-cartao) 100%);
-            border: 1.5px solid var(--borda-sutil);
-            border-top: 5px solid var(--firjan-azul-destaque);
-            border-radius: 14px;
-            padding: 20px 24px;
-            display: flex; flex-direction: column;
-            justify-content: center; align-items: center;
-            text-align: center;
-        }
-        .kpi-card-grande .val {
-            font-size: clamp(46px, 4.2vw, 68px);
-            font-weight: 800; color: #ffffff;
-            line-height: 1.05; font-variant-numeric: tabular-nums;
-            margin-bottom: 10px;
-        }
-        .kpi-card-grande .lbl {
-            font-size: clamp(16px, 1.35vw, 21px);
-            font-weight: 800; color: #ffffff;
+        .slide-header h2 {
+            font-size: 19px; font-weight: 800; color: #ffffff;
             text-transform: uppercase; letter-spacing: 0.4px;
         }
-        .kpi-card-grande .det {
-            font-size: 14.5px; font-weight: 600;
-            color: var(--firjan-azul-claro); margin-top: 6px;
+        .slide-header span {
+            font-size: 13.5px; font-weight: 600; color: var(--firjan-azul-claro);
         }
 
-        .blocos-grid-2 {
-            flex: 1 1 0; min-height: 0;
-            display: grid; grid-template-columns: 1.25fr 1fr; gap: 20px;
+        /* ── COMPONENTES COMPARTILHADOS ──────────────────────────────────── */
+        .kpi-row-3 {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
         }
-        .box-bloco {
+        .kpi-card {
             background-color: var(--bg-superficie);
             border: 1.5px solid var(--borda-sutil);
-            border-radius: 14px;
-            padding: 18px 24px;
-            display: flex; flex-direction: column; min-height: 0;
+            border-radius: 10px; padding: 14px 20px;
         }
-        .box-bloco-titulo {
-            font-size: 18px; font-weight: 800; text-transform: uppercase;
-            letter-spacing: 0.5px; color: #ffffff;
-            padding-bottom: 12px; margin-bottom: 12px;
-            border-bottom: 1px solid var(--borda-sutil);
-            display: flex; justify-content: space-between; align-items: center;
+        .kpi-card.verde { border-left: 5px solid var(--verde); }
+        .kpi-card.azul  { border-left: 5px solid var(--firjan-azul-destaque); }
+        .kpi-card.ciano { border-left: 5px solid #38bdf8; }
+        .kpi-card.ambar { border-left: 5px solid var(--ouro); }
+
+        .kpi-label {
+            font-size: 13px; font-weight: 700; text-transform: uppercase;
+            letter-spacing: 0.6px; color: var(--texto-secundario);
         }
-        .lista-metricas {
-            flex: 1; display: flex; flex-direction: column;
-            justify-content: space-around; gap: 12px;
-        }
-        .metrica-item {
-            display: flex; flex-direction: column; gap: 7px;
-        }
-        .metrica-topo {
-            display: flex; justify-content: space-between; align-items: baseline;
-            gap: 12px;
-        }
-        .metrica-nome {
-            font-size: 19px; font-weight: 700; color: #ffffff;
-        }
-        .metrica-valor {
-            font-size: 26px; font-weight: 800; color: var(--firjan-azul-claro);
+        .kpi-valor {
+            font-size: 38px; font-weight: 800; color: #ffffff;
+            margin-top: 4px; line-height: 1.1;
             font-variant-numeric: tabular-nums;
         }
-        .trilho {
-            height: 12px; width: 100%; background-color: #090e1a;
-            border-radius: 999px; overflow: hidden; border: 1px solid var(--borda-sutil);
-        }
-        .trilho-fill {
-            height: 100%;
-            background: linear-gradient(90deg, var(--firjan-azul), var(--firjan-azul-destaque));
-            border-radius: 999px;
+        .kpi-detalhe {
+            font-size: 13.5px; color: var(--firjan-azul-claro);
+            margin-top: 4px; font-weight: 600;
         }
 
-        /* ── LAYOUT PÁGINA ANIVERSARIANTES GGP ────────────────────────────── */
-        .banner-aniv-hoje {
+        .box-card {
+            background-color: var(--bg-superficie);
+            border: 1.5px solid var(--borda-sutil);
+            border-radius: 10px; padding: 16px 20px;
+            display: flex; flex-direction: column; min-height: 0;
+        }
+        .box-titulo {
+            font-size: 15px; font-weight: 800; text-transform: uppercase;
+            letter-spacing: 0.5px; color: #ffffff; margin-bottom: 10px;
+        }
+
+        /* ── PAINEL 1: ANIVERSARIANTES GGP ───────────────────────────────── */
+        .banner-hoje {
             display: none;
-            flex-shrink: 0;
-            background: linear-gradient(120deg, rgba(0, 51, 160, 0.85), rgba(30, 58, 138, 0.65));
+            background: linear-gradient(120deg, rgba(0, 51, 160, 0.85), rgba(30, 58, 138, 0.6));
             border: 2px solid var(--ouro);
-            border-radius: 12px;
-            padding: 14px 22px;
-            align-items: center;
-            justify-content: space-between;
-            gap: 18px;
-            box-shadow: 0 8px 26px rgba(251, 191, 36, 0.16);
-            animation: pulsarOuro 2.6s infinite ease-in-out;
+            border-radius: 10px; padding: 12px 18px;
         }
-        .banner-aniv-hoje.ativo { display: flex; }
-
-        @keyframes pulsarOuro {
+        .banner-hoje.ativo {
+            display: flex; justify-content: space-between; align-items: center; gap: 16px;
+            animation: pulsarBorda 2.5s infinite ease-in-out;
+        }
+        @keyframes pulsarBorda {
             0%, 100% { border-color: var(--ouro); }
             50% { border-color: #fef08a; }
         }
-
-        .banner-aniv-titulo {
-            font-size: 18px; font-weight: 900; text-transform: uppercase;
+        .banner-hoje-titulo {
+            font-size: 14px; font-weight: 900; text-transform: uppercase;
             letter-spacing: 0.8px; color: var(--ouro); white-space: nowrap;
         }
-        .banner-aniv-nomes {
-            display: flex; flex-wrap: wrap; gap: 12px; justify-content: flex-end;
-        }
-        .chip-hoje {
-            background-color: rgba(9, 14, 26, 0.78);
-            border: 1.5px solid var(--ouro);
-            color: #ffffff;
-            padding: 8px 18px;
-            border-radius: 10px;
-            font-size: 22px;
-            font-weight: 800;
+        .hoje-lista { display: flex; flex-wrap: wrap; gap: 10px; }
+        .hoje-chip {
+            background: rgba(9, 14, 26, 0.78);
+            border: 1px solid rgba(251, 191, 36, 0.6);
+            border-radius: 8px; padding: 6px 14px;
+            font-size: 17px; font-weight: 800; color: #ffffff;
         }
 
-        .aniv-grid-2 {
+        .aniv-grid {
             flex: 1 1 0; min-height: 0;
-            display: grid; grid-template-columns: 1.15fr 1fr; gap: 20px;
+            display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
         }
         .aniv-lista {
-            flex: 1; display: flex; flex-direction: column;
-            gap: 10px; overflow: hidden; justify-content: flex-start;
+            display: flex; flex-direction: column; gap: 9px;
+            overflow: hidden; justify-content: center; flex: 1;
         }
-        .aniv-card {
-            background-color: var(--bg-cartao);
+        .pessoa-card {
+            background: var(--bg-cartao);
             border: 1px solid var(--borda-sutil);
-            border-left: 6px solid var(--firjan-azul-destaque);
-            border-radius: 10px;
-            padding: 12px 18px;
+            border-left: 5px solid var(--firjan-azul-destaque);
+            border-radius: 8px; padding: 10px 16px;
             display: flex; justify-content: space-between; align-items: center;
-            gap: 14px;
         }
-        .aniv-card.eh-hoje {
-            border-color: var(--ouro);
-            border-left: 7px solid var(--ouro);
-            background: rgba(251, 191, 36, 0.16);
+        .pessoa-card.hoje {
+            border-color: var(--ouro); border-left-width: 6px;
+            background: rgba(251, 191, 36, 0.14);
         }
-        .aniv-card.ja-passou {
-            opacity: 0.62;
-            border-left-color: #64748b;
+        .pessoa-card.passou { opacity: 0.6; border-left-color: #64748b; }
+        .pessoa-nome { font-size: 17px; font-weight: 700; color: #ffffff; }
+        .pessoa-sub { font-size: 13px; color: var(--texto-secundario); margin-top: 2px; }
+        .data-tag {
+            font-size: 16px; font-weight: 800; color: var(--firjan-azul-claro);
+            font-variant-numeric: tabular-nums;
         }
-        .aniv-nome {
-            font-size: 21px; font-weight: 800; color: #ffffff;
+        .tag-hoje {
+            background: var(--ouro); color: #090e1a;
+            padding: 2px 8px; border-radius: 5px;
+            font-size: 11.5px; font-weight: 900; text-transform: uppercase;
+            margin-left: 6px;
         }
-        .aniv-status {
-            font-size: 14.5px; font-weight: 600; color: var(--texto-secundario);
-            margin-top: 2px;
+        .tag-breve { color: #4ade80; font-weight: 700; margin-left: 6px; }
+        .vazio-msg {
+            color: var(--texto-secundario); font-size: 15px;
+            text-align: center; padding: 20px;
+            background: var(--bg-cartao); border-radius: 8px;
         }
-        .aniv-data {
-            font-size: 20px; font-weight: 800; color: var(--firjan-azul-claro);
-            font-variant-numeric: tabular-nums; white-space: nowrap;
+
+        /* ── PAINEL 2: COMPULSÓRIO PGEN ──────────────────────────────────── */
+        .comp-bottom-grid {
+            flex: 1 1 0; min-height: 0;
+            display: grid; grid-template-columns: 1.55fr 1fr; gap: 16px;
         }
-        .tag-hoje-pill {
-            display: inline-block; background-color: var(--ouro); color: #090e1a;
-            font-size: 12.5px; font-weight: 900; text-transform: uppercase;
-            padding: 2px 9px; border-radius: 6px; margin-left: 8px;
+        .linha-svg-wrap {
+            flex: 1; min-height: 0; width: 100%;
+            display: flex; align-items: center; justify-content: center;
         }
-        .tag-breve {
-            color: #4ade80; font-weight: 800; margin-left: 6px;
+        .linha-svg-wrap svg { width: 100%; height: 100%; overflow: visible; }
+
+        .cnae-item { display: flex; flex-direction: column; gap: 4px; }
+        .cnae-topo {
+            display: flex; justify-content: space-between; align-items: baseline;
+            font-size: 13.5px; gap: 8px;
         }
-        .aniv-vazio {
-            flex: 1; display: flex; align-items: center; justify-content: center;
-            color: var(--texto-secundario); font-size: 18px; text-align: center;
-            background-color: rgba(22, 34, 60, 0.45); border-radius: 10px; padding: 20px;
+        .cnae-nome {
+            color: #f1f5f9; font-weight: 700;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }
+        .cnae-val {
+            color: var(--firjan-azul-claro); font-weight: 800;
+            white-space: nowrap; font-variant-numeric: tabular-nums;
+        }
+        .barra-bg {
+            height: 11px; width: 100%; background: #090e1a;
+            border-radius: 999px; overflow: hidden; border: 1px solid var(--borda-sutil);
+        }
+        .barra-fill {
+            height: 100%; border-radius: 999px;
+            background: linear-gradient(90deg, var(--firjan-azul), var(--firjan-azul-destaque));
+        }
+
+        /* ── PAINEL 3: RESULTADOS RDO ────────────────────────────────────── */
+        .rdo-bottom-grid {
+            flex: 1 1 0; min-height: 0;
+            display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px;
+        }
+        .rdo-lista {
+            display: flex; flex-direction: column; gap: 14px;
+            flex: 1; justify-content: center;
+        }
+        .rdo-item { display: flex; flex-direction: column; gap: 6px; }
+        .rdo-topo {
+            display: flex; justify-content: space-between; align-items: baseline;
+            font-size: 17px;
+        }
+        .rdo-nome { color: #ffffff; font-weight: 700; }
+        .rdo-val {
+            color: var(--firjan-azul-claro); font-weight: 800; font-size: 19px;
+            font-variant-numeric: tabular-nums;
+        }
+        .rdo-barra-bg {
+            height: 15px; width: 100%; background: #090e1a;
+            border-radius: 999px; overflow: hidden; border: 1px solid var(--borda-sutil);
+        }
+        .rdo-barra-fill {
+            height: 100%; border-radius: 999px;
+            background: linear-gradient(90deg, var(--firjan-azul), #60a5fa);
         }
 
         /* ── BARRA DE NOTÍCIAS ───────────────────────────────────────────── */
         #news-bar {
-            flex-shrink: 0; height: 74px; background-color: #070b14;
+            flex-shrink: 0; height: 64px; background-color: #070b14;
             color: var(--texto-principal); display: flex; align-items: center;
             overflow: hidden; border-top: 2px solid var(--firjan-azul); position: relative;
         }
         #news-label {
             background-color: var(--firjan-azul); color: #ffffff; font-weight: 800;
-            padding: 0 26px; height: 100%; display: flex; align-items: center;
+            padding: 0 22px; height: 100%; display: flex; align-items: center;
             position: absolute; left: 0; z-index: 10;
-            text-transform: uppercase; font-size: 22px; letter-spacing: 0.6px;
+            text-transform: uppercase; font-size: 18px;
         }
         #news-ticker-container {
-            flex-grow: 1; overflow: hidden; padding-left: 195px; white-space: nowrap;
+            flex-grow: 1; overflow: hidden; padding-left: 165px; white-space: nowrap;
         }
         #news-ticker {
             display: inline-block; white-space: nowrap;
             animation: tickerScroll 180s linear infinite;
-            font-size: 25px; font-weight: 600;
+            font-size: 21px; font-weight: 600;
             will-change: transform; transform: translateZ(0);
         }
-        .news-item { margin-right: 75px; }
+        .news-item { margin-right: 70px; }
         .news-item::before { content: "•"; color: var(--firjan-azul-claro); margin-right: 18px; }
         @keyframes tickerScroll {
             0%   { transform: translateX(100vw); }
@@ -362,7 +304,7 @@
 
         /* ── RODAPÉ TRADINGVIEW ──────────────────────────────────────────── */
         #ticker-footer {
-            flex-shrink: 0; height: 78px; width: 100%;
+            flex-shrink: 0; height: 74px; width: 100%;
             background-color: var(--bg-fundo); border-top: 1px solid var(--borda-sutil);
         }
     </style>
@@ -379,18 +321,115 @@
                 <path d="M6 70C34 70 52 58 82 58C96 58 106 61 114 64V77C106 74 96 71 82 71C52 71 34 83 6 83V70Z" fill="currentColor"/>
             </svg>
             <div class="divisor-header"></div>
-            <div>
-                <div class="top-title">Gestão à Vista PGEN</div>
-                <div class="top-subtitle">Petróleo, Gás, Energias e Naval</div>
-            </div>
+            <div class="top-title">PAINEL DE GESTÃO À VISTA PGEN</div>
         </div>
-        <div class="top-right">
-            <span class="tag-status" id="tag-status">Carregando...</span>
-            <span class="data-box" id="data-tv">--/--/----</span>
-        </div>
+        <span class="data-box" id="data-tv">--/--/----</span>
     </header>
 
-    <main id="painel-container"></main>
+    <main id="painel-container">
+
+        <!-- SLIDE 1: ANIVERSARIANTES GGP -->
+        <section class="slide-item frame-visivel" id="slide-aniversariantes">
+            <div class="slide-header">
+                <h2 id="aniv-titulo-painel">Aniversariantes GGP • Celebrações da Equipe</h2>
+                <span id="aniv-subtitulo-mes">Mês atual e próximos aniversários</span>
+            </div>
+
+            <div class="banner-hoje" id="banner-hoje">
+                <div class="banner-hoje-titulo">Parabéns hoje! Aniversariantes do dia</div>
+                <div class="hoje-lista" id="lista-hoje"></div>
+            </div>
+
+            <div class="aniv-grid">
+                <div class="box-card">
+                    <div class="box-titulo" style="display:flex; justify-content:space-between;">
+                        <span id="titulo-mes-aniv">Aniversariantes do Mês</span>
+                        <span style="color:var(--firjan-azul-claro);" id="badge-mes-aniv">0</span>
+                    </div>
+                    <div class="aniv-lista" id="lista-mes-aniv"></div>
+                </div>
+
+                <div class="box-card">
+                    <div class="box-titulo">Próximos Aniversariantes</div>
+                    <div class="aniv-lista" id="lista-proximos-aniv"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 2: COMPULSÓRIO PGEN -->
+        <section class="slide-item frame-oculto" id="slide-compulsorio">
+            <div class="slide-header">
+                <h2>Arrecadação Compulsória PGEN • Participação Setorial</h2>
+                <span>Petróleo, Gás, Energias e Naval (<span class="ano-ref">2025</span>)</span>
+            </div>
+
+            <div class="kpi-row-3">
+                <div class="kpi-card verde">
+                    <div class="kpi-label">Arrecadação PGEN (<span class="ano-ref">2025</span>)</div>
+                    <div class="kpi-valor" id="kpi-pgen">—</div>
+                </div>
+                <div class="kpi-card azul">
+                    <div class="kpi-label">Arrecadação Total (<span class="ano-ref">2025</span>)</div>
+                    <div class="kpi-valor" id="kpi-total">—</div>
+                </div>
+                <div class="kpi-card ciano">
+                    <div class="kpi-label">Peso do PGEN no Total</div>
+                    <div class="kpi-valor" id="kpi-pct">—</div>
+                </div>
+            </div>
+
+            <div class="comp-bottom-grid">
+                <div class="box-card">
+                    <div class="box-titulo">Participação PGEN ao Longo dos Anos (%)</div>
+                    <div class="linha-svg-wrap" id="grafico-linha-pct"></div>
+                </div>
+
+                <div class="box-card">
+                    <div class="box-titulo" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                        <span>Raio-X do PGEN (<span class="ano-ref">2025</span>)</span>
+                        <span id="pgen-pill-var" style="font-size:12px; padding:3px 9px; border-radius:999px; background:rgba(34,197,94,0.16); color:#4ade80; border:1px solid rgba(34,197,94,0.35);">—</span>
+                    </div>
+
+                    <div style="display:flex; flex-direction:column; gap:12px; flex:1; justify-content:space-between;">
+                        <div style="display:flex; flex-direction:column; gap:8px;">
+                            <div style="font-size:11.5px; font-weight:700; text-transform:uppercase; color:var(--texto-secundario); letter-spacing:0.4px;">
+                                Principais CNAEs PGEN
+                            </div>
+                            <div id="pgen-top3-lista" style="display:flex; flex-direction:column; gap:8px;"></div>
+                        </div>
+
+                        <div style="display:flex; flex-direction:column; gap:6px; padding-top:8px; border-top:1px solid var(--borda-sutil);">
+                            <div style="display:flex; justify-content:space-between; font-size:12.5px; font-weight:700;">
+                                <span style="color:var(--firjan-azul-claro);" id="pgen-leg-senai">SENAI • —</span>
+                                <span style="color:#4ade80;" id="pgen-leg-sesi">SESI • —</span>
+                            </div>
+                            <div style="height:11px; width:100%; border-radius:999px; overflow:hidden; display:flex; background:#090e1a; border:1px solid var(--borda-sutil);">
+                                <div id="barra-pgen-senai" style="width:40%; height:100%; background:linear-gradient(90deg,#0033A0,#3b82ff);"></div>
+                                <div id="barra-pgen-sesi" style="width:60%; height:100%; background:linear-gradient(90deg,#16a34a,#22c55e);"></div>
+                            </div>
+                            <div style="font-size:12px; color:var(--texto-secundario); display:flex; justify-content:space-between;">
+                                <span>Escopo mapeado</span>
+                                <strong style="color:#ffffff;" id="pgen-qtd-cnaes-txt">— CNAEs</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 3: RESULTADOS RDO -->
+        <section class="slide-item frame-oculto" id="slide-rdo">
+            <div class="slide-header">
+                <h2 id="rdo-titulo">Resultados RdO • Rede de Oportunidades Óleo, Gás e Naval</h2>
+                <span id="rdo-subtitulo">Consolidado do Programa</span>
+            </div>
+
+            <div class="kpi-row-3" id="rdo-kpis-topo"></div>
+
+            <div class="rdo-bottom-grid" id="rdo-blocos-base"></div>
+        </section>
+
+    </main>
 
     <div id="news-bar">
         <div id="news-label">Óleo &amp; Gás</div>
@@ -409,291 +448,46 @@
     </div>
 
     <script>
-        // ══════════════════════════════════════════════════════════════════
-        // ARQUIVOS JSON CARREGADOS NA ROTAÇÃO
-        // ══════════════════════════════════════════════════════════════════
-        const ARQUIVOS_VISOES = [
-            './resultados_rdo.json'
-            // Se você tiver o compulsorio_pgen.json na mesma pasta, basta descomentar:
-            // './compulsorio_pgen.json'
-        ];
-        const ARQUIVO_ANIVERSARIANTES = './aniversariantes_ggp.json';
+        const ARQUIVO_ANIV = './aniversariantes_ggp.json';
+        const ARQUIVO_COMP = './compulsorio_pgen.json';
+        const ARQUIVO_RDO  = './resultados_rdo.json';
+        const TEMPO_TROCA_MS = 15000;
 
         const NOMES_MESES = [
             'Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho',
             'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'
         ];
 
-        const TEMPO_TROCA_MS = 60000;
-        let slidesAtivos     = [];
-        let indiceAtual      = 0;
+        const slides = Array.from(document.querySelectorAll('.slide-item'));
+        let indiceAtual = 0;
 
-        function pad2(n) {
-            return String(n).padStart(2, '0');
+        function pad2(n) { return String(n).padStart(2, '0'); }
+
+        function fmtInt(n) {
+            return Number(n || 0).toLocaleString('pt-BR', { maximumFractionDigits: 0 });
         }
 
-        function fmtVal(val) {
-            return typeof val === 'number' ? val.toLocaleString('pt-BR') : (val ?? '—');
+        function fmtPt(num, dec = 1) {
+            return Number(num || 0).toLocaleString('pt-BR', {
+                minimumFractionDigits: dec,
+                maximumFractionDigits: dec
+            });
         }
 
         function atualizarData() {
             const el = document.getElementById('data-tv');
             if (!el) return;
-            const formatada = new Date().toLocaleDateString('pt-BR', {
+            const s = new Date().toLocaleDateString('pt-BR', {
                 timeZone: 'America/Sao_Paulo',
-                weekday: 'long',
-                day: '2-digit',
-                month: 'long',
-                year: 'numeric'
+                weekday: 'long', day: '2-digit', month: 'long', year: 'numeric'
             });
-            el.textContent = formatada.charAt(0).toUpperCase() + formatada.slice(1);
+            el.textContent = s.charAt(0).toUpperCase() + s.slice(1);
         }
 
-        function diasAteProximoAniversario(dia, mes, hoje) {
-            const anoAtual = hoje.getFullYear();
-            const inicioHoje = new Date(anoAtual, hoje.getMonth(), hoje.getDate());
-            let alvo = new Date(anoAtual, mes - 1, dia);
-            if (alvo < inicioHoje) {
-                alvo = new Date(anoAtual + 1, mes - 1, dia);
-            }
-            return Math.round((alvo - inicioHoje) / (1000 * 60 * 60 * 24));
-        }
-
-        // ── MONTAGEM DO SLIDE DE ANIVERSARIANTES GGP ──────────────────────
-        function montarHtmlAniversariantes(dadosAniv, idxSlide, totalSlides) {
-            const hoje = new Date();
-            const diaHoje = hoje.getDate();
-            const mesHoje = hoje.getMonth() + 1;
-            const nomeMesAtual = NOMES_MESES[mesHoje - 1];
-
-            const lista = Array.isArray(dadosAniv?.aniversariantes) ? dadosAniv.aniversariantes : [];
-            const hojeLista = lista.filter(p => Number(p.dia) === diaHoje && Number(p.mes) === mesHoje);
-
-            const doMes = lista
-                .filter(p => Number(p.mes) === mesHoje)
-                .sort((a, b) => Number(a.dia) - Number(b.dia));
-
-            const proximos = lista
-                .map(p => ({
-                    ...p,
-                    diasFaltando: diasAteProximoAniversario(Number(p.dia), Number(p.mes), hoje)
-                }))
-                .sort((a, b) => a.diasFaltando - b.diasFaltando)
-                .slice(0, 5);
-
-            const bannerHojeHtml = hojeLista.length > 0 ? `
-                <div class="banner-aniv-hoje ativo">
-                    <div class="banner-aniv-titulo">Parabéns hoje! Aniversariantes do dia</div>
-                    <div class="banner-aniv-nomes">
-                        ${hojeLista.map(p => `<span class="chip-hoje">${p.nome} (${pad2(p.dia)}/${pad2(p.mes)})</span>`).join('')}
-                    </div>
-                </div>
-            ` : '';
-
-            const cardsMesHtml = doMes.length === 0
-                ? `<div class="aniv-vazio">Nenhum aniversariante cadastrado em ${nomeMesAtual}.</div>`
-                : doMes.map(p => {
-                    const ehHoje = Number(p.dia) === diaHoje;
-                    const jaPassou = Number(p.dia) < diaHoje;
-                    const cls = ehHoje ? 'eh-hoje' : (jaPassou ? 'ja-passou' : '');
-                    const status = ehHoje
-                        ? 'Comemorando hoje <span class="tag-hoje-pill">Hoje</span>'
-                        : (jaPassou ? 'Já comemorado neste mês' : 'Ainda neste mês');
-                    return `
-                        <div class="aniv-card ${cls}">
-                            <div>
-                                <div class="aniv-nome">${p.nome}</div>
-                                <div class="aniv-status">${status}</div>
-                            </div>
-                            <div class="aniv-data">${pad2(p.dia)}/${pad2(p.mes)}</div>
-                        </div>
-                    `;
-                }).join('');
-
-            const cardsProxHtml = proximos.length === 0
-                ? `<div class="aniv-vazio">Sem próximos aniversários cadastrados.</div>`
-                : proximos.map(p => {
-                    const ehHoje = p.diasFaltando === 0;
-                    const labelTempo = ehHoje
-                        ? '<span class="tag-hoje-pill">É hoje!</span>'
-                        : (p.diasFaltando === 1
-                            ? '<span class="tag-breve">• Amanhã</span>'
-                            : `<span class="tag-breve">• Em ${p.diasFaltando} dias</span>`);
-                    return `
-                        <div class="aniv-card ${ehHoje ? 'eh-hoje' : ''}">
-                            <div>
-                                <div class="aniv-nome">${p.nome}</div>
-                                <div class="aniv-status">${NOMES_MESES[Number(p.mes) - 1]} ${labelTempo}</div>
-                            </div>
-                            <div class="aniv-data">${pad2(p.dia)}/${pad2(p.mes)}</div>
-                        </div>
-                    `;
-                }).join('');
-
-            const visivelClass = idxSlide === 0 ? 'frame-visivel' : 'frame-oculto';
-            const corHeader = hojeLista.length > 0 ? 'ouro' : '';
-
-            return `
-                <section class="slide-item ${visivelClass}">
-                    <div class="visao-header ${corHeader}">
-                        <div class="visao-titulo">${dadosAniv?.titulo || 'Aniversariantes GGP'} • ${nomeMesAtual}</div>
-                        <div class="visao-meta">
-                            <span class="visao-atualizacao">${doMes.length} ${doMes.length === 1 ? 'aniversariante' : 'aniversariantes'} no mês</span>
-                            <span class="visao-badge">Visão ${idxSlide + 1} de ${totalSlides}</span>
-                        </div>
-                    </div>
-                    ${bannerHojeHtml}
-                    <div class="aniv-grid-2">
-                        <div class="box-bloco">
-                            <div class="box-bloco-titulo">
-                                <span>Aniversariantes de ${nomeMesAtual}</span>
-                                <span style="font-size:14px; color:var(--firjan-azul-claro);">${doMes.length} no mês</span>
-                            </div>
-                            <div class="aniv-lista">${cardsMesHtml}</div>
-                        </div>
-                        <div class="box-bloco">
-                            <div class="box-bloco-titulo">
-                                <span>Próximos Aniversariantes</span>
-                                <span style="font-size:14px; color:var(--firjan-azul-claro);">Agenda</span>
-                            </div>
-                            <div class="aniv-lista">${cardsProxHtml}</div>
-                        </div>
-                    </div>
-                </section>
-            `;
-        }
-
-        // ── MONTAGEM DE SLIDES DE INDICADORES JSON ────────────────────────
-        function montarHtmlVisaoJson(v, idx, totalSlides) {
-            const visivelClass = idx === 0 ? 'frame-visivel' : 'frame-oculto';
-            const corHeader    = v.cor_destaque === 'verde' ? 'verde' : (v.cor_destaque === 'ambar' ? 'ambar' : '');
-
-            // Caso o JSON use o formato de grade simples (v.kpis sem blocos)
-            if (Array.isArray(v.kpis) && !Array.isArray(v.kpis_destaque)) {
-                const cols = Number(v.colunas) || (v.kpis.length <= 6 ? 3 : 4);
-                const cardsHtml = v.kpis.map(k => `
-                    <div class="kpi-card-grande">
-                        <div class="val">${fmtVal(k.valor)}</div>
-                        <div class="lbl">${k.label || ''}</div>
-                        ${k.detalhe ? `<div class="det">${k.detalhe}</div>` : ''}
-                    </div>
-                `).join('');
-
-                return `
-                    <section class="slide-item ${visivelClass}">
-                        <div class="visao-header ${corHeader}">
-                            <div class="visao-titulo">${v.titulo_visao || `Visão ${idx + 1}`}</div>
-                            <div class="visao-meta">
-                                ${v.ultima_atualizacao ? `<span class="visao-atualizacao">Atualizado: ${v.ultima_atualizacao}</span>` : ''}
-                                <span class="visao-badge">Visão ${idx + 1} de ${totalSlides}</span>
-                            </div>
-                        </div>
-                        <div class="kpis-grid-auto" style="--cols:${cols};">${cardsHtml}</div>
-                    </section>
-                `;
-            }
-
-            // Formato padrão com 3 destaques no topo + 2 blocos na base
-            const destaquesHtml = (v.kpis_destaque || []).slice(0, 3).map(k => `
-                <div class="kpi-hero ${k.cor || ''}">
-                    <div class="kpi-hero-label">${k.label || ''}</div>
-                    <div class="kpi-hero-valor">${fmtVal(k.valor)}</div>
-                    ${k.detalhe ? `<div class="kpi-hero-detalhe">${k.detalhe}</div>` : ''}
-                </div>
-            `).join('');
-
-            const blocosHtml = (v.blocos || []).slice(0, 2).map(b => `
-                <div class="box-bloco">
-                    <div class="box-bloco-titulo">${b.titulo || ''}</div>
-                    <div class="lista-metricas">
-                        ${(b.itens || []).map(item => `
-                            <div class="metrica-item">
-                                <div class="metrica-topo">
-                                    <span class="metrica-nome">${item.nome || ''}</span>
-                                    <span class="metrica-valor">${fmtVal(item.valor)}</span>
-                                </div>
-                                <div class="trilho">
-                                    <div class="trilho-fill" style="width:${item.pct ?? 100}%;"></div>
-                                </div>
-                            </div>
-                        `).join('')}
-                    </div>
-                </div>
-            `).join('');
-
-            return `
-                <section class="slide-item ${visivelClass}">
-                    <div class="visao-header ${corHeader}">
-                        <div class="visao-titulo">${v.titulo_visao || `Visão ${idx + 1}`}</div>
-                        <div class="visao-meta">
-                            ${v.ultima_atualizacao ? `<span class="visao-atualizacao">Atualizado: ${v.ultima_atualizacao}</span>` : ''}
-                            <span class="visao-badge">Visão ${idx + 1} de ${totalSlides}</span>
-                        </div>
-                    </div>
-                    <div class="kpi-grid-3">${destaquesHtml}</div>
-                    <div class="blocos-grid-2">${blocosHtml}</div>
-                </section>
-            `;
-        }
-
-        async function carregarTodasVisoes() {
-            const container = document.getElementById('painel-container');
-            const tagStatus = document.getElementById('tag-status');
-            const visoes    = [];
-
-            for (const caminho of ARQUIVOS_VISOES) {
-                try {
-                    const urlJson = new URL(caminho, window.location.href).href;
-                    const resp = await fetch(`${urlJson}?_=${Date.now()}`, { cache: 'no-store' });
-                    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-                    visoes.push(await resp.json());
-                } catch (err) {
-                    console.warn('Erro ao ler JSON:', caminho, err);
-                }
-            }
-
-            let dadosAniv = null;
-            try {
-                const urlAniv = new URL(ARQUIVO_ANIVERSARIANTES, window.location.href).href;
-                const respAniv = await fetch(`${urlAniv}?_=${Date.now()}`, { cache: 'no-store' });
-                if (respAniv.ok) {
-                    dadosAniv = await respAniv.json();
-                }
-            } catch (err) {
-                console.warn('Erro ao ler aniversariantes_ggp.json:', err);
-            }
-
-            const totalSlides = visoes.length + (dadosAniv ? 1 : 0);
-
-            if (totalSlides === 0) {
-                tagStatus.textContent = 'Erro ao ler JSON';
-                return;
-            }
-
-            const slidesVisoesHtml = visoes
-                .map((v, idx) => montarHtmlVisaoJson(v, idx, totalSlides))
-                .join('');
-
-            const slideAnivHtml = dadosAniv
-                ? montarHtmlAniversariantes(dadosAniv, visoes.length, totalSlides)
-                : '';
-
-            container.innerHTML = slidesVisoesHtml + slideAnivHtml;
-
-            slidesAtivos = Array.from(container.querySelectorAll('.slide-item'));
-            if (indiceAtual >= slidesAtivos.length) indiceAtual = 0;
-            slidesAtivos.forEach((el, i) => {
-                el.classList.toggle('frame-visivel', i === indiceAtual);
-                el.classList.toggle('frame-oculto', i !== indiceAtual);
-            });
-
-            tagStatus.textContent = totalSlides === 1
-                ? '1 Visão Ativa'
-                : `${totalSlides} Visões em Rotação`;
-        }
-
+        /* ── ROTAÇÃO ENTRE OS 3 PAINÉIS ──────────────────────────────────── */
         function iniciarBarraProgresso() {
             const barra = document.getElementById('progresso');
+            if (!barra) return;
             barra.style.transition = 'none';
             barra.style.width = '0%';
             void barra.offsetWidth;
@@ -702,14 +496,311 @@
         }
 
         function proximoSlide() {
-            if (slidesAtivos.length <= 1) return;
-            slidesAtivos[indiceAtual].classList.replace('frame-visivel', 'frame-oculto');
-            indiceAtual = (indiceAtual + 1) % slidesAtivos.length;
-            slidesAtivos[indiceAtual].classList.replace('frame-oculto', 'frame-visivel');
+            if (slides.length <= 1) return;
+            slides[indiceAtual].classList.replace('frame-visivel', 'frame-oculto');
+            indiceAtual = (indiceAtual + 1) % slides.length;
+            slides[indiceAtual].classList.replace('frame-oculto', 'frame-visivel');
             iniciarBarraProgresso();
         }
 
-        // ── NOTÍCIAS DE ÓLEO & GÁS ────────────────────────────────────────
+        /* ── 1. ANIVERSARIANTES GGP ──────────────────────────────────────── */
+        function diasAteProximoAniversario(dia, mes, hoje) {
+            const anoAtual = hoje.getFullYear();
+            const inicioHoje = new Date(anoAtual, hoje.getMonth(), hoje.getDate());
+            let alvo = new Date(anoAtual, mes - 1, dia);
+            if (alvo < inicioHoje) alvo = new Date(anoAtual + 1, mes - 1, dia);
+            return Math.round((alvo - inicioHoje) / 86400000);
+        }
+
+        async function carregarAniversariantes() {
+            try {
+                const resp = await fetch(`${ARQUIVO_ANIV}?_=${Date.now()}`, { cache: 'no-store' });
+                if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+                const dados = await resp.json();
+
+                const hoje = new Date();
+                const diaHoje = hoje.getDate();
+                const mesHoje = hoje.getMonth() + 1;
+                const nomeMes = NOMES_MESES[mesHoje - 1];
+
+                document.getElementById('aniv-titulo-painel').textContent =
+                    `${dados.titulo || 'Aniversariantes GGP'} • Celebrações da Equipe`;
+                document.getElementById('titulo-mes-aniv').textContent =
+                    `Aniversariantes de ${nomeMes}`;
+
+                const lista = Array.isArray(dados.aniversariantes) ? dados.aniversariantes : [];
+
+                const hojeLista = lista.filter(p => Number(p.dia) === diaHoje && Number(p.mes) === mesHoje);
+                const bannerHoje = document.getElementById('banner-hoje');
+                const listaHojeEl = document.getElementById('lista-hoje');
+                if (hojeLista.length > 0) {
+                    bannerHoje.classList.add('ativo');
+                    listaHojeEl.innerHTML = hojeLista.map(p =>
+                        `<div class="hoje-chip">${p.nome} (${pad2(p.dia)}/${pad2(p.mes)})</div>`
+                    ).join('');
+                } else {
+                    bannerHoje.classList.remove('ativo');
+                    listaHojeEl.innerHTML = '';
+                }
+
+                const doMes = lista
+                    .filter(p => Number(p.mes) === mesHoje)
+                    .sort((a, b) => Number(a.dia) - Number(b.dia));
+
+                document.getElementById('badge-mes-aniv').textContent =
+                    `${doMes.length} ${doMes.length === 1 ? 'pessoa' : 'pessoas'}`;
+
+                const listaMesEl = document.getElementById('lista-mes-aniv');
+                if (doMes.length === 0) {
+                    listaMesEl.innerHTML = `<div class="vazio-msg">Nenhum aniversariante em ${nomeMes}.</div>`;
+                } else {
+                    listaMesEl.innerHTML = doMes.map(p => {
+                        const ehHoje = Number(p.dia) === diaHoje;
+                        const jaPassou = Number(p.dia) < diaHoje;
+                        const cls = ehHoje ? 'hoje' : (jaPassou ? 'passou' : '');
+                        const status = ehHoje
+                            ? '<span class="tag-hoje">Hoje</span>'
+                            : (jaPassou ? 'Já comemorado no mês' : 'Ainda este mês');
+                        return `
+                            <div class="pessoa-card ${cls}">
+                                <div>
+                                    <div class="pessoa-nome">${p.nome}</div>
+                                    <div class="pessoa-sub">${status}</div>
+                                </div>
+                                <div class="data-tag">${pad2(p.dia)}/${pad2(p.mes)}</div>
+                            </div>
+                        `;
+                    }).join('');
+                }
+
+                const proximos = lista
+                    .map(p => ({
+                        ...p,
+                        dias: diasAteProximoAniversario(Number(p.dia), Number(p.mes), hoje)
+                    }))
+                    .sort((a, b) => a.dias - b.dias)
+                    .slice(0, 5);
+
+                document.getElementById('lista-proximos-aniv').innerHTML = proximos.map(p => {
+                    const ehHoje = p.dias === 0;
+                    const tempo = ehHoje
+                        ? '<span class="tag-hoje">É hoje!</span>'
+                        : (p.dias === 1
+                            ? '<span class="tag-breve">Amanhã</span>'
+                            : `<span class="tag-breve">Em ${p.dias} dias</span>`);
+                    return `
+                        <div class="pessoa-card ${ehHoje ? 'hoje' : ''}">
+                            <div>
+                                <div class="pessoa-nome">${p.nome}</div>
+                                <div class="pessoa-sub">${NOMES_MESES[Number(p.mes) - 1]} ${tempo}</div>
+                            </div>
+                            <div class="data-tag">${pad2(p.dia)}/${pad2(p.mes)}</div>
+                        </div>
+                    `;
+                }).join('');
+            } catch (err) {
+                console.warn('Erro ao carregar aniversariantes_ggp.json:', err);
+            }
+        }
+
+        /* ── 2. COMPULSÓRIO PGEN ─────────────────────────────────────────── */
+        function renderizarGraficoLinha(serie) {
+            const wrap = document.getElementById('grafico-linha-pct');
+            if (!Array.isArray(serie) || serie.length === 0) return;
+
+            const w = 740, h = 215;
+            const padL = 42, padR = 20, padT = 24, padB = 32;
+            const plotW = w - padL - padR;
+            const plotH = h - padT - padB;
+
+            const valores = serie.map(d => Number(d.pct_pgen) || 0);
+            const minV = Math.max(0, Math.floor((Math.min(...valores) - 3) / 5) * 5);
+            const maxV = Math.min(100, Math.ceil((Math.max(...valores) + 3) / 5) * 5);
+            const span = Math.max(1, maxV - minV);
+
+            const pontos = serie.map((d, idx) => {
+                const x = padL + (serie.length === 1 ? plotW / 2 : (idx / (serie.length - 1)) * plotW);
+                const y = padT + plotH - (((Number(d.pct_pgen) || 0) - minV) / span) * plotH;
+                return { x, y, ano: d.ano, pct: Number(d.pct_pgen) || 0 };
+            });
+
+            const polylinePts = pontos.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+            const areaPts = [
+                `${pontos[0].x.toFixed(1)},${(padT + plotH).toFixed(1)}`,
+                ...pontos.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`),
+                `${pontos[pontos.length - 1].x.toFixed(1)},${(padT + plotH).toFixed(1)}`
+            ].join(' ');
+
+            wrap.innerHTML = `
+                <svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Gráfico de linha do percentual PGEN por ano">
+                    <defs>
+                        <linearGradient id="areaPgenGrad" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#3b82ff" stop-opacity="0.35"/>
+                            <stop offset="100%" stop-color="#3b82ff" stop-opacity="0.02"/>
+                        </linearGradient>
+                    </defs>
+                    <line x1="${padL}" y1="${padT + plotH}" x2="${w - padR}" y2="${padT + plotH}" stroke="#263659" stroke-width="1.5"/>
+                    <polygon points="${areaPts}" fill="url(#areaPgenGrad)"/>
+                    <polyline fill="none" stroke="#3b82ff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" points="${polylinePts}"/>
+                    ${pontos.map(p => `
+                        <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="5" fill="#22c55e" stroke="#090e1a" stroke-width="2"/>
+                        <text x="${p.x.toFixed(1)}" y="${(p.y - 10).toFixed(1)}" text-anchor="middle" fill="#e2e8f0" font-size="11.5" font-weight="700">${fmtPt(p.pct, 1)}%</text>
+                        <text x="${p.x.toFixed(1)}" y="${(padT + plotH + 20).toFixed(1)}" text-anchor="middle" fill="#b3c0d9" font-size="12" font-weight="700">${p.ano}</text>
+                    `).join('')}
+                </svg>
+            `;
+        }
+
+        async function carregarCompulsorio() {
+            try {
+                const resp = await fetch(`${ARQUIVO_COMP}?_=${Date.now()}`, { cache: 'no-store' });
+                if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+                const d = await resp.json();
+
+                if (d.ano_referencia) {
+                    document.querySelectorAll('.ano-ref').forEach(el => { el.textContent = d.ano_referencia; });
+                }
+
+                const r = d.resumo_peso || {};
+                const pct = Number(r.pct_pgen ?? 0);
+
+                document.getElementById('kpi-pgen').textContent  = r.arrecadacao_pgen_texto || '—';
+                document.getElementById('kpi-total').textContent = r.arrecadacao_total_texto || '—';
+                document.getElementById('kpi-pct').textContent   = `${fmtPt(pct, 1)}%`;
+
+                const serie = Array.isArray(d.serie_anual) ? d.serie_anual : [];
+                renderizarGraficoLinha(serie);
+
+                // Variação anual
+                const pillEl = document.getElementById('pgen-pill-var');
+                if (serie.length >= 2) {
+                    const ult = serie[serie.length - 1];
+                    const ant = serie[serie.length - 2];
+                    const varPct = ant.pgen_mi ? ((ult.pgen_mi / ant.pgen_mi - 1) * 100) : 0;
+                    const sinal = varPct >= 0 ? '+' : '';
+                    pillEl.textContent = `${sinal}${fmtPt(varPct, 1)}% vs. ${ant.ano}`;
+                }
+
+                // Top 3 CNAEs
+                const top3 = Array.isArray(d.top_cnaes) ? d.top_cnaes.slice(0, 3) : [];
+                document.getElementById('pgen-top3-lista').innerHTML = top3.map(c => `
+                    <div class="cnae-item">
+                        <div class="cnae-topo">
+                            <span class="cnae-nome" title="${c.nome}">${c.nome}</span>
+                            <span class="cnae-val">${c.valor_texto}</span>
+                        </div>
+                        <div class="barra-bg">
+                            <div class="barra-fill" style="width:${c.pct || 0}%;"></div>
+                        </div>
+                    </div>
+                `).join('');
+
+                // SENAI vs SESI
+                const senaiPct = Number(r.senai_pct ?? 40);
+                const sesiPct  = Number(r.sesi_pct ?? 60);
+                document.getElementById('pgen-leg-senai').textContent =
+                    `SENAI • ${r.senai_pgen_texto || '—'} (${fmtPt(senaiPct, 1)}%)`;
+                document.getElementById('pgen-leg-sesi').textContent =
+                    `SESI • ${r.sesi_pgen_texto || '—'} (${fmtPt(sesiPct, 1)}%)`;
+                document.getElementById('barra-pgen-senai').style.width = `${senaiPct}%`;
+                document.getElementById('barra-pgen-sesi').style.width  = `${sesiPct}%`;
+                document.getElementById('pgen-qtd-cnaes-txt').textContent =
+                    `${r.cnaes_pgen_qtd || 33} CNAEs`;
+            } catch (err) {
+                console.warn('Erro ao carregar compulsorio_pgen.json:', err);
+            }
+        }
+
+        /* ── 3. RESULTADOS RDO ───────────────────────────────────────────── */
+        async function carregarRdo() {
+            try {
+                const resp = await fetch(`${ARQUIVO_RDO}?_=${Date.now()}`, { cache: 'no-store' });
+                if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+                const d = await resp.json();
+
+                document.getElementById('rdo-titulo').textContent =
+                    d.titulo_visao || 'Resultados RdO • Rede de Oportunidades Óleo, Gás e Naval';
+                document.getElementById('rdo-subtitulo').textContent =
+                    d.subtitulo_visao || 'Consolidado do Programa';
+
+                const cores = ['azul', 'verde', 'ambar'];
+                let kpisTopo = [];
+                let blocos = [];
+
+                if (Array.isArray(d.kpis_destaque) && d.kpis_destaque.length > 0) {
+                    kpisTopo = d.kpis_destaque.slice(0, 3);
+                    blocos = Array.isArray(d.blocos) ? d.blocos.slice(0, 2) : [];
+                } else if (Array.isArray(d.kpis) && d.kpis.length > 0) {
+                    // Compatibilidade automática com formato plano de 8 KPIs
+                    const mapa = Object.fromEntries(d.kpis.map(k => [k.label.toLowerCase(), k]));
+                    const opp = mapa['oportunidades'] || d.kpis[1] || d.kpis[0];
+                    const emp = mapa['empresas presentes'] || d.kpis[2] || d.kpis[1];
+                    const nota = mapa['nota do programa'] || d.kpis[d.kpis.length - 1];
+
+                    kpisTopo = [
+                        { label: 'Oportunidades Mapeadas', valor: opp?.valor ?? '—', detalhe: 'Em 30 edições realizadas', cor: 'azul' },
+                        { label: 'Empresas Presentes', valor: emp?.valor ?? '—', detalhe: '370 extratos personalizados entregues', cor: 'verde' },
+                        { label: 'Nota do Programa', valor: typeof nota?.valor === 'number' ? fmtPt(nota.valor, 1) : (nota?.valor ?? '—'), detalhe: 'Avaliação dos participantes (escala 0–10)', cor: 'ambar' }
+                    ];
+
+                    blocos = [
+                        {
+                            titulo: 'Base Qualificada • Forms de Bens e Serviços',
+                            itens: [
+                                { nome: 'Bens e Serviços Potenciais', valor: mapa['bens e serviços potenciais']?.valor ?? 54445, pct: 100 },
+                                { nome: 'Fornecedores Potenciais', valor: mapa['fornecedores potenciais']?.valor ?? 8356, pct: 68 },
+                                { nome: 'Respostas ao Forms', valor: mapa['respostas ao forms']?.valor ?? 1483, pct: 35 }
+                            ]
+                        },
+                        {
+                            titulo: 'Tração & Entregas do Programa',
+                            itens: [
+                                { nome: 'Extratos Personalizados', valor: mapa['extratos personalizados']?.valor ?? 370, pct: 85 },
+                                { nome: 'Edições Realizadas', valor: mapa['edições']?.valor ?? 30, pct: 60 }
+                            ]
+                        }
+                    ];
+                }
+
+                document.getElementById('rdo-kpis-topo').innerHTML = kpisTopo.map((k, i) => {
+                    const valFmt = typeof k.valor === 'number' ? fmtInt(k.valor) : (k.valor ?? '—');
+                    const corCls = k.cor || cores[i % cores.length];
+                    return `
+                        <div class="kpi-card ${corCls}">
+                            <div class="kpi-label">${k.label}</div>
+                            <div class="kpi-valor">${valFmt}</div>
+                            <div class="kpi-detalhe">${k.detalhe || ''}</div>
+                        </div>
+                    `;
+                }).join('');
+
+                document.getElementById('rdo-blocos-base').innerHTML = blocos.map(b => `
+                    <div class="box-card">
+                        <div class="box-titulo">${b.titulo}</div>
+                        <div class="rdo-lista">
+                            ${(b.itens || []).map(it => {
+                                const vFmt = typeof it.valor === 'number' ? fmtInt(it.valor) : (it.valor ?? '—');
+                                return `
+                                    <div class="rdo-item">
+                                        <div class="rdo-topo">
+                                            <span class="rdo-nome">${it.nome}</span>
+                                            <span class="rdo-val">${vFmt}</span>
+                                        </div>
+                                        <div class="rdo-barra-bg">
+                                            <div class="rdo-barra-fill" style="width:${it.pct || 0}%;"></div>
+                                        </div>
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+                `).join('');
+            } catch (err) {
+                console.warn('Erro ao carregar resultados_rdo.json:', err);
+            }
+        }
+
+        /* ── NOTÍCIAS ÓLEO & GÁS ─────────────────────────────────────────── */
         const FEEDS_RSS = [
             'https://br.investing.com/rss/commodities_11.rss',
             'https://br.investing.com/rss/news_11.rss'
@@ -724,98 +815,71 @@
             'equinor', 'shell', 'exxon', 'chevron', 'totalenergies', 'anp', 'ibama'
         ];
 
-        function normalizarChave(texto) {
-            return (texto || '')
-                .toLowerCase()
-                .normalize('NFD')
-                .replace(/[̀-ͯ]/g, '')
-                .replace(/[^a-z0-9\s]/g, '')
-                .replace(/\s+/g, ' ')
-                .trim();
+        function normalizarChave(t) {
+            return (t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9\s]/g, '').replace(/\s+/g, ' ').trim();
         }
 
-        function limparUrl(url) {
-            try {
-                const u = new URL(url);
-                return `${u.origin}${u.pathname}`;
-            } catch {
-                return (url || '').split('?')[0].trim();
-            }
+        function limparUrl(u) {
+            try { const parsed = new URL(u); return `${parsed.origin}${parsed.pathname}`; }
+            catch { return (u || '').split('?')[0].trim(); }
         }
 
-        function ehRelevantePetroleo(titulo) {
-            const t = (titulo || '').toLowerCase();
-            return PALAVRAS_PETROLEO.some(palavra => t.includes(palavra));
+        function ehRelevantePetroleo(t) {
+            const lower = (t || '').toLowerCase();
+            return PALAVRAS_PETROLEO.some(p => lower.includes(p));
         }
 
         async function carregarNoticiasDinamicas() {
             const ticker = document.getElementById('news-ticker');
             const vistosTitulo = new Set();
-            const vistosUrl    = new Set();
-            const itensUnicos  = [];
+            const vistosUrl = new Set();
+            const itens = [];
 
             for (const feedUrl of FEEDS_RSS) {
-                const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feedUrl)}&_=${Date.now()}`;
                 try {
-                    const res  = await fetch(apiUrl);
+                    const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feedUrl)}&_=${Date.now()}`);
                     const data = await res.json();
                     if (data.status === 'ok' && Array.isArray(data.items)) {
                         for (const item of data.items) {
-                            const tituloLimpo = (item.title || '').trim();
-                            if (!tituloLimpo) continue;
-
-                            const chaveTitulo = normalizarChave(tituloLimpo);
-                            const chaveUrl    = limparUrl(item.link || '');
-
-                            if (vistosTitulo.has(chaveTitulo) || (chaveUrl && vistosUrl.has(chaveUrl))) {
-                                continue;
-                            }
-
-                            vistosTitulo.add(chaveTitulo);
-                            if (chaveUrl) vistosUrl.add(chaveUrl);
-
-                            itensUnicos.push({
-                                title: tituloLimpo,
-                                focoSetor: ehRelevantePetroleo(tituloLimpo)
-                            });
+                            const titulo = (item.title || '').trim();
+                            if (!titulo) continue;
+                            const kTit = normalizarChave(titulo);
+                            const kUrl = limparUrl(item.link || '');
+                            if (vistosTitulo.has(kTit) || (kUrl && vistosUrl.has(kUrl))) continue;
+                            vistosTitulo.add(kTit);
+                            if (kUrl) vistosUrl.add(kUrl);
+                            itens.push({ title: titulo, foco: ehRelevantePetroleo(titulo) });
                         }
                     }
-                } catch (e) {
-                    console.warn('Falha ao carregar feed:', feedUrl, e);
-                }
+                } catch {}
             }
 
-            if (itensUnicos.length === 0) {
-                ticker.innerHTML = '<span class="news-item">Sincronizando feed de notícias de óleo, gás e energia...</span>';
-                return;
-            }
-
-            const noticiasSetor  = itensUnicos.filter(i => i.focoSetor);
-            const outrasNoticias = itensUnicos.filter(i => !i.focoSetor);
-
-            const listaFinal = noticiasSetor.length >= 6
-                ? noticiasSetor
-                : [...noticiasSetor, ...outrasNoticias.slice(0, 10 - noticiasSetor.length)];
-
-            ticker.innerHTML = listaFinal
-                .map(i => `<span class="news-item">${i.title}</span>`)
-                .join('');
+            if (itens.length === 0) return;
+            const setor = itens.filter(i => i.foco);
+            const lista = setor.length >= 6 ? setor : [...setor, ...itens.filter(i => !i.foco).slice(0, 10 - setor.length)];
+            ticker.innerHTML = lista.map(i => `<span class="news-item">${i.title}</span>`).join('');
 
             requestAnimationFrame(() => {
                 const larguraTotal = ticker.scrollWidth + window.innerWidth;
-                const duracaoSeg   = Math.max(45, Math.round(larguraTotal / 90));
-                ticker.style.animationDuration = `${duracaoSeg}s`;
+                ticker.style.animationDuration = `${Math.max(45, Math.round(larguraTotal / 90))}s`;
             });
         }
 
-        atualizarData();
-        setInterval(atualizarData, 3600000);
+        /* ── INICIALIZAÇÃO ───────────────────────────────────────────────── */
+        function atualizarTodosDados() {
+            carregarAniversariantes();
+            carregarCompulsorio();
+            carregarRdo();
+        }
 
-        document.addEventListener('DOMContentLoaded', async () => {
-            await carregarTodasVisoes();
-            setInterval(carregarTodasVisoes, 900000);
+        document.addEventListener('DOMContentLoaded', () => {
+            atualizarData();
+            setInterval(atualizarData, 3600000);
 
-            if (slidesAtivos.length > 1) {
+            atualizarTodosDados();
+            setInterval(atualizarTodosDados, 900000);
+
+            if (slides.length > 1) {
                 iniciarBarraProgresso();
                 setInterval(proximoSlide, TEMPO_TROCA_MS);
             }
