@@ -19,7 +19,7 @@
             --verde: #22c55e;
         }
 
-        * { box-sizing: border-box; margin: 0; padding: 0; }
+- { box-sizing: border-box; margin: 0; padding: 0; }
 
         body, html {
             height: 100vh; width: 100vw;
@@ -153,7 +153,7 @@
             display: flex; justify-content: space-between; align-items: center; gap: 8px;
         }
 
-        /* ── PAINEL 1: ANIVERSARIANTES GGP + PRÓXIMAS FÉRIAS (LAYOUT TV) ─── */
+        /* ── PAINEL 1: ANIVERSARIANTES GGP + PRÓXIMAS FÉRIAS ────────────── */
         .banner-hoje {
             display: none; flex-shrink: 0;
             background: linear-gradient(120deg, rgba(0, 51, 160, 0.85), rgba(30, 58, 138, 0.6));
@@ -182,113 +182,17 @@
 
         .aniv-grid {
             flex: 1 1 0; min-height: 0;
-            display: grid; grid-template-columns: 0.95fr 1.05fr 1.15fr; gap: 16px;
+            display: grid; grid-template-columns: 1fr 1fr 1.15fr; gap: 16px;
         }
-
         .aniv-lista {
             flex: 1 1 0; min-height: 0;
-            display: flex; flex-direction: column; gap: 10px;
-            overflow: hidden; justify-content: flex-start;
-        }
-
-        .destaque-wrap {
-            flex: 1 1 0; min-height: 0;
-            display: flex; flex-direction: column; gap: 10px;
-            justify-content: space-between;
-            overflow: hidden;
-        }
-
-        .hero-pessoa {
-            flex: 1 1 0; min-height: 0;
-            background: linear-gradient(145deg, rgba(0, 51, 160, 0.34) 0%, var(--bg-cartao) 100%);
-            border: 1.5px solid var(--firjan-azul-destaque);
-            border-left: 6px solid var(--firjan-azul-destaque);
-            border-radius: 10px; padding: 14px 16px;
-            display: flex; flex-direction: column; justify-content: space-between;
-            gap: 8px;
-        }
-        .hero-pessoa.ouro {
-            background: linear-gradient(145deg, rgba(251, 191, 36, 0.16) 0%, var(--bg-cartao) 100%);
-            border-color: var(--ouro);
-            border-left: 6px solid var(--ouro);
-        }
-        .hero-pessoa.verde {
-            background: linear-gradient(145deg, rgba(34, 197, 94, 0.18) 0%, var(--bg-cartao) 100%);
-            border-color: rgba(34, 197, 94, 0.75);
-            border-left: 6px solid var(--verde);
-        }
-
-        .hero-topo {
-            display: flex; align-items: center; gap: 12px; min-width: 0;
-        }
-        .avatar-circle {
-            width: 46px; height: 46px; border-radius: 50%; flex-shrink: 0;
-            background: rgba(59, 130, 255, 0.22);
-            border: 1.5px solid var(--firjan-azul-destaque);
-            color: #ffffff; font-weight: 800; font-size: 16px;
-            display: flex; align-items: center; justify-content: center;
-            letter-spacing: 0.5px;
-        }
-        .hero-pessoa.ouro .avatar-circle {
-            background: rgba(251, 191, 36, 0.22);
-            border-color: var(--ouro);
-            color: var(--ouro);
-        }
-        .hero-pessoa.verde .avatar-circle {
-            background: rgba(34, 197, 94, 0.22);
-            border-color: var(--verde);
-            color: #4ade80;
-        }
-
-        .hero-ident { min-width: 0; flex: 1; }
-        .hero-kicker {
-            font-size: 11px; font-weight: 800; text-transform: uppercase;
-            letter-spacing: 0.7px; color: var(--firjan-azul-claro);
-        }
-        .hero-pessoa.ouro .hero-kicker { color: var(--ouro); }
-        .hero-pessoa.verde .hero-kicker { color: #4ade80; }
-
-        .hero-nome {
-            font-size: 21px; font-weight: 800; color: #ffffff;
-            line-height: 1.15; margin-top: 2px;
-            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-        }
-        .hero-meta {
-            font-size: 13px; font-weight: 600; color: var(--texto-secundario);
-            margin-top: 2px;
-        }
-
-        .hero-rodape {
-            display: flex; justify-content: space-between; align-items: center;
-            padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, 0.08);
-            gap: 10px;
-        }
-        .hero-data-grande {
-            font-size: 22px; font-weight: 900; color: #ffffff;
-            font-variant-numeric: tabular-nums; letter-spacing: 0.3px;
-        }
-        .hero-pill {
-            padding: 4px 11px; border-radius: 999px;
-            font-size: 12px; font-weight: 800; text-transform: uppercase;
-            letter-spacing: 0.4px; white-space: nowrap;
-            background: rgba(59, 130, 255, 0.2); color: var(--firjan-azul-claro);
-            border: 1px solid rgba(59, 130, 255, 0.45);
-        }
-        .hero-pessoa.ouro .hero-pill {
-            background: var(--ouro); color: #090e1a; border-color: var(--ouro);
-        }
-        .hero-pessoa.verde .hero-pill {
-            background: rgba(34, 197, 94, 0.22); color: #4ade80;
-            border-color: rgba(34, 197, 94, 0.55);
-        }
-
-        .sub-lista-label {
-            font-size: 11px; font-weight: 800; text-transform: uppercase;
-            letter-spacing: 0.6px; color: var(--texto-secundario);
-            margin-bottom: -4px;
-        }
-        .sub-cards {
             display: flex; flex-direction: column; gap: 8px;
+            overflow-y: auto; justify-content: flex-start;
+            padding-right: 4px;
+        }
+        .aniv-lista::-webkit-scrollbar { width: 5px; }
+        .aniv-lista::-webkit-scrollbar-thumb {
+            background: var(--borda-sutil); border-radius: 999px;
         }
 
         .pessoa-card {
@@ -296,29 +200,35 @@
             background: var(--bg-cartao);
             border: 1px solid var(--borda-sutil);
             border-left: 4px solid var(--firjan-azul-destaque);
-            border-radius: 8px; padding: 10px 14px;
+            border-radius: 8px; padding: 9px 14px;
             display: flex; justify-content: space-between; align-items: center;
             gap: 10px;
         }
-        .pessoa-card.hoje {
+        .pessoa-card.hoje,
+        .pessoa-card.destaque-proximo {
             border-color: var(--ouro);
             border-left: 5px solid var(--ouro);
             background: rgba(251, 191, 36, 0.14);
         }
-        .pessoa-card.passou { opacity: 0.58; border-left-color: #64748b; }
+        .pessoa-card.ativa {
+            border-color: rgba(34, 197, 94, 0.65);
+            border-left: 5px solid var(--verde);
+            background: rgba(34, 197, 94, 0.12);
+        }
+        .pessoa-card.passou { opacity: 0.6; border-left-color: #64748b; }
 
         .pessoa-info { min-width: 0; flex: 1; }
         .pessoa-nome {
-            font-size: 16px; font-weight: 700; color: #ffffff;
+            font-size: 15.5px; font-weight: 700; color: #ffffff;
             white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
         }
         .pessoa-sub {
-            font-size: 12.5px; color: var(--texto-secundario); margin-top: 2px;
+            font-size: 12px; color: var(--texto-secundario); margin-top: 2px;
             white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
         }
         .data-tag {
             flex-shrink: 0;
-            font-size: 15.5px; font-weight: 800; color: var(--firjan-azul-claro);
+            font-size: 14.5px; font-weight: 800; color: var(--firjan-azul-claro);
             font-variant-numeric: tabular-nums; white-space: nowrap;
             text-align: right;
         }
@@ -326,6 +236,13 @@
             background: var(--ouro); color: #090e1a;
             padding: 2px 7px; border-radius: 5px;
             font-size: 10.5px; font-weight: 900; text-transform: uppercase;
+            margin-left: 6px; display: inline-block;
+        }
+        .tag-ferias {
+            background: rgba(34, 197, 94, 0.22); color: #4ade80;
+            border: 1px solid rgba(34, 197, 94, 0.55);
+            padding: 2px 7px; border-radius: 5px;
+            font-size: 10.5px; font-weight: 800; text-transform: uppercase;
             margin-left: 6px; display: inline-block;
         }
         .tag-breve { color: #4ade80; font-weight: 700; }
@@ -453,8 +370,8 @@
         <!-- SLIDE 1: ANIVERSARIANTES GGP + PRÓXIMAS FÉRIAS -->
         <section class="slide-item frame-visivel" id="slide-aniversariantes">
             <div class="slide-header">
-                <h2 id="aniv-titulo-painel">Aniversariantes GGP • Celebrações &amp; Férias</h2>
-                <span id="aniv-subtitulo-mes">Visão rápida da equipe</span>
+                <h2 id="aniv-titulo-painel">Aniversariantes GGP • Celebrações da Equipe</h2>
+                <span id="aniv-subtitulo-mes">Mês atual, próximos aniversários e próximas férias</span>
             </div>
 
             <div class="banner-hoje" id="banner-hoje">
@@ -473,18 +390,18 @@
 
                 <div class="box-card">
                     <div class="box-titulo">
-                        <span>Próximo Aniversário</span>
-                        <span style="color:var(--firjan-azul-claro);">Destaque</span>
+                        <span>Próximos Aniversários</span>
+                        <span style="color:var(--firjan-azul-claro);">Agenda</span>
                     </div>
-                    <div class="destaque-wrap" id="bloco-proximos-aniv"></div>
+                    <div class="aniv-lista" id="lista-proximos-aniv"></div>
                 </div>
 
                 <div class="box-card">
                     <div class="box-titulo">
                         <span>Próximas Férias</span>
-                        <span style="color:var(--firjan-azul-claro);" id="badge-proximas-ferias">Destaque</span>
+                        <span style="color:var(--firjan-azul-claro);" id="badge-proximas-ferias">0</span>
                     </div>
-                    <div class="destaque-wrap" id="bloco-proximas-ferias"></div>
+                    <div class="aniv-lista" id="lista-proximas-ferias"></div>
                 </div>
             </div>
         </section>
@@ -623,13 +540,6 @@
             return new Date(y, m - 1, d);
         }
 
-        function iniciaisNome(nome) {
-            const partes = String(nome || '').trim().split(/\s+/).filter(Boolean);
-            if (partes.length === 0) return 'GG';
-            if (partes.length === 1) return partes[0].slice(0, 2).toUpperCase();
-            return (partes[0][0] + partes[partes.length - 1][0]).toUpperCase();
-        }
-
         function atualizarData() {
             const el = document.getElementById('data-tv');
             if (!el) return;
@@ -680,7 +590,7 @@
                 const nomeMes = NOMES_MESES[mesHoje - 1];
 
                 document.getElementById('aniv-titulo-painel').textContent =
-                    `${dados.titulo || 'Aniversariantes GGP'} • Celebrações & Férias`;
+                    `${dados.titulo || 'Aniversariantes GGP'} • Celebrações da Equipe`;
                 document.getElementById('titulo-mes-aniv').textContent =
                     `Aniversariantes de ${nomeMes}`;
 
@@ -703,19 +613,20 @@
                     .filter(p => Number(p.mes) === mesHoje)
                     .sort((a, b) => Number(a.dia) - Number(b.dia));
 
-                document.getElementById('badge-mes-aniv').textContent = `${doMes.length}`;
+                document.getElementById('badge-mes-aniv').textContent =
+                    `${doMes.length}`;
 
                 const listaMesEl = document.getElementById('lista-mes-aniv');
                 if (doMes.length === 0) {
                     listaMesEl.innerHTML = `<div class="vazio-msg">Nenhum aniversariante em ${nomeMes}.</div>`;
                 } else {
-                    listaMesEl.innerHTML = doMes.slice(0, 4).map(p => {
+                    listaMesEl.innerHTML = doMes.map(p => {
                         const ehHoje = Number(p.dia) === diaHoje;
                         const jaPassou = Number(p.dia) < diaHoje;
                         const cls = ehHoje ? 'hoje' : (jaPassou ? 'passou' : '');
                         const status = ehHoje
                             ? 'Hoje'
-                            : (jaPassou ? 'Já comemorado' : 'Ainda este mês');
+                            : (jaPassou ? 'Já comemorado no mês' : 'Ainda este mês');
                         return `
                             <div class="pessoa-card ${cls}">
                                 <div class="pessoa-info">
@@ -734,51 +645,25 @@
                         dias: diasAteProximoAniversario(Number(p.dia), Number(p.mes), hoje)
                     }))
                     .sort((a, b) => a.dias - b.dias)
-                    .slice(0, 3);
+                    .slice(0, 6);
 
-                const blocoProxEl = document.getElementById('bloco-proximos-aniv');
-                if (proximos.length === 0) {
-                    blocoProxEl.innerHTML = `<div class="vazio-msg">Sem aniversários cadastrados.</div>`;
-                } else {
-                    const primeiro = proximos[0];
-                    const demais = proximos.slice(1);
-                    const ehHoje = primeiro.dias === 0;
-                    const pillTxt = ehHoje
-                        ? 'É hoje!'
-                        : (primeiro.dias === 1 ? 'Amanhã' : `Faltam ${primeiro.dias} dias`);
-
-                    blocoProxEl.innerHTML = `
-                        <div class="hero-pessoa ${ehHoje ? 'ouro' : ''}">
-                            <div class="hero-topo">
-                                <div class="avatar-circle">${iniciaisNome(primeiro.nome)}</div>
-                                <div class="hero-ident">
-                                    <div class="hero-kicker">Próximo a celebrar</div>
-                                    <div class="hero-nome">${primeiro.nome}</div>
-                                    <div class="hero-meta">${NOMES_MESES[Number(primeiro.mes) - 1]}</div>
-                                </div>
+                document.getElementById('lista-proximos-aniv').innerHTML = proximos.map(p => {
+                    const ehHoje = p.dias === 0;
+                    const tempo = ehHoje
+                        ? '<span class="tag-hoje">É hoje!</span>'
+                        : (p.dias === 1
+                            ? '<span class="tag-breve">Amanhã</span>'
+                            : `<span class="tag-breve">Em ${p.dias} dias</span>`);
+                    return `
+                        <div class="pessoa-card ${ehHoje ? 'hoje' : ''}">
+                            <div class="pessoa-info">
+                                <div class="pessoa-nome">${p.nome}</div>
+                                <div class="pessoa-sub">${NOMES_MESES[Number(p.mes) - 1]} • ${tempo}</div>
                             </div>
-                            <div class="hero-rodape">
-                                <div class="hero-data-grande">${pad2(primeiro.dia)}/${pad2(primeiro.mes)}</div>
-                                <div class="hero-pill">${pillTxt}</div>
-                            </div>
+                            <div class="data-tag">${pad2(p.dia)}/${pad2(p.mes)}</div>
                         </div>
-
-                        ${demais.length > 0 ? `
-                            <div class="sub-lista-label">Na sequência</div>
-                            <div class="sub-cards">
-                                ${demais.map(p => `
-                                    <div class="pessoa-card">
-                                        <div class="pessoa-info">
-                                            <div class="pessoa-nome">${p.nome}</div>
-                                            <div class="pessoa-sub">${NOMES_MESES[Number(p.mes) - 1]} • <span class="tag-breve">${p.dias === 1 ? 'Amanhã' : `Em ${p.dias} dias`}</span></div>
-                                        </div>
-                                        <div class="data-tag">${pad2(p.dia)}/${pad2(p.mes)}</div>
-                                    </div>
-                                `).join('')}
-                            </div>
-                        ` : ''}
                     `;
-                }
+                }).join('');
             } catch (err) {
                 console.warn('Erro ao carregar aniversariantes_ggp.json:', err);
             }
@@ -801,7 +686,7 @@
 
                 const emAndamento = comDatas.find(p => inicioHoje >= p.dIni && inicioHoje <= p.dFim);
                 const futuros = comDatas
-                    .filter(p => p.dIni >= inicioHoje)
+                    .filter(p => p.dIni > inicioHoje)
                     .sort((a, b) => a.dIni - b.dIni);
 
                 let escolhido = null;
@@ -842,77 +727,47 @@
             });
         }
 
-        function renderizarBlocoFerias(lista, el) {
-            if (!lista || lista.length === 0) {
-                el.innerHTML = `<div class="vazio-msg">Sem próximas férias registradas.</div>`;
-                return;
-            }
+        function renderizarListaFerias(lista, el) {
+            const proximoFuturoIdx = lista.findIndex(item => !item.em_andamento && item.diasAteInicio > 0);
 
-            const primeiro = lista[0];
-            const demais = lista.slice(1, 3);
-            const heroCls = primeiro.em_andamento ? 'verde' : 'ouro';
-            const kickerTxt = primeiro.em_andamento ? 'Em descanso no momento' : 'Próximo a sair de férias';
+            el.innerHTML = lista.slice(0, 6).map((item, idx) => {
+                const ehProximoDestaque = idx === proximoFuturoIdx;
+                const cardCls = item.em_andamento
+                    ? 'ativa'
+                    : (ehProximoDestaque ? 'destaque-proximo' : '');
 
-            let pillTxt = 'Agendado';
-            if (primeiro.em_andamento) {
-                pillTxt = 'Em férias';
-            } else if (primeiro.diasAteInicio === 0) {
-                pillTxt = 'Começa hoje';
-            } else if (primeiro.diasAteInicio === 1) {
-                pillTxt = 'Amanhã';
-            } else if (primeiro.diasAteInicio > 1) {
-                pillTxt = `Em ${primeiro.diasAteInicio} dias`;
-            }
+                const diasTxt = item.qtd_dias ? `${item.qtd_dias}d` : '';
+                const gerTxt = item.gerencia ? `${item.gerencia}` : '';
+                const metaParts = [gerTxt, diasTxt].filter(Boolean).join(' • ');
 
-            const metaParts = [
-                primeiro.gerencia || '',
-                primeiro.qtd_dias ? `${primeiro.qtd_dias} dias` : ''
-            ].filter(Boolean).join(' • ') || 'Período programado';
+                let badgeHtml = '';
+                if (item.em_andamento) {
+                    badgeHtml = '<span class="tag-ferias">🏖️ Em férias</span>';
+                } else if (ehProximoDestaque) {
+                    badgeHtml = '<span class="tag-hoje">Próximo</span>';
+                }
 
-            el.innerHTML = `
-                <div class="hero-pessoa ${heroCls}">
-                    <div class="hero-topo">
-                        <div class="avatar-circle">${iniciaisNome(primeiro.nome)}</div>
-                        <div class="hero-ident">
-                            <div class="hero-kicker">${kickerTxt}</div>
-                            <div class="hero-nome">${primeiro.nome}</div>
-                            <div class="hero-meta">${metaParts}</div>
+                const contagemTxt = item.em_andamento
+                    ? '🏖️ Em férias'
+                    : (item.diasAteInicio > 0 ? `Em ${item.diasAteInicio}d` : '');
+
+                const subLinha = [metaParts, contagemTxt].filter(Boolean).join(' • ') || 'Período programado';
+
+                return `
+                    <div class="pessoa-card ${cardCls}">
+                        <div class="pessoa-info">
+                            <div class="pessoa-nome">${item.nome}${badgeHtml}</div>
+                            <div class="pessoa-sub">${subLinha}</div>
                         </div>
+                        <div class="data-tag">${fmtDataCurta(item.inicio)} – ${fmtDataCurta(item.termino)}</div>
                     </div>
-                    <div class="hero-rodape">
-                        <div class="hero-data-grande">${fmtDataCurta(primeiro.inicio)} – ${fmtDataCurta(primeiro.termino)}</div>
-                        <div class="hero-pill">${pillTxt}</div>
-                    </div>
-                </div>
-
-                ${demais.length > 0 ? `
-                    <div class="sub-lista-label">Na sequência</div>
-                    <div class="sub-cards">
-                        ${demais.map(item => {
-                            const subInfo = [
-                                item.gerencia || '',
-                                item.qtd_dias ? `${item.qtd_dias}d` : '',
-                                item.em_andamento
-                                    ? 'Em férias'
-                                    : (item.diasAteInicio > 0 ? `Em ${item.diasAteInicio} dias` : 'Agendado')
-                            ].filter(Boolean).join(' • ');
-                            return `
-                                <div class="pessoa-card">
-                                    <div class="pessoa-info">
-                                        <div class="pessoa-nome">${item.nome}</div>
-                                        <div class="pessoa-sub">${subInfo}</div>
-                                    </div>
-                                    <div class="data-tag">${fmtDataCurta(item.inicio)} – ${fmtDataCurta(item.termino)}</div>
-                                </div>
-                            `;
-                        }).join('')}
-                    </div>
-                ` : ''}
-            `;
+                `;
+            }).join('');
         }
 
         async function carregarProximasFerias() {
-            const el = document.getElementById('bloco-proximas-ferias');
+            const el = document.getElementById('lista-proximas-ferias');
+            const badge = document.getElementById('badge-proximas-ferias');
             const agora = new Date();
             const inicioHoje = new Date(agora.getFullYear(), agora.getMonth(), agora.getDate());
 
@@ -922,7 +777,14 @@
                     const dados = await resp.json();
                     if (Array.isArray(dados.colaboradores)) {
                         const lista = extrairProximasFeriasDeColaboradores(dados.colaboradores, inicioHoje);
-                        renderizarBlocoFerias(lista, el);
+                        badge.textContent = `${lista.length}`;
+
+                        if (lista.length === 0) {
+                            el.innerHTML = `<div class="vazio-msg">Sem próximas férias registradas.</div>`;
+                            return;
+                        }
+
+                        renderizarListaFerias(lista, el);
                         return;
                     }
                 }
@@ -935,6 +797,13 @@
                 if (!respMes.ok) throw new Error(`HTTP ${respMes.status}`);
                 const dadosMes = await respMes.json();
                 const proxLista = Array.isArray(dadosMes.proximas_ferias) ? dadosMes.proximas_ferias : [];
+                badge.textContent = `${proxLista.length}`;
+
+                if (proxLista.length === 0) {
+                    el.innerHTML = `<div class="vazio-msg">Sem próximas férias registradas.</div>`;
+                    return;
+                }
+
                 const normalizada = proxLista.map(item => {
                     const dIni = parseDataLocal(item.proxima_inicio);
                     const diasAteInicio = dIni ? Math.round((dIni - inicioHoje) / 86400000) : 0;
@@ -948,7 +817,8 @@
                         diasAteInicio
                     };
                 });
-                renderizarBlocoFerias(normalizada, el);
+
+                renderizarListaFerias(normalizada, el);
             } catch (err2) {
                 console.warn('Erro ao carregar ferias_mes.json:', err2);
             }
