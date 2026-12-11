@@ -305,6 +305,11 @@
             border-left: 5px solid var(--ouro);
             background: rgba(251, 191, 36, 0.14);
         }
+        .pessoa-card.ferias-ativas {
+            border-color: rgba(34, 197, 94, 0.7);
+            border-left: 5px solid var(--verde);
+            background: rgba(34, 197, 94, 0.14);
+        }
         .pessoa-card.passou { opacity: 0.58; border-left-color: #64748b; }
 
         .pessoa-info { min-width: 0; flex: 1; }
@@ -326,6 +331,13 @@
             background: var(--ouro); color: #090e1a;
             padding: 2px 7px; border-radius: 5px;
             font-size: 10.5px; font-weight: 900; text-transform: uppercase;
+            margin-left: 6px; display: inline-block;
+        }
+        .tag-ferias {
+            background: rgba(34, 197, 94, 0.22); color: #4ade80;
+            border: 1px solid rgba(34, 197, 94, 0.5);
+            padding: 2px 7px; border-radius: 5px;
+            font-size: 10.5px; font-weight: 800; text-transform: uppercase;
             margin-left: 6px; display: inline-block;
         }
         .tag-breve { color: #4ade80; font-weight: 700; }
@@ -458,7 +470,7 @@
             </div>
 
             <div class="banner-hoje" id="banner-hoje">
-                <div class="banner-hoje-titulo">Parabéns hoje! Aniversariantes do dia</div>
+                <div class="banner-hoje-titulo">🎂 Parabéns hoje! Aniversariantes do dia</div>
                 <div class="hoje-lista" id="lista-hoje"></div>
             </div>
 
@@ -692,7 +704,7 @@
                 if (hojeLista.length > 0) {
                     bannerHoje.classList.add('ativo');
                     listaHojeEl.innerHTML = hojeLista.map(p =>
-                        `<div class="hoje-chip">${p.nome} (${pad2(p.dia)}/${pad2(p.mes)})</div>`
+                        `<div class="hoje-chip">🎂 ${p.nome} (${pad2(p.dia)}/${pad2(p.mes)})</div>`
                     ).join('');
                 } else {
                     bannerHoje.classList.remove('ativo');
@@ -714,12 +726,12 @@
                         const jaPassou = Number(p.dia) < diaHoje;
                         const cls = ehHoje ? 'hoje' : (jaPassou ? 'passou' : '');
                         const status = ehHoje
-                            ? 'Hoje'
+                            ? '🎂 Hoje'
                             : (jaPassou ? 'Já comemorado' : 'Ainda este mês');
                         return `
                             <div class="pessoa-card ${cls}">
                                 <div class="pessoa-info">
-                                    <div class="pessoa-nome">${p.nome}${ehHoje ? '<span class="tag-hoje">Hoje</span>' : ''}</div>
+                                    <div class="pessoa-nome">${p.nome}${ehHoje ? '<span class="tag-hoje">🎂 Hoje</span>' : ''}</div>
                                     <div class="pessoa-sub">${status}</div>
                                 </div>
                                 <div class="data-tag">${pad2(p.dia)}/${pad2(p.mes)}</div>
@@ -744,15 +756,15 @@
                     const demais = proximos.slice(1);
                     const ehHoje = primeiro.dias === 0;
                     const pillTxt = ehHoje
-                        ? 'É hoje!'
-                        : (primeiro.dias === 1 ? 'Amanhã' : `Faltam ${primeiro.dias} dias`);
+                        ? '🎂 É hoje!'
+                        : (primeiro.dias === 1 ? '🎂 Amanhã' : `🎂 Faltam ${primeiro.dias} dias`);
 
                     blocoProxEl.innerHTML = `
-                        <div class="hero-pessoa ${ehHoje ? 'ouro' : ''}">
+                        <div class="hero-pessoa ouro">
                             <div class="hero-topo">
                                 <div class="avatar-circle">${iniciaisNome(primeiro.nome)}</div>
                                 <div class="hero-ident">
-                                    <div class="hero-kicker">Próximo a celebrar</div>
+                                    <div class="hero-kicker">${ehHoje ? '🎂 Aniversariante do dia' : '🎂 Próximo a celebrar'}</div>
                                     <div class="hero-nome">${primeiro.nome}</div>
                                     <div class="hero-meta">${NOMES_MESES[Number(primeiro.mes) - 1]}</div>
                                 </div>
@@ -770,7 +782,7 @@
                                     <div class="pessoa-card">
                                         <div class="pessoa-info">
                                             <div class="pessoa-nome">${p.nome}</div>
-                                            <div class="pessoa-sub">${NOMES_MESES[Number(p.mes) - 1]} • <span class="tag-breve">${p.dias === 1 ? 'Amanhã' : `Em ${p.dias} dias`}</span></div>
+                                            <div class="pessoa-sub">${NOMES_MESES[Number(p.mes) - 1]} • <span class="tag-breve">${p.dias === 1 ? '🎂 Amanhã' : `Em ${p.dias} dias`}</span></div>
                                         </div>
                                         <div class="data-tag">${pad2(p.dia)}/${pad2(p.mes)}</div>
                                     </div>
@@ -801,7 +813,7 @@
 
                 const emAndamento = comDatas.find(p => inicioHoje >= p.dIni && inicioHoje <= p.dFim);
                 const futuros = comDatas
-                    .filter(p => p.dIni >= inicioHoje)
+                    .filter(p => p.dIni > inicioHoje)
                     .sort((a, b) => a.dIni - b.dIni);
 
                 let escolhido = null;
@@ -848,58 +860,70 @@
                 return;
             }
 
-            const primeiro = lista[0];
-            const demais = lista.slice(1, 3);
-            const heroCls = primeiro.em_andamento ? 'verde' : 'ouro';
-            const kickerTxt = primeiro.em_andamento ? 'Em descanso no momento' : 'Próximo a sair de férias';
+            const emFerias = lista.filter(item => item.em_andamento);
+            const proximos = lista.filter(item => !item.em_andamento);
+
+            // Destaque principal é sempre o próximo a entrar de férias (ou quem está em férias caso não haja futuro)
+            const destaque = proximos.length > 0 ? proximos[0] : emFerias[0];
+            const secundarios = [
+                ...emFerias.filter(item => item !== destaque),
+                ...proximos.filter(item => item !== destaque)
+            ].slice(0, 2);
+
+            const heroCls = destaque.em_andamento ? 'verde' : 'ouro';
+            const kickerTxt = destaque.em_andamento ? '🏖️ Em férias no momento' : '🏖️ Próximo a sair de férias';
 
             let pillTxt = 'Agendado';
-            if (primeiro.em_andamento) {
-                pillTxt = 'Em férias';
-            } else if (primeiro.diasAteInicio === 0) {
-                pillTxt = 'Começa hoje';
-            } else if (primeiro.diasAteInicio === 1) {
+            if (destaque.em_andamento) {
+                pillTxt = '🏖️ Em férias';
+            } else if (destaque.diasAteInicio === 0) {
+                pillTxt = '🏖️ Começa hoje';
+            } else if (destaque.diasAteInicio === 1) {
                 pillTxt = 'Amanhã';
-            } else if (primeiro.diasAteInicio > 1) {
-                pillTxt = `Em ${primeiro.diasAteInicio} dias`;
+            } else if (destaque.diasAteInicio > 1) {
+                pillTxt = `Em ${destaque.diasAteInicio} dias`;
             }
 
             const metaParts = [
-                primeiro.gerencia || '',
-                primeiro.qtd_dias ? `${primeiro.qtd_dias} dias` : ''
+                destaque.gerencia || '',
+                destaque.qtd_dias ? `${destaque.qtd_dias} dias` : ''
             ].filter(Boolean).join(' • ') || 'Período programado';
+
+            const subLabel = emFerias.length > 0 && !destaque.em_andamento
+                ? 'Em férias / Na sequência'
+                : 'Na sequência';
 
             el.innerHTML = `
                 <div class="hero-pessoa ${heroCls}">
                     <div class="hero-topo">
-                        <div class="avatar-circle">${iniciaisNome(primeiro.nome)}</div>
+                        <div class="avatar-circle">${iniciaisNome(destaque.nome)}</div>
                         <div class="hero-ident">
                             <div class="hero-kicker">${kickerTxt}</div>
-                            <div class="hero-nome">${primeiro.nome}</div>
+                            <div class="hero-nome">${destaque.nome}</div>
                             <div class="hero-meta">${metaParts}</div>
                         </div>
                     </div>
                     <div class="hero-rodape">
-                        <div class="hero-data-grande">${fmtDataCurta(primeiro.inicio)} – ${fmtDataCurta(primeiro.termino)}</div>
+                        <div class="hero-data-grande">${fmtDataCurta(destaque.inicio)} – ${fmtDataCurta(destaque.termino)}</div>
                         <div class="hero-pill">${pillTxt}</div>
                     </div>
                 </div>
 
-                ${demais.length > 0 ? `
-                    <div class="sub-lista-label">Na sequência</div>
+                ${secundarios.length > 0 ? `
+                    <div class="sub-lista-label">${subLabel}</div>
                     <div class="sub-cards">
-                        ${demais.map(item => {
+                        ${secundarios.map(item => {
                             const subInfo = [
                                 item.gerencia || '',
                                 item.qtd_dias ? `${item.qtd_dias}d` : '',
                                 item.em_andamento
-                                    ? 'Em férias'
+                                    ? '🏖️ Em férias'
                                     : (item.diasAteInicio > 0 ? `Em ${item.diasAteInicio} dias` : 'Agendado')
                             ].filter(Boolean).join(' • ');
                             return `
-                                <div class="pessoa-card">
+                                <div class="pessoa-card ${item.em_andamento ? 'ferias-ativas' : ''}">
                                     <div class="pessoa-info">
-                                        <div class="pessoa-nome">${item.nome}</div>
+                                        <div class="pessoa-nome">${item.nome}${item.em_andamento ? '<span class="tag-ferias">🏖️ Em férias</span>' : ''}</div>
                                         <div class="pessoa-sub">${subInfo}</div>
                                     </div>
                                     <div class="data-tag">${fmtDataCurta(item.inicio)} – ${fmtDataCurta(item.termino)}</div>
@@ -937,6 +961,8 @@
                 const proxLista = Array.isArray(dadosMes.proximas_ferias) ? dadosMes.proximas_ferias : [];
                 const normalizada = proxLista.map(item => {
                     const dIni = parseDataLocal(item.proxima_inicio);
+                    const dFim = parseDataLocal(item.proxima_termino);
+                    const emAndamento = Boolean(item.em_andamento) || (dIni && dFim && inicioHoje >= dIni && inicioHoje <= dFim);
                     const diasAteInicio = dIni ? Math.round((dIni - inicioHoje) / 86400000) : 0;
                     return {
                         nome: item.nome,
@@ -944,7 +970,7 @@
                         inicio: item.proxima_inicio,
                         termino: item.proxima_termino,
                         qtd_dias: item.qtd_dias,
-                        em_andamento: Boolean(item.em_andamento),
+                        em_andamento: emAndamento,
                         diasAteInicio
                     };
                 });
