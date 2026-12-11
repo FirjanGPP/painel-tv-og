@@ -427,6 +427,10 @@
         const ARQUIVO_COMPULSORIO = './compulsorio_pgen.json';
         const ARQUIVO_RDO         = './resultados_rdo.json';
         const TEMPO_TROCA_MS      = 15000;
+        const INTERVALO_RELOAD_PAGINA_MS = 3600000;
+setInterval(() => {
+    window.location.reload();
+}, INTERVALO_RELOAD_PAGINA_MS);
 
         const slides    = Array.from(document.querySelectorAll('.slide-item'));
         let indiceAtual = 0;
