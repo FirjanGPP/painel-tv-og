@@ -41,7 +41,7 @@
 
         /* ── CABEÇALHO CLEAN (ONDAS TOM SOBRE TOM) ───────────────────────── */
         #top-bar {
-            flex-shrink: 0; height: 72px; padding: 0 32px;
+            flex-shrink: 0; height: 70px; padding: 0 32px;
             background: linear-gradient(90deg, #0c1324 0%, var(--bg-superficie) 50%, #0c1324 100%);
             border-bottom: 2px solid var(--firjan-azul);
             display: flex; justify-content: space-between; align-items: center;
@@ -76,8 +76,8 @@
 
         .slide-item {
             position: absolute; inset: 0;
-            padding: 18px 32px;
-            display: flex; flex-direction: column; gap: 16px;
+            padding: 16px 32px;
+            display: flex; flex-direction: column; gap: 14px;
             transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
                         transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
             will-change: opacity, transform;
@@ -98,26 +98,27 @@
         .slide-header {
             flex-shrink: 0;
             display: flex; justify-content: space-between; align-items: baseline;
-            padding-bottom: 10px; border-bottom: 1.5px solid var(--borda-sutil);
+            padding-bottom: 8px; border-bottom: 1.5px solid var(--borda-sutil);
             gap: 18px;
         }
         .slide-header h2 {
-            font-size: 23px; font-weight: 800; color: #ffffff;
+            font-size: 22px; font-weight: 800; color: #ffffff;
             text-transform: uppercase; letter-spacing: 0.5px;
         }
         .slide-header span {
-            font-size: 15.5px; font-weight: 700; color: var(--firjan-azul-claro);
+            font-size: 15px; font-weight: 700; color: var(--firjan-azul-claro);
             white-space: nowrap;
         }
 
-        /* ── COMPONENTES COMPARTILHADOS (PROPORÇÕES AMPLIADAS PARA TV) ──── */
+        /* ── COMPONENTES COMPARTILHADOS ──────────────────────────────────── */
         .kpi-row-3 {
-            display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
+            flex-shrink: 0;
         }
         .kpi-card {
             background-color: var(--bg-superficie);
             border: 1.5px solid var(--borda-sutil);
-            border-radius: 12px; padding: 16px 22px;
+            border-radius: 12px; padding: 14px 20px;
         }
         .kpi-card.verde { border-left: 6px solid var(--verde); }
         .kpi-card.azul  { border-left: 6px solid var(--firjan-azul-destaque); }
@@ -125,40 +126,40 @@
         .kpi-card.ambar { border-left: 6px solid var(--ouro); }
 
         .kpi-label {
-            font-size: 14.5px; font-weight: 800; text-transform: uppercase;
+            font-size: 14px; font-weight: 800; text-transform: uppercase;
             letter-spacing: 0.7px; color: var(--texto-secundario);
         }
         .kpi-valor {
-            font-size: clamp(38px, 3.6vw, 52px); font-weight: 800; color: #ffffff;
-            margin-top: 4px; line-height: 1.08;
+            font-size: clamp(36px, 3.4vw, 48px); font-weight: 800; color: #ffffff;
+            margin-top: 3px; line-height: 1.08;
             font-variant-numeric: tabular-nums;
         }
         .kpi-detalhe {
-            font-size: 15px; color: var(--firjan-azul-claro);
-            margin-top: 6px; font-weight: 700;
+            font-size: 14.5px; color: var(--firjan-azul-claro);
+            margin-top: 5px; font-weight: 700;
         }
 
         .box-card {
             background-color: var(--bg-superficie);
             border: 1.5px solid var(--borda-sutil);
-            border-radius: 12px; padding: 16px 22px;
+            border-radius: 12px; padding: 14px 20px;
             display: flex; flex-direction: column; min-height: 0; overflow: hidden;
         }
         .box-titulo {
             flex-shrink: 0;
-            font-size: 16px; font-weight: 800; text-transform: uppercase;
+            font-size: 15.5px; font-weight: 800; text-transform: uppercase;
             letter-spacing: 0.6px; color: #ffffff;
-            margin-bottom: 12px; padding-bottom: 9px;
+            margin-bottom: 10px; padding-bottom: 8px;
             border-bottom: 1px solid var(--borda-sutil);
             display: flex; justify-content: space-between; align-items: center; gap: 10px;
         }
 
-        /* ── PAINEL 1: ANIVERSARIANTES GGP + PRÓXIMAS FÉRIAS (LAYOUT TV) ─── */
+        /* ── PAINEL 1: ANIVERSARIANTES GGP + PRÓXIMAS FÉRIAS ─────────────── */
         .banner-hoje {
             display: none; flex-shrink: 0;
             background: linear-gradient(120deg, rgba(0, 51, 160, 0.85), rgba(30, 58, 138, 0.6));
             border: 2px solid var(--ouro);
-            border-radius: 10px; padding: 10px 18px;
+            border-radius: 10px; padding: 9px 18px;
         }
         .banner-hoje.ativo {
             display: flex; justify-content: space-between; align-items: center; gap: 16px;
@@ -169,108 +170,86 @@
             50% { border-color: #fef08a; }
         }
         .banner-hoje-titulo {
-            font-size: 15px; font-weight: 900; text-transform: uppercase;
+            font-size: 14.5px; font-weight: 900; text-transform: uppercase;
             letter-spacing: 0.8px; color: var(--ouro); white-space: nowrap;
         }
         .hoje-lista { display: flex; flex-wrap: wrap; gap: 10px; }
         .hoje-chip {
             background: rgba(9, 14, 26, 0.78);
             border: 1px solid rgba(251, 191, 36, 0.6);
-            border-radius: 8px; padding: 5px 14px;
-            font-size: 17px; font-weight: 800; color: #ffffff;
+            border-radius: 8px; padding: 4px 14px;
+            font-size: 16.5px; font-weight: 800; color: #ffffff;
         }
 
         .aniv-grid {
             flex: 1 1 0; min-height: 0;
-            display: grid; grid-template-columns: 0.95fr 1.05fr 1.15fr; gap: 20px;
+            display: grid; grid-template-columns: 0.95fr 1.05fr 1.15fr; gap: 18px;
         }
-
         .aniv-lista {
             flex: 1 1 0; min-height: 0;
-            display: flex; flex-direction: column; gap: 11px;
+            display: flex; flex-direction: column; gap: 10px;
             overflow: hidden; justify-content: flex-start;
         }
-
         .destaque-wrap {
             flex: 1 1 0; min-height: 0;
-            display: flex; flex-direction: column; gap: 12px;
-            justify-content: space-between;
-            overflow: hidden;
+            display: flex; flex-direction: column; gap: 10px;
+            justify-content: space-between; overflow: hidden;
         }
-
         .hero-pessoa {
             flex: 1 1 0; min-height: 0;
             background: linear-gradient(145deg, rgba(0, 51, 160, 0.34) 0%, var(--bg-cartao) 100%);
             border: 1.5px solid var(--firjan-azul-destaque);
             border-left: 7px solid var(--firjan-azul-destaque);
-            border-radius: 12px; padding: 16px 18px;
-            display: flex; flex-direction: column; justify-content: space-between;
-            gap: 10px;
+            border-radius: 12px; padding: 14px 18px;
+            display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
         }
         .hero-pessoa.ouro {
             background: linear-gradient(145deg, rgba(251, 191, 36, 0.16) 0%, var(--bg-cartao) 100%);
-            border-color: var(--ouro);
-            border-left: 7px solid var(--ouro);
+            border-color: var(--ouro); border-left: 7px solid var(--ouro);
         }
         .hero-pessoa.verde {
             background: linear-gradient(145deg, rgba(34, 197, 94, 0.18) 0%, var(--bg-cartao) 100%);
-            border-color: rgba(34, 197, 94, 0.75);
-            border-left: 7px solid var(--verde);
+            border-color: rgba(34, 197, 94, 0.75); border-left: 7px solid var(--verde);
         }
-
-        .hero-topo {
-            display: flex; align-items: center; gap: 14px; min-width: 0;
-        }
+        .hero-topo { display: flex; align-items: center; gap: 14px; min-width: 0; }
         .avatar-circle {
-            width: 54px; height: 54px; border-radius: 50%; flex-shrink: 0;
-            background: rgba(59, 130, 255, 0.22);
-            border: 1.5px solid var(--firjan-azul-destaque);
-            color: #ffffff; font-weight: 800; font-size: 19px;
+            width: 52px; height: 52px; border-radius: 50%; flex-shrink: 0;
+            background: rgba(59, 130, 255, 0.22); border: 1.5px solid var(--firjan-azul-destaque);
+            color: #ffffff; font-weight: 800; font-size: 18px;
             display: flex; align-items: center; justify-content: center;
-            letter-spacing: 0.5px;
         }
         .hero-pessoa.ouro .avatar-circle {
-            background: rgba(251, 191, 36, 0.22);
-            border-color: var(--ouro);
-            color: var(--ouro);
+            background: rgba(251, 191, 36, 0.22); border-color: var(--ouro); color: var(--ouro);
         }
         .hero-pessoa.verde .avatar-circle {
-            background: rgba(34, 197, 94, 0.22);
-            border-color: var(--verde);
-            color: #4ade80;
+            background: rgba(34, 197, 94, 0.22); border-color: var(--verde); color: #4ade80;
         }
-
         .hero-ident { min-width: 0; flex: 1; }
         .hero-kicker {
-            font-size: 12.5px; font-weight: 800; text-transform: uppercase;
+            font-size: 12px; font-weight: 800; text-transform: uppercase;
             letter-spacing: 0.7px; color: var(--firjan-azul-claro);
         }
         .hero-pessoa.ouro .hero-kicker { color: var(--ouro); }
         .hero-pessoa.verde .hero-kicker { color: #4ade80; }
-
         .hero-nome {
-            font-size: 24px; font-weight: 800; color: #ffffff;
-            line-height: 1.15; margin-top: 3px;
+            font-size: 23px; font-weight: 800; color: #ffffff;
+            line-height: 1.15; margin-top: 2px;
             white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
         }
         .hero-meta {
-            font-size: 14.5px; font-weight: 600; color: var(--texto-secundario);
-            margin-top: 3px;
+            font-size: 14px; font-weight: 600; color: var(--texto-secundario); margin-top: 2px;
         }
-
         .hero-rodape {
             display: flex; justify-content: space-between; align-items: center;
-            padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, 0.08);
-            gap: 10px;
+            padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, 0.08); gap: 10px;
         }
         .hero-data-grande {
-            font-size: 25px; font-weight: 900; color: #ffffff;
-            font-variant-numeric: tabular-nums; letter-spacing: 0.3px;
+            font-size: 24px; font-weight: 900; color: #ffffff;
+            font-variant-numeric: tabular-nums;
         }
         .hero-pill {
-            padding: 5px 13px; border-radius: 999px;
-            font-size: 13.5px; font-weight: 800; text-transform: uppercase;
-            letter-spacing: 0.4px; white-space: nowrap;
+            padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 800;
+            text-transform: uppercase; letter-spacing: 0.4px; white-space: nowrap;
             background: rgba(59, 130, 255, 0.2); color: var(--firjan-azul-claro);
             border: 1px solid rgba(59, 130, 255, 0.45);
         }
@@ -281,87 +260,68 @@
             background: rgba(34, 197, 94, 0.22); color: #4ade80;
             border-color: rgba(34, 197, 94, 0.55);
         }
-
         .sub-lista-label {
-            font-size: 12.5px; font-weight: 800; text-transform: uppercase;
+            font-size: 12px; font-weight: 800; text-transform: uppercase;
             letter-spacing: 0.6px; color: var(--texto-secundario);
-            margin-bottom: -2px;
         }
-        .sub-cards {
-            display: flex; flex-direction: column; gap: 9px;
-        }
-
+        .sub-cards { display: flex; flex-direction: column; gap: 8px; }
         .pessoa-card {
-            flex-shrink: 0;
-            background: var(--bg-cartao);
-            border: 1px solid var(--borda-sutil);
-            border-left: 5px solid var(--firjan-azul-destaque);
-            border-radius: 9px; padding: 11px 16px;
-            display: flex; justify-content: space-between; align-items: center;
-            gap: 12px;
+            flex-shrink: 0; background: var(--bg-cartao);
+            border: 1px solid var(--borda-sutil); border-left: 5px solid var(--firjan-azul-destaque);
+            border-radius: 9px; padding: 10px 15px;
+            display: flex; justify-content: space-between; align-items: center; gap: 12px;
         }
         .pessoa-card.hoje {
-            border-color: var(--ouro);
-            border-left: 6px solid var(--ouro);
+            border-color: var(--ouro); border-left: 6px solid var(--ouro);
             background: rgba(251, 191, 36, 0.14);
         }
         .pessoa-card.ferias-ativas {
-            border-color: rgba(34, 197, 94, 0.7);
-            border-left: 6px solid var(--verde);
+            border-color: rgba(34, 197, 94, 0.7); border-left: 6px solid var(--verde);
             background: rgba(34, 197, 94, 0.14);
         }
         .pessoa-card.passou { opacity: 0.6; border-left-color: #64748b; }
-
         .pessoa-info { min-width: 0; flex: 1; }
         .pessoa-nome {
-            font-size: 18px; font-weight: 700; color: #ffffff;
+            font-size: 17.5px; font-weight: 700; color: #ffffff;
             white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
         }
         .pessoa-sub {
-            font-size: 14px; color: var(--texto-secundario); margin-top: 2px;
+            font-size: 13.5px; color: var(--texto-secundario); margin-top: 2px;
             white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
         }
         .data-tag {
-            flex-shrink: 0;
-            font-size: 17.5px; font-weight: 800; color: var(--firjan-azul-claro);
-            font-variant-numeric: tabular-nums; white-space: nowrap;
-            text-align: right;
+            flex-shrink: 0; font-size: 17px; font-weight: 800; color: var(--firjan-azul-claro);
+            font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right;
         }
         .tag-hoje {
-            background: var(--ouro); color: #090e1a;
-            padding: 2px 8px; border-radius: 5px;
-            font-size: 11.5px; font-weight: 900; text-transform: uppercase;
-            margin-left: 7px; display: inline-block;
+            background: var(--ouro); color: #090e1a; padding: 2px 8px; border-radius: 5px;
+            font-size: 11px; font-weight: 900; text-transform: uppercase; margin-left: 7px;
         }
         .tag-ferias {
             background: rgba(34, 197, 94, 0.22); color: #4ade80;
-            border: 1px solid rgba(34, 197, 94, 0.5);
-            padding: 2px 8px; border-radius: 5px;
-            font-size: 11.5px; font-weight: 800; text-transform: uppercase;
-            margin-left: 7px; display: inline-block;
+            border: 1px solid rgba(34, 197, 94, 0.5); padding: 2px 8px; border-radius: 5px;
+            font-size: 11px; font-weight: 800; text-transform: uppercase; margin-left: 7px;
         }
         .tag-breve { color: #4ade80; font-weight: 700; }
         .vazio-msg {
-            color: var(--texto-secundario); font-size: 15.5px;
-            text-align: center; padding: 20px;
-            background: var(--bg-cartao); border-radius: 8px;
+            color: var(--texto-secundario); font-size: 15px; text-align: center;
+            padding: 18px; background: var(--bg-cartao); border-radius: 8px;
         }
 
         /* ── PAINEL 2: COMPULSÓRIO PGEN ──────────────────────────────────── */
         .comp-bottom-grid {
             flex: 1 1 0; min-height: 0;
-            display: grid; grid-template-columns: 1.5fr 1.05fr; gap: 20px;
+            display: grid; grid-template-columns: 1.5fr 1.05fr; gap: 18px;
         }
         .linha-svg-wrap {
             flex: 1; min-height: 0; width: 100%;
             display: flex; align-items: center; justify-content: center;
         }
         .linha-svg-wrap svg { width: 100%; height: 100%; overflow: visible; }
-
         .cnae-item { display: flex; flex-direction: column; gap: 5px; }
         .cnae-topo {
             display: flex; justify-content: space-between; align-items: baseline;
-            font-size: 15.5px; gap: 10px;
+            font-size: 15px; gap: 10px;
         }
         .cnae-nome {
             color: #f1f5f9; font-weight: 700;
@@ -372,7 +332,7 @@
             white-space: nowrap; font-variant-numeric: tabular-nums;
         }
         .barra-bg {
-            height: 14px; width: 100%; background: #090e1a;
+            height: 13px; width: 100%; background: #090e1a;
             border-radius: 999px; overflow: hidden; border: 1px solid var(--borda-sutil);
         }
         .barra-fill {
@@ -380,32 +340,68 @@
             background: linear-gradient(90deg, var(--firjan-azul), var(--firjan-azul-destaque));
         }
 
-        /* ── PAINEL 3: RESULTADOS RDO ────────────────────────────────────── */
+        /* ── PAINEL 3: RESULTADOS RDO (REESTRUTURADO E CLARO) ────────────── */
         .rdo-bottom-grid {
             flex: 1 1 0; min-height: 0;
-            display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px;
+            display: grid; grid-template-columns: 1.15fr 1fr; gap: 18px;
         }
-        .rdo-lista {
-            display: flex; flex-direction: column; gap: 18px;
-            flex: 1; justify-content: center;
+        .rdo-metricas-grid {
+            flex: 1; min-height: 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 12px;
+            align-content: center;
         }
-        .rdo-item { display: flex; flex-direction: column; gap: 7px; }
-        .rdo-topo {
-            display: flex; justify-content: space-between; align-items: baseline;
-            font-size: 19.5px; gap: 12px;
+        .rdo-stat-card {
+            background: var(--bg-cartao);
+            border: 1px solid var(--borda-sutil);
+            border-left: 5px solid var(--firjan-azul-destaque);
+            border-radius: 10px;
+            padding: 14px 18px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 6px;
         }
-        .rdo-nome { color: #ffffff; font-weight: 700; }
-        .rdo-val {
-            color: var(--firjan-azul-claro); font-weight: 800; font-size: 23px;
-            font-variant-numeric: tabular-nums; white-space: nowrap;
+        .rdo-stat-nome {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--texto-secundario);
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
         }
-        .rdo-barra-bg {
-            height: 18px; width: 100%; background: #090e1a;
-            border-radius: 999px; overflow: hidden; border: 1px solid var(--borda-sutil);
+        .rdo-stat-val {
+            font-size: 32px;
+            font-weight: 800;
+            color: #ffffff;
+            line-height: 1.1;
+            font-variant-numeric: tabular-nums;
         }
-        .rdo-barra-fill {
-            height: 100%; border-radius: 999px;
-            background: linear-gradient(90deg, var(--firjan-azul), #60a5fa);
+        .rdo-niveis {
+            display: flex;
+            gap: 6px;
+            margin-top: 2px;
+        }
+        .rdo-pip {
+            flex: 1;
+            height: 7px;
+            border-radius: 999px;
+            background: #1e2d4d;
+        }
+        .rdo-pip.ativo {
+            background: linear-gradient(90deg, var(--firjan-azul-destaque), #38bdf8);
+        }
+
+        /* ── PAINEL 4: MERCADO TRADINGVIEW (O&G, ENERGIAS & NAVAL) ───────── */
+        .mercado-grid {
+            flex: 1 1 0; min-height: 0;
+            display: grid; grid-template-columns: 1.15fr 1fr; gap: 18px;
+        }
+        .tv-widget-box {
+            flex: 1; min-height: 0; width: 100%;
+            border-radius: 10px; overflow: hidden;
+            border: 1px solid var(--borda-sutil);
+            background: #0d1322;
         }
 
         /* ── BARRA DE NOTÍCIAS ───────────────────────────────────────────── */
@@ -535,24 +531,24 @@
                         <span id="pgen-pill-var" style="font-size:13.5px; padding:4px 11px; border-radius:999px; background:rgba(34,197,94,0.16); color:#4ade80; border:1px solid rgba(34,197,94,0.35);">—</span>
                     </div>
 
-                    <div style="display:flex; flex-direction:column; gap:14px; flex:1; justify-content:space-between;">
-                        <div style="display:flex; flex-direction:column; gap:10px;">
-                            <div style="font-size:13px; font-weight:700; text-transform:uppercase; color:var(--texto-secundario); letter-spacing:0.5px;">
+                    <div style="display:flex; flex-direction:column; gap:12px; flex:1; justify-content:space-between;">
+                        <div style="display:flex; flex-direction:column; gap:8px;">
+                            <div style="font-size:12.5px; font-weight:700; text-transform:uppercase; color:var(--texto-secundario); letter-spacing:0.5px;">
                                 Principais CNAEs PGEN
                             </div>
-                            <div id="pgen-top3-lista" style="display:flex; flex-direction:column; gap:10px;"></div>
+                            <div id="pgen-top3-lista" style="display:flex; flex-direction:column; gap:8px;"></div>
                         </div>
 
-                        <div style="display:flex; flex-direction:column; gap:8px; padding-top:10px; border-top:1px solid var(--borda-sutil);">
-                            <div style="display:flex; justify-content:space-between; font-size:14px; font-weight:700;">
+                        <div style="display:flex; flex-direction:column; gap:7px; padding-top:8px; border-top:1px solid var(--borda-sutil);">
+                            <div style="display:flex; justify-content:space-between; font-size:13.5px; font-weight:700;">
                                 <span style="color:var(--firjan-azul-claro);" id="pgen-leg-senai">SENAI • —</span>
                                 <span style="color:#4ade80;" id="pgen-leg-sesi">SESI • —</span>
                             </div>
-                            <div style="height:14px; width:100%; border-radius:999px; overflow:hidden; display:flex; background:#090e1a; border:1px solid var(--borda-sutil);">
+                            <div style="height:13px; width:100%; border-radius:999px; overflow:hidden; display:flex; background:#090e1a; border:1px solid var(--borda-sutil);">
                                 <div id="barra-pgen-senai" style="width:40%; height:100%; background:linear-gradient(90deg,#0033A0,#3b82ff);"></div>
                                 <div id="barra-pgen-sesi" style="width:60%; height:100%; background:linear-gradient(90deg,#16a34a,#22c55e);"></div>
                             </div>
-                            <div style="font-size:13.5px; color:var(--texto-secundario); display:flex; justify-content:space-between;">
+                            <div style="font-size:13px; color:var(--texto-secundario); display:flex; justify-content:space-between;">
                                 <span>Escopo mapeado</span>
                                 <strong style="color:#ffffff;" id="pgen-qtd-cnaes-txt">— CNAEs</strong>
                             </div>
@@ -562,7 +558,7 @@
             </div>
         </section>
 
-        <!-- SLIDE 3: RESULTADOS RDO -->
+        <!-- SLIDE 3: RESULTADOS RDO (REESTRUTURADO PARA LEITURA CLARA) -->
         <section class="slide-item frame-oculto" id="slide-rdo">
             <div class="slide-header">
                 <h2 id="rdo-titulo">Resultados RdO • Rede de Oportunidades Óleo, Gás e Naval</h2>
@@ -572,6 +568,32 @@
             <div class="kpi-row-3" id="rdo-kpis-topo"></div>
 
             <div class="rdo-bottom-grid" id="rdo-blocos-base"></div>
+        </section>
+
+        <!-- SLIDE 4: MERCADO TRADINGVIEW (PETRÓLEO, GÁS, ENERGIAS & NAVAL) -->
+        <section class="slide-item frame-oculto" id="slide-mercado">
+            <div class="slide-header">
+                <h2>Mercado em Tempo Real • Petróleo, Gás, Energias &amp; Naval</h2>
+                <span>Commodities, Ibovespa &amp; Players via TradingView</span>
+            </div>
+
+            <div class="mercado-grid">
+                <div class="box-card">
+                    <div class="box-titulo">
+                        <span>Gráfico de Referência • Brent</span>
+                        <span style="color:var(--firjan-azul-claro); font-size:13px;">TradingView</span>
+                    </div>
+                    <div class="tv-widget-box" id="tv-chart-brent"></div>
+                </div>
+
+                <div class="box-card">
+                    <div class="box-titulo">
+                        <span>Cotações • O&amp;G, Energias, Naval &amp; IBOV</span>
+                        <span style="color:var(--firjan-azul-claro); font-size:13px;">Tempo Real</span>
+                    </div>
+                    <div class="tv-widget-box" id="tv-market-quotes"></div>
+                </div>
+            </div>
         </section>
 
     </main>
@@ -652,7 +674,7 @@
             el.textContent = s.charAt(0).toUpperCase() + s.slice(1);
         }
 
-        /* ── ROTAÇÃO ENTRE OS 3 PAINÉIS ──────────────────────────────────── */
+        /* ── ROTAÇÃO ENTRE OS SLIDES ─────────────────────────────────────── */
         function iniciarBarraProgresso() {
             const barra = document.getElementById('progresso');
             if (!barra) return;
@@ -984,8 +1006,8 @@
             const wrap = document.getElementById('grafico-linha-pct');
             if (!Array.isArray(serie) || serie.length === 0) return;
 
-            const w = 780, h = 240;
-            const padL = 48, padR = 24, padT = 28, padB = 38;
+            const w = 780, h = 230;
+            const padL = 48, padR = 24, padT = 26, padB = 36;
             const plotW = w - padL - padR;
             const plotH = h - padT - padB;
 
@@ -1084,7 +1106,15 @@
             }
         }
 
-        /* ── 3. RESULTADOS RDO ───────────────────────────────────────────── */
+        /* ── 3. RESULTADOS RDO (SEM BARRAS FALHAS — CARTÕES CLAROS) ────── */
+        function renderizarPips(valorNum, maxRef) {
+            const razao = maxRef > 0 ? Math.max(0.2, Math.min(1, Number(valorNum) / maxRef)) : 0.6;
+            const ativos = Math.max(1, Math.min(5, Math.round(razao * 5)));
+            return Array.from({ length: 5 }, (_, i) =>
+                `<span class="rdo-pip ${i < ativos ? 'ativo' : ''}"></span>`
+            ).join('');
+        }
+
         async function carregarRdo() {
             try {
                 const resp = await fetch(`${ARQUIVO_RDO}?_=${Date.now()}`, { cache: 'no-store' });
@@ -1104,7 +1134,7 @@
                     kpisTopo = d.kpis_destaque.slice(0, 3);
                     blocos = Array.isArray(d.blocos) ? d.blocos.slice(0, 2) : [];
                 } else if (Array.isArray(d.kpis) && d.kpis.length > 0) {
-                    const mapa = Object.fromEntries(d.kpis.map(k => [k.label.toLowerCase(), k]));
+                    const mapa = Object.fromEntries(d.kpis.map(k => [String(k.label || '').toLowerCase(), k]));
                     const opp = mapa['oportunidades'] || d.kpis[1] || d.kpis[0];
                     const emp = mapa['empresas presentes'] || d.kpis[2] || d.kpis[1];
                     const nota = mapa['nota do programa'] || d.kpis[d.kpis.length - 1];
@@ -1119,16 +1149,16 @@
                         {
                             titulo: 'Base Qualificada • Forms de Bens e Serviços',
                             itens: [
-                                { nome: 'Bens e Serviços Potenciais', valor: mapa['bens e serviços potenciais']?.valor ?? 54445, pct: 100 },
-                                { nome: 'Fornecedores Potenciais', valor: mapa['fornecedores potenciais']?.valor ?? 8356, pct: 68 },
-                                { nome: 'Respostas ao Forms', valor: mapa['respostas ao forms']?.valor ?? 1483, pct: 35 }
+                                { nome: 'Bens e Serviços Potenciais', valor: mapa['bens e serviços potenciais']?.valor ?? 54445 },
+                                { nome: 'Fornecedores Potenciais', valor: mapa['fornecedores potenciais']?.valor ?? 8356 },
+                                { nome: 'Respostas ao Forms', valor: mapa['respostas ao forms']?.valor ?? 1483 }
                             ]
                         },
                         {
                             titulo: 'Tração & Entregas do Programa',
                             itens: [
-                                { nome: 'Extratos Personalizados', valor: mapa['extratos personalizados']?.valor ?? 370, pct: 85 },
-                                { nome: 'Edições Realizadas', valor: mapa['edições']?.valor ?? 30, pct: 60 }
+                                { nome: 'Extratos Personalizados', valor: mapa['extratos personalizados']?.valor ?? 370 },
+                                { nome: 'Edições Realizadas', valor: mapa['edições']?.valor ?? 30 }
                             ]
                         }
                     ];
@@ -1146,29 +1176,89 @@
                     `;
                 }).join('');
 
-                document.getElementById('rdo-blocos-base').innerHTML = blocos.map(b => `
-                    <div class="box-card">
-                        <div class="box-titulo">${b.titulo}</div>
-                        <div class="rdo-lista">
-                            ${(b.itens || []).map(it => {
-                                const vFmt = typeof it.valor === 'number' ? fmtInt(it.valor) : (it.valor ?? '—');
-                                return `
-                                    <div class="rdo-item">
-                                        <div class="rdo-topo">
-                                            <span class="rdo-nome">${it.nome}</span>
-                                            <span class="rdo-val">${vFmt}</span>
+                document.getElementById('rdo-blocos-base').innerHTML = blocos.map(b => {
+                    const itens = Array.isArray(b.itens) ? b.itens : [];
+                    const maxNum = Math.max(1, ...itens.map(it => Number(it.valor) || 0));
+                    return `
+                        <div class="box-card">
+                            <div class="box-titulo">${b.titulo}</div>
+                            <div class="rdo-metricas-grid">
+                                ${itens.map(it => {
+                                    const vFmt = typeof it.valor === 'number' ? fmtInt(it.valor) : (it.valor ?? '—');
+                                    return `
+                                        <div class="rdo-stat-card">
+                                            <div class="rdo-stat-nome">${it.nome}</div>
+                                            <div class="rdo-stat-val">${vFmt}</div>
+                                            <div class="rdo-niveis">${renderizarPips(it.valor, maxNum)}</div>
                                         </div>
-                                        <div class="rdo-barra-bg">
-                                            <div class="rdo-barra-fill" style="width:${it.pct || 0}%;"></div>
-                                        </div>
-                                    </div>
-                                `;
-                            }).join('')}
+                                    `;
+                                }).join('')}
+                            </div>
                         </div>
-                    </div>
-                `).join('');
+                    `;
+                }).join('');
             } catch (err) {
                 console.warn('Erro ao carregar resultados_rdo.json:', err);
+            }
+        }
+
+        /* ── 4. WIDGETS TRADINGVIEW (SLIDE MERCADO) ──────────────────────── */
+        function carregarWidgetsMercado() {
+            const chartBox = document.getElementById('tv-chart-brent');
+            if (chartBox && !chartBox.dataset.loaded) {
+                chartBox.dataset.loaded = '1';
+                chartBox.innerHTML = `<iframe src="https://s.tradingview.com/widgetembed/?frameElementId=tv_brent_frame&symbol=BLACKBULL%3ABRENT&interval=D&hidesidetoolbar=1&symboledit=0&saveimage=0&toolbarbg=10182b&theme=dark&style=1&timezone=America%2FSao_Paulo&withdateranges=1&locale=pt" style="width:100%;height:100%;border:0;" allowtransparency="true" scrolling="no"></iframe>`;
+            }
+
+            const quotesBox = document.getElementById('tv-market-quotes');
+            if (quotesBox && !quotesBox.dataset.loaded) {
+                quotesBox.dataset.loaded = '1';
+                const config = {
+                    width: '100%',
+                    height: '100%',
+                    showSymbolLogo: true,
+                    colorTheme: 'dark',
+                    isTransparent: true,
+                    locale: 'pt',
+                    symbolsGroups: [
+                        {
+                            name: 'Petróleo & Gás',
+                            originalName: 'Commodities',
+                            symbols: [
+                                { name: 'BLACKBULL:BRENT', displayName: 'Petróleo Brent' },
+                                { name: 'BLACKBULL:WTI', displayName: 'Petróleo WTI' },
+                                { name: 'VANTAGE:NG', displayName: 'Gás Natural (NG)' },
+                                { name: 'BMFBOVESPA:PETR4', displayName: 'Petrobras PN (PETR4)' },
+                                { name: 'BMFBOVESPA:BRAV3', displayName: 'Brava Energia (BRAV3)' },
+                                { name: 'BMFBOVESPA:RECV3', displayName: 'PetroRecôncavo (RECV3)' },
+                                { name: 'NYSE:XOM', displayName: 'ExxonMobil (XOM)' },
+                                { name: 'NYSE:CVX', displayName: 'Chevron (CVX)' },
+                                { name: 'NYSE:SHEL', displayName: 'Shell (SHEL)' }
+                            ]
+                        },
+                        {
+                            name: 'Energias, Naval & IBOV',
+                            originalName: 'Energy & Naval',
+                            symbols: [
+                                { name: 'BMFBOVESPA:IBOV', displayName: 'Ibovespa (IBOV)' },
+                                { name: 'BMFBOVESPA:OPCT3', displayName: 'OceanPact (OPCT3)' },
+                                { name: 'NYSE:FLNG', displayName: 'Flex LNG (FLNG)' },
+                                { name: 'BMFBOVESPA:WEGE3', displayName: 'WEG (WEGE3)' },
+                                { name: 'BMFBOVESPA:EGIE3', displayName: 'Engie Brasil (EGIE3)' },
+                                { name: 'BMFBOVESPA:EQTL3', displayName: 'Equatorial (EQTL3)' },
+                                { name: 'BMFBOVESPA:CPLE3', displayName: 'Copel (CPLE3)' },
+                                { name: 'BMFBOVESPA:AURE3', displayName: 'Auren (AURE3)' },
+                                { name: 'NYSE:NEE', displayName: 'NextEra Energy (NEE)' }
+                            ]
+                        }
+                    ]
+                };
+                const script = document.createElement('script');
+                script.type = 'text/javascript';
+                script.src = 'https://s3.tradingview.com/external-embedding/embed-widget-market-quotes.js';
+                script.async = true;
+                script.text = JSON.stringify(config);
+                quotesBox.appendChild(script);
             }
         }
 
@@ -1251,6 +1341,7 @@
             setInterval(atualizarData, 3600000);
 
             atualizarTodosDados();
+            carregarWidgetsMercado();
             setInterval(atualizarTodosDados, 900000);
 
             if (slides.length > 1) {
