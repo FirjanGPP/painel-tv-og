@@ -541,31 +541,31 @@
             border: 1px solid var(--borda-sutil);
         }
 
-        /* ── SLIDE 3: RESULTADOS RDO (VISÃO EXECUTIVA) ───────────────────── */
+        /* ── SLIDE 3: RESULTADOS RDO (VISÃO EXECUTIVA DE IMPACTO) ──────── */
         .rdo-resumo-exec {
             flex-shrink: 0;
-            background: linear-gradient(120deg, rgba(0, 59, 209, 0.28), rgba(30, 34, 45, 0.92));
-            border: 1px solid rgba(131, 199, 229, 0.35);
+            background: linear-gradient(120deg, rgba(0, 59, 209, 0.30), rgba(30, 34, 45, 0.94));
+            border: 1px solid rgba(131, 199, 229, 0.38);
             border-left: 5px solid var(--firjan-azul-claro);
             border-radius: 10px;
-            padding: 9px 16px;
+            padding: 10px 16px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             gap: 14px;
         }
         .rdo-resumo-texto {
-            font-size: clamp(12.5px, 1.02vw, 15px);
+            font-size: clamp(12.5px, 1.05vw, 15.5px);
             font-weight: 600;
             color: #ffffff;
         }
         .rdo-resumo-pill {
-            background: rgba(19, 23, 34, 0.85);
-            border: 1px solid rgba(131, 199, 229, 0.45);
+            background: rgba(19, 23, 34, 0.88);
+            border: 1px solid rgba(131, 199, 229, 0.48);
             color: var(--firjan-azul-claro);
             padding: 4px 12px;
             border-radius: 999px;
-            font-size: clamp(11.5px, 0.9vw, 13px);
+            font-size: clamp(11.5px, 0.92vw, 13px);
             font-weight: 800;
             white-space: nowrap;
             flex-shrink: 0;
@@ -575,46 +575,56 @@
             flex: 1 1 auto;
             min-height: 0;
             display: grid;
-            grid-template-columns: 1.25fr 1fr;
-            gap: clamp(10px, 1.2vw, 16px);
+            grid-template-columns: 1.35fr 1fr;
+            gap: clamp(12px, 1.3vw, 18px);
         }
         .rdo-cards-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 10px;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
             flex: 1;
             align-content: center;
+        }
+        .rdo-cards-grid.cols-2 {
+            grid-template-columns: repeat(2, 1fr);
         }
         .rdo-metrica-card {
             background: var(--bg-cartao);
             border: 1px solid var(--borda-sutil);
             border-top: 4px solid var(--firjan-azul-destaque);
-            border-radius: 9px;
-            padding: 12px 14px;
+            border-radius: 10px;
+            padding: 14px 16px;
             display: flex;
             flex-direction: column;
-            justify-content: center;
+            justify-content: space-between;
+            min-height: 0;
         }
         .rdo-metrica-card.verde-topo {
             border-top-color: var(--verde);
         }
         .rdo-metrica-val {
-            font-size: clamp(22px, 2.05vw, 33px);
+            font-size: clamp(24px, 2.2vw, 36px);
             font-weight: 800;
             color: #ffffff;
             font-variant-numeric: tabular-nums;
-            line-height: 1.1;
+            line-height: 1.08;
         }
         .rdo-metrica-nome {
-            font-size: clamp(12px, 0.95vw, 14px);
+            font-size: clamp(12.5px, 1vw, 14.5px);
             font-weight: 700;
             color: var(--firjan-azul-claro);
-            margin-top: 5px;
+            margin-top: 6px;
         }
-        .rdo-metrica-sub {
-            font-size: clamp(11px, 0.85vw, 12.5px);
+        .rdo-metrica-ratio {
+            font-size: clamp(11.5px, 0.88vw, 13px);
+            font-weight: 600;
             color: var(--texto-secundario);
-            margin-top: 3px;
+            margin-top: 8px;
+            padding-top: 7px;
+            border-top: 1px solid rgba(42, 46, 57, 0.8);
+        }
+        .rdo-metrica-ratio strong {
+            color: #4ade80;
         }
 
         /* ── SLIDE 4: MERCADO (4 EM CIMA + 2 EM BAIXO) ──────────────────── */
@@ -652,8 +662,8 @@
             overflow: hidden;
         }
         .ticker-kpi-card.commodity { border-top-color: var(--sesi-laranja); }
-        .ticker-kpi-card.energia   { border-top-color: var(--firjan-azul-claro); }
         .ticker-kpi-card.petrobras { border-top-color: var(--verde); }
+        .ticker-kpi-card.fundo     { border-top-color: var(--firjan-azul-claro); }
         .ticker-kpi-card.indice    { border-top-color: var(--firjan-azul-destaque); }
 
         .ticker-kpi-header {
@@ -785,6 +795,7 @@
         @media (max-height: 760px) {
             .pessoa-card { padding: 7px 11px; }
             .ritmo-item { padding: 7px 10px; }
+            .rdo-metrica-card { padding: 10px 12px; }
         }
     </style>
 </head>
@@ -910,18 +921,18 @@
             </div>
         </section>
 
-        <!-- SLIDE 3: RESULTADOS RDO (VISÃO EXECUTIVA) -->
+        <!-- SLIDE 3: RESULTADOS RDO (VISÃO EXECUTIVA DE IMPACTO) -->
         <section class="slide-item frame-oculto" id="slide-rdo">
             <div class="slide-header">
                 <h2 id="rdo-titulo">Resultados RdO • Rede de Oportunidades Óleo, Gás e Naval</h2>
-                <span id="rdo-subtitulo">Visão Executiva do Programa</span>
+                <span id="rdo-subtitulo">Visão Executiva de Impacto</span>
             </div>
 
             <div class="rdo-resumo-exec">
                 <div class="rdo-resumo-texto" id="rdo-resumo-executivo">
-                    Consolidado executivo de mapeamento de oportunidades, qualificação de fornecedores e entrega de inteligência setorial.
+                    Consolidado de escala, qualificação da cadeia de fornecedores e entrega de inteligência setorial.
                 </div>
-                <div class="rdo-resumo-pill" id="rdo-eficiencia-pill">Base qualificada</div>
+                <div class="rdo-resumo-pill" id="rdo-eficiencia-pill">Impacto RdO</div>
             </div>
 
             <div class="kpi-row-3" id="rdo-kpis-topo"></div>
@@ -937,6 +948,7 @@
             </div>
 
             <div class="mercado-layout-4-2">
+                <!-- 4 EM CIMA: BRENT, WTI, GÁS HENRY HUB E PETROBRAS -->
                 <div class="mercado-linha-4">
                     <div class="ticker-kpi-card commodity">
                         <div class="ticker-kpi-header">
@@ -971,28 +983,29 @@
                         <div class="tv-single-wrap" id="tv-kpi-henryhub"></div>
                     </div>
 
-                    <div class="ticker-kpi-card energia">
-                        <div class="ticker-kpi-header">
-                            <div class="ticker-marca">
-                                <div class="ticker-logo-box"><tv-symbol-logo symbol="BMFBOVESPA:BRAV3" theme="dark"></tv-symbol-logo></div>
-                                <span class="ticker-kpi-nome">Brava Energia</span>
-                            </div>
-                            <span class="ticker-kpi-sub">Óleo &amp; Gás</span>
-                        </div>
-                        <div class="tv-single-wrap" id="tv-kpi-energia"></div>
-                    </div>
-                </div>
-
-                <div class="mercado-linha-2">
                     <div class="ticker-kpi-card petrobras">
                         <div class="ticker-kpi-header">
                             <div class="ticker-marca">
                                 <div class="ticker-logo-box"><tv-symbol-logo symbol="BMFBOVESPA:PETR4" theme="dark"></tv-symbol-logo></div>
-                                <span class="ticker-kpi-nome">Petrobras PN (PETR4)</span>
+                                <span class="ticker-kpi-nome">Petrobras PN</span>
                             </div>
-                            <span class="ticker-kpi-sub">Óleo, Gás &amp; Refino</span>
+                            <span class="ticker-kpi-sub">Óleo &amp; Gás</span>
                         </div>
                         <div class="tv-single-wrap" id="tv-kpi-petr4"></div>
+                    </div>
+                </div>
+
+                <!-- 2 EM BAIXO: FUNDO DE MERCADO (ETF) E ÍNDICE BOVESPA -->
+                <div class="mercado-linha-2">
+                    <div class="ticker-kpi-card fundo">
+                        <div class="ticker-kpi-header">
+                            <div class="ticker-marca">
+                                <div class="ticker-logo-box"><tv-symbol-logo symbol="BMFBOVESPA:BBOV11" theme="dark"></tv-symbol-logo></div>
+                                <span class="ticker-kpi-nome">BB ETF Ibovespa (BBOV11)</span>
+                            </div>
+                            <span class="ticker-kpi-sub">Fundo de Índice</span>
+                        </div>
+                        <div class="tv-single-wrap" id="tv-kpi-fundo"></div>
                     </div>
 
                     <div class="ticker-kpi-card indice">
@@ -1493,7 +1506,7 @@
             }
         }
 
-        /* ── 3. RESULTADOS RDO (VISÃO EXECUTIVA) ─────────────────────────── */
+        /* ── 3. RESULTADOS RDO (VISÃO EXECUTIVA DE IMPACTO) ──────────────── */
         async function carregarRdo() {
             try {
                 const resp = await fetch(`${ARQUIVO_RDO}?_=${Date.now()}`, { cache: 'no-store' });
@@ -1503,137 +1516,134 @@
                 document.getElementById('rdo-titulo').textContent =
                     d.titulo_visao || 'Resultados RdO • Rede de Oportunidades Óleo, Gás e Naval';
                 document.getElementById('rdo-subtitulo').textContent =
-                    d.subtitulo_visao || 'Visão Executiva do Programa';
+                    d.subtitulo_visao || 'Visão Executiva de Impacto';
 
-                const cores = ['azul', 'verde', 'ambar'];
-                let kpisTopo = [];
-                let blocos = [];
+                const kpisArr = Array.isArray(d.kpis) ? d.kpis : [];
+                const mapa = Object.fromEntries(
+                    kpisArr.map(k => [String(k.label || '').toLowerCase().trim(), k])
+                );
 
-                let vOpp = 0, vEmp = 0, vNota = null, vBens = 0, vForn = 0, vResp = 0, vExtr = 0, vEdic = 0;
+                const vEdic = Number(mapa['edições']?.valor ?? 30);
+                const vOpp  = Number(mapa['oportunidades']?.valor ?? 1944);
+                const vEmp  = Number(mapa['empresas presentes']?.valor ?? 2466);
+                const vResp = Number(mapa['respostas ao forms']?.valor ?? 1483);
+                const vBens = Number(mapa['bens e serviços potenciais']?.valor ?? 54445);
+                const vForn = Number(mapa['fornecedores potenciais']?.valor ?? 8356);
+                const vExtr = Number(mapa['extratos personalizados']?.valor ?? 370);
+                const rawNota = mapa['nota do programa']?.valor ?? 9;
+                const notaFmt = typeof rawNota === 'number' ? `${fmtPt(rawNota, 1)} / 10` : `${rawNota} / 10`;
 
-                if (Array.isArray(d.kpis_destaque) && d.kpis_destaque.length > 0) {
-                    kpisTopo = d.kpis_destaque.slice(0, 3);
-                    blocos = Array.isArray(d.blocos) ? d.blocos.slice(0, 2) : [];
-                } else if (Array.isArray(d.kpis) && d.kpis.length > 0) {
-                    const mapa = Object.fromEntries(d.kpis.map(k => [String(k.label || '').toLowerCase().trim(), k]));
-                    const opp = mapa['oportunidades'] || d.kpis[1] || d.kpis[0];
-                    const emp = mapa['empresas presentes'] || d.kpis[2] || d.kpis[1];
-                    const nota = mapa['nota do programa'] || d.kpis[d.kpis.length - 1];
+                const bensPorResp = vResp > 0 ? (vBens / vResp) : 0;
+                const fornPorResp = vResp > 0 ? (vForn / vResp) : 0;
+                const extrPorEdic = vEdic > 0 ? (vExtr / vEdic) : 0;
 
-                    vOpp = Number(opp?.valor) || 0;
-                    vEmp = Number(emp?.valor) || 0;
-                    vNota = typeof nota?.valor === 'number' ? nota.valor : nota?.valor;
-                    vBens = Number(mapa['bens e serviços potenciais']?.valor) || 54445;
-                    vForn = Number(mapa['fornecedores potenciais']?.valor) || 8356;
-                    vResp = Number(mapa['respostas ao forms']?.valor) || 1483;
-                    vExtr = Number(mapa['extratos personalizados']?.valor) || 370;
-                    vEdic = Number(mapa['edições']?.valor) || 30;
-
-                    const mediaFornResp = vResp > 0 ? (vForn / vResp) : 0;
-                    const mediaExtrEdic = vEdic > 0 ? (vExtr / vEdic) : 0;
-
-                    kpisTopo = [
-                        {
-                            label: 'Oportunidades Mapeadas',
-                            valor: opp?.valor ?? '—',
-                            detalhe: `${fmtInt(vEdic)} edições da rede setorial`,
-                            cor: 'azul'
-                        },
-                        {
-                            label: 'Empresas Presentes',
-                            valor: emp?.valor ?? '—',
-                            detalhe: `${fmtInt(vExtr)} extratos entregues (~${fmtPt(mediaExtrEdic, 1)}/edição)`,
-                            cor: 'verde'
-                        },
-                        {
-                            label: 'Avaliação Executiva',
-                            valor: typeof vNota === 'number' ? `${fmtPt(vNota, 1)} / 10` : (vNota ?? '—'),
-                            detalhe: 'Satisfação consolidada dos participantes',
-                            cor: 'ambar'
-                        }
-                    ];
-
-                    blocos = [
-                        {
-                            titulo: 'Qualificação da Cadeia • Forms de Bens & Serviços',
-                            verdeTopo: false,
-                            itens: [
-                                {
-                                    nome: 'Bens e Serviços Potenciais',
-                                    valor: vBens,
-                                    sub: 'Escopos mapeados na base'
-                                },
-                                {
-                                    nome: 'Fornecedores Potenciais',
-                                    valor: vForn,
-                                    sub: `~${fmtPt(mediaFornResp, 1)} fornecedores por resposta`
-                                },
-                                {
-                                    nome: 'Respostas ao Forms',
-                                    valor: vResp,
-                                    sub: 'Diagnósticos estruturados'
-                                }
-                            ]
-                        },
-                        {
-                            titulo: 'Entrega de Valor • Inteligência & Edições',
-                            verdeTopo: true,
-                            itens: [
-                                {
-                                    nome: 'Extratos Personalizados',
-                                    valor: vExtr,
-                                    sub: 'Devolutivas direcionadas às empresas'
-                                },
-                                {
-                                    nome: 'Edições Realizadas',
-                                    valor: vEdic,
-                                    sub: 'Encontros de negócios e conexão'
-                                }
-                            ]
-                        }
-                    ];
-
-                    const resumoEl = document.getElementById('rdo-resumo-executivo');
-                    const pillEl = document.getElementById('rdo-eficiencia-pill');
-                    if (resumoEl) {
-                        resumoEl.textContent =
-                            `Programa consolida ${fmtInt(vOpp)} oportunidades e ${fmtInt(vBens)} bens/serviços mapeados com ${fmtInt(vEmp)} empresas participantes.`;
-                    }
-                    if (pillEl) {
-                        pillEl.textContent = `${fmtInt(vForn)} fornecedores • ${fmtInt(vExtr)} extratos`;
-                    }
+                const resumoEl = document.getElementById('rdo-resumo-executivo');
+                const pillEl   = document.getElementById('rdo-eficiencia-pill');
+                if (resumoEl) {
+                    resumoEl.textContent =
+                        `${fmtInt(vOpp)} oportunidades e ${fmtInt(vBens)} bens/serviços mapeados com ${fmtInt(vEmp)} empresas presentes em ${fmtInt(vEdic)} edições.`;
+                }
+                if (pillEl) {
+                    pillEl.textContent = `${fmtInt(vForn)} fornecedores • Nota ${notaFmt}`;
                 }
 
-                document.getElementById('rdo-kpis-topo').innerHTML = kpisTopo.map((k, i) => {
-                    const valFmt = typeof k.valor === 'number' ? fmtInt(k.valor) : (k.valor ?? '—');
-                    const corCls = k.cor || cores[i % cores.length];
-                    return `
-                        <div class="kpi-card ${corCls}">
-                            <div class="kpi-label">${k.label}</div>
-                            <div class="kpi-valor">${valFmt}</div>
-                            <div class="kpi-detalhe">${k.detalhe || ''}</div>
-                        </div>
-                    `;
-                }).join('');
+                const kpisTopo = [
+                    {
+                        label: 'Oportunidades Mapeadas',
+                        valor: fmtInt(vOpp),
+                        detalhe: `Em ${fmtInt(vEdic)} edições realizadas`,
+                        cor: 'azul'
+                    },
+                    {
+                        label: 'Empresas Presentes',
+                        valor: fmtInt(vEmp),
+                        detalhe: 'Participação ativa na rede setorial',
+                        cor: 'verde'
+                    },
+                    {
+                        label: 'Avaliação do Programa',
+                        valor: notaFmt,
+                        detalhe: 'Satisfação consolidada dos participantes',
+                        cor: 'ambar'
+                    }
+                ];
 
-                document.getElementById('rdo-blocos-base').innerHTML = blocos.map((b, idx) => `
-                    <div class="box-card">
-                        <div class="box-titulo">${b.titulo}</div>
-                        <div class="rdo-cards-grid">
-                            ${(b.itens || []).map(it => {
-                                const vFmt = typeof it.valor === 'number' ? fmtInt(it.valor) : (it.valor ?? '—');
-                                const topoCls = (b.verdeTopo || idx === 1) ? 'verde-topo' : '';
-                                return `
-                                    <div class="rdo-metrica-card ${topoCls}">
-                                        <div class="rdo-metrica-val">${vFmt}</div>
-                                        <div class="rdo-metrica-nome">${it.nome}</div>
-                                        ${it.sub ? `<div class="rdo-metrica-sub">${it.sub}</div>` : ''}
-                                    </div>
-                                `;
-                            }).join('')}
-                        </div>
+                document.getElementById('rdo-kpis-topo').innerHTML = kpisTopo.map(k => `
+                    <div class="kpi-card ${k.cor}">
+                        <div class="kpi-label">${k.label}</div>
+                        <div class="kpi-valor">${k.valor}</div>
+                        <div class="kpi-detalhe">${k.detalhe}</div>
                     </div>
                 `).join('');
+
+                const blocoCadeia = [
+                    {
+                        nome: 'Bens e Serviços Potenciais',
+                        valor: fmtInt(vBens),
+                        ratio: `Densidade: <strong>~${fmtPt(bensPorResp, 1)}</strong> por resposta`
+                    },
+                    {
+                        nome: 'Fornecedores Potenciais',
+                        valor: fmtInt(vForn),
+                        ratio: `Densidade: <strong>~${fmtPt(fornPorResp, 1)}</strong> por resposta`
+                    },
+                    {
+                        nome: 'Respostas ao Forms',
+                        valor: fmtInt(vResp),
+                        ratio: `Base de <strong>${fmtInt(vResp)}</strong> diagnósticos`
+                    }
+                ];
+
+                const blocoEntregas = [
+                    {
+                        nome: 'Extratos Personalizados',
+                        valor: fmtInt(vExtr),
+                        ratio: `Média de <strong>~${fmtPt(extrPorEdic, 1)}</strong> por edição`
+                    },
+                    {
+                        nome: 'Edições Realizadas',
+                        valor: fmtInt(vEdic),
+                        ratio: `Alcance acumulado de <strong>${fmtInt(vEmp)}</strong> presenças`
+                    }
+                ];
+
+                document.getElementById('rdo-blocos-base').innerHTML = `
+                    <div class="box-card">
+                        <div class="box-titulo">
+                            <span>Cadeia &amp; Base Mapeada</span>
+                            <span style="color:var(--firjan-azul-claro); font-size:12px;">Densidade por resposta</span>
+                        </div>
+                        <div class="rdo-cards-grid">
+                            ${blocoCadeia.map(it => `
+                                <div class="rdo-metrica-card">
+                                    <div>
+                                        <div class="rdo-metrica-val">${it.valor}</div>
+                                        <div class="rdo-metrica-nome">${it.nome}</div>
+                                    </div>
+                                    <div class="rdo-metrica-ratio">${it.ratio}</div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <div class="box-card">
+                        <div class="box-titulo">
+                            <span>Entregas &amp; Alcance</span>
+                            <span style="color:#4ade80; font-size:12px;">Ritmo por edição</span>
+                        </div>
+                        <div class="rdo-cards-grid cols-2">
+                            ${blocoEntregas.map(it => `
+                                <div class="rdo-metrica-card verde-topo">
+                                    <div>
+                                        <div class="rdo-metrica-val">${it.valor}</div>
+                                        <div class="rdo-metrica-nome">${it.nome}</div>
+                                    </div>
+                                    <div class="rdo-metrica-ratio">${it.ratio}</div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
             } catch (err) {
                 console.warn('Erro ao carregar resultados_rdo.json:', err);
             }
@@ -1664,8 +1674,8 @@
             injetarSingleQuote('tv-kpi-brent', 'BLACKBULL:BRENT');
             injetarSingleQuote('tv-kpi-wti', 'BLACKBULL:WTI');
             injetarSingleQuote('tv-kpi-henryhub', 'VANTAGE:NG');
-            injetarSingleQuote('tv-kpi-energia', 'BMFBOVESPA:BRAV3');
             injetarSingleQuote('tv-kpi-petr4', 'BMFBOVESPA:PETR4');
+            injetarSingleQuote('tv-kpi-fundo', 'BMFBOVESPA:BBOV11');
             injetarSingleQuote('tv-kpi-ibov', 'BMFBOVESPA:IBOV');
         }
 
