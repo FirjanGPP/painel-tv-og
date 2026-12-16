@@ -388,7 +388,7 @@
         /* ── PAINEL 4: MERCADO TRADINGVIEW (COMMODITIES GRANDES À ESQUERDA + LISTA AÇÕES) ── */
         .mercado-grid {
             flex: 1 1 0; min-height: 0;
-            display: grid; grid-template-columns: 1.05fr 1.15fr; gap: 20px;
+            display: grid; grid-template-columns: 1.12fr 1.08fr; gap: 20px;
         }
         .commodities-stack {
             flex: 1; min-height: 0;
@@ -418,7 +418,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            transform: scale(1.16);
+            transform: scale(1.24);
             transform-origin: center center;
         }
 
@@ -650,6 +650,7 @@
         const ARQUIVO_COMP = './compulsorio_pgen.json';
         const ARQUIVO_RDO  = './resultados_rdo.json';
         const TEMPO_TROCA_MS = 20000; // 15s base + 5s extras = 20 segundos por painel
+        const INTERVALO_AUTO_REFRESH_MS = 3600000; // Auto-refresh da página a cada 1 hora
 
         const NOMES_MESES = [
             'Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho',
@@ -1299,7 +1300,7 @@
         ];
 
         function normalizarChave(t) {
-            return (t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9\s]/g, '').replace(/\s+/g, ' ').trim();
+            return (t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9\s]/g, '').replace(/\s+/g, ' ').trim();
         }
 
         function limparUrl(u) {
@@ -1372,6 +1373,11 @@
 
             carregarNoticiasDinamicas();
             setInterval(carregarNoticiasDinamicas, 1800000);
+
+            // Auto-refresh completo da página a cada 1 hora (3.600.000 ms)
+            setInterval(() => {
+                window.location.reload();
+            }, INTERVALO_AUTO_REFRESH_MS);
         });
     </script>
 </body>
