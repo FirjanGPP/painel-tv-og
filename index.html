@@ -226,7 +226,7 @@
             gap: 8px;
         }
 
-        /* ── SLIDE 1: PRÓXIMOS ANIVERSÁRIOS + FÉRIAS (SEM QUADRANTES DUPLICADOS) */
+        /* ── SLIDE 1: PRÓXIMOS ANIVERSÁRIOS + FÉRIAS ────────────────────── */
         .banner-hoje {
             flex-shrink: 0;
             display: none;
@@ -541,17 +541,46 @@
             border: 1px solid var(--borda-sutil);
         }
 
-        /* ── SLIDE 3: RESULTADOS RDO ─────────────────────────────────────── */
+        /* ── SLIDE 3: RESULTADOS RDO (VISÃO EXECUTIVA) ───────────────────── */
+        .rdo-resumo-exec {
+            flex-shrink: 0;
+            background: linear-gradient(120deg, rgba(0, 59, 209, 0.28), rgba(30, 34, 45, 0.92));
+            border: 1px solid rgba(131, 199, 229, 0.35);
+            border-left: 5px solid var(--firjan-azul-claro);
+            border-radius: 10px;
+            padding: 9px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+        }
+        .rdo-resumo-texto {
+            font-size: clamp(12.5px, 1.02vw, 15px);
+            font-weight: 600;
+            color: #ffffff;
+        }
+        .rdo-resumo-pill {
+            background: rgba(19, 23, 34, 0.85);
+            border: 1px solid rgba(131, 199, 229, 0.45);
+            color: var(--firjan-azul-claro);
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: clamp(11.5px, 0.9vw, 13px);
+            font-weight: 800;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
         .rdo-bottom-grid {
             flex: 1 1 auto;
             min-height: 0;
             display: grid;
-            grid-template-columns: 1.2fr 1fr;
+            grid-template-columns: 1.25fr 1fr;
             gap: clamp(10px, 1.2vw, 16px);
         }
         .rdo-cards-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
             gap: 10px;
             flex: 1;
             align-content: center;
@@ -560,27 +589,35 @@
             background: var(--bg-cartao);
             border: 1px solid var(--borda-sutil);
             border-top: 4px solid var(--firjan-azul-destaque);
-            border-radius: 8px;
+            border-radius: 9px;
             padding: 12px 14px;
             display: flex;
             flex-direction: column;
             justify-content: center;
         }
+        .rdo-metrica-card.verde-topo {
+            border-top-color: var(--verde);
+        }
         .rdo-metrica-val {
-            font-size: clamp(22px, 2.1vw, 34px);
+            font-size: clamp(22px, 2.05vw, 33px);
             font-weight: 800;
             color: #ffffff;
             font-variant-numeric: tabular-nums;
             line-height: 1.1;
         }
         .rdo-metrica-nome {
-            font-size: clamp(12px, 0.95vw, 14.5px);
+            font-size: clamp(12px, 0.95vw, 14px);
             font-weight: 700;
             color: var(--firjan-azul-claro);
             margin-top: 5px;
         }
+        .rdo-metrica-sub {
+            font-size: clamp(11px, 0.85vw, 12.5px);
+            color: var(--texto-secundario);
+            margin-top: 3px;
+        }
 
-        /* ── SLIDE 4: MERCADO (4 EM CIMA + 2 EM BAIXO COM LOGO E VALOR AO VIVO) */
+        /* ── SLIDE 4: MERCADO (4 EM CIMA + 2 EM BAIXO) ──────────────────── */
         .mercado-layout-4-2 {
             flex: 1 1 auto;
             min-height: 0;
@@ -873,11 +910,18 @@
             </div>
         </section>
 
-        <!-- SLIDE 3: RESULTADOS RDO -->
+        <!-- SLIDE 3: RESULTADOS RDO (VISÃO EXECUTIVA) -->
         <section class="slide-item frame-oculto" id="slide-rdo">
             <div class="slide-header">
                 <h2 id="rdo-titulo">Resultados RdO • Rede de Oportunidades Óleo, Gás e Naval</h2>
-                <span id="rdo-subtitulo">Consolidado do Programa</span>
+                <span id="rdo-subtitulo">Visão Executiva do Programa</span>
+            </div>
+
+            <div class="rdo-resumo-exec">
+                <div class="rdo-resumo-texto" id="rdo-resumo-executivo">
+                    Consolidado executivo de mapeamento de oportunidades, qualificação de fornecedores e entrega de inteligência setorial.
+                </div>
+                <div class="rdo-resumo-pill" id="rdo-eficiencia-pill">Base qualificada</div>
             </div>
 
             <div class="kpi-row-3" id="rdo-kpis-topo"></div>
@@ -893,7 +937,6 @@
             </div>
 
             <div class="mercado-layout-4-2">
-                <!-- 4 CARTÕES EM CIMA: BRENT, WTI, GÁS HENRY HUB E ENERGIA/E&P -->
                 <div class="mercado-linha-4">
                     <div class="ticker-kpi-card commodity">
                         <div class="ticker-kpi-header">
@@ -940,7 +983,6 @@
                     </div>
                 </div>
 
-                <!-- 2 CARTÕES EM BAIXO: PETROBRAS E ÍNDICE BOVESPA -->
                 <div class="mercado-linha-2">
                     <div class="ticker-kpi-card petrobras">
                         <div class="ticker-kpi-header">
@@ -1064,7 +1106,7 @@
             iniciarBarraProgresso();
         }
 
-        /* ── 1. PRÓXIMOS ANIVERSÁRIOS (SEM QUADRANTES DUPLICADOS) ────────── */
+        /* ── 1. PRÓXIMOS ANIVERSÁRIOS ────────────────────────────────────── */
         function diasAteProximoAniversario(dia, mes, hoje) {
             const anoAtual = hoje.getFullYear();
             const inicioHoje = new Date(anoAtual, hoje.getMonth(), hoje.getDate());
@@ -1153,13 +1195,12 @@
             }
         }
 
-        /* ── FÉRIAS DA EQUIPE (THIAGO EM FÉRIAS EM 14/12 A 28/12) ─────────── */
+        /* ── FÉRIAS DA EQUIPE ───────────────────────────────────────────── */
         function normalizarPeriodoFerias(item, inicioHoje) {
             let inicio = item.inicio || item.proxima_inicio;
             let termino = item.termino || item.proxima_termino;
             const nomeLower = String(item.nome || '').toLowerCase();
 
-            // Garante coerência caso o JSON ainda tenha o período antigo do Thiago em 16/12/2026
             if (nomeLower.includes('thiago valejo') && inicio === '2025-12-11') {
                 inicio = '2026-12-14';
                 termino = '2026-12-28';
@@ -1452,7 +1493,7 @@
             }
         }
 
-        /* ── 3. RESULTADOS RDO ───────────────────────────────────────────── */
+        /* ── 3. RESULTADOS RDO (VISÃO EXECUTIVA) ─────────────────────────── */
         async function carregarRdo() {
             try {
                 const resp = await fetch(`${ARQUIVO_RDO}?_=${Date.now()}`, { cache: 'no-store' });
@@ -1462,11 +1503,13 @@
                 document.getElementById('rdo-titulo').textContent =
                     d.titulo_visao || 'Resultados RdO • Rede de Oportunidades Óleo, Gás e Naval';
                 document.getElementById('rdo-subtitulo').textContent =
-                    d.subtitulo_visao || 'Consolidado do Programa';
+                    d.subtitulo_visao || 'Visão Executiva do Programa';
 
                 const cores = ['azul', 'verde', 'ambar'];
                 let kpisTopo = [];
                 let blocos = [];
+
+                let vOpp = 0, vEmp = 0, vNota = null, vBens = 0, vForn = 0, vResp = 0, vExtr = 0, vEdic = 0;
 
                 if (Array.isArray(d.kpis_destaque) && d.kpis_destaque.length > 0) {
                     kpisTopo = d.kpis_destaque.slice(0, 3);
@@ -1477,29 +1520,88 @@
                     const emp = mapa['empresas presentes'] || d.kpis[2] || d.kpis[1];
                     const nota = mapa['nota do programa'] || d.kpis[d.kpis.length - 1];
 
+                    vOpp = Number(opp?.valor) || 0;
+                    vEmp = Number(emp?.valor) || 0;
+                    vNota = typeof nota?.valor === 'number' ? nota.valor : nota?.valor;
+                    vBens = Number(mapa['bens e serviços potenciais']?.valor) || 54445;
+                    vForn = Number(mapa['fornecedores potenciais']?.valor) || 8356;
+                    vResp = Number(mapa['respostas ao forms']?.valor) || 1483;
+                    vExtr = Number(mapa['extratos personalizados']?.valor) || 370;
+                    vEdic = Number(mapa['edições']?.valor) || 30;
+
+                    const mediaFornResp = vResp > 0 ? (vForn / vResp) : 0;
+                    const mediaExtrEdic = vEdic > 0 ? (vExtr / vEdic) : 0;
+
                     kpisTopo = [
-                        { label: 'Oportunidades Mapeadas', valor: opp?.valor ?? '—', detalhe: 'Em edições realizadas', cor: 'azul' },
-                        { label: 'Empresas Presentes', valor: emp?.valor ?? '—', detalhe: 'Participação ativa na rede', cor: 'verde' },
-                        { label: 'Nota do Programa', valor: typeof nota?.valor === 'number' ? fmtPt(nota.valor, 1) : (nota?.valor ?? '—'), detalhe: 'Avaliação dos participantes (escala 0–10)', cor: 'ambar' }
+                        {
+                            label: 'Oportunidades Mapeadas',
+                            valor: opp?.valor ?? '—',
+                            detalhe: `${fmtInt(vEdic)} edições da rede setorial`,
+                            cor: 'azul'
+                        },
+                        {
+                            label: 'Empresas Presentes',
+                            valor: emp?.valor ?? '—',
+                            detalhe: `${fmtInt(vExtr)} extratos entregues (~${fmtPt(mediaExtrEdic, 1)}/edição)`,
+                            cor: 'verde'
+                        },
+                        {
+                            label: 'Avaliação Executiva',
+                            valor: typeof vNota === 'number' ? `${fmtPt(vNota, 1)} / 10` : (vNota ?? '—'),
+                            detalhe: 'Satisfação consolidada dos participantes',
+                            cor: 'ambar'
+                        }
                     ];
 
                     blocos = [
                         {
-                            titulo: 'Base Qualificada • Forms de Bens e Serviços',
+                            titulo: 'Qualificação da Cadeia • Forms de Bens & Serviços',
+                            verdeTopo: false,
                             itens: [
-                                { nome: 'Bens e Serviços Potenciais', valor: mapa['bens e serviços potenciais']?.valor ?? 54445 },
-                                { nome: 'Fornecedores Potenciais', valor: mapa['fornecedores potenciais']?.valor ?? 8356 },
-                                { nome: 'Respostas ao Forms', valor: mapa['respostas ao forms']?.valor ?? 1483 }
+                                {
+                                    nome: 'Bens e Serviços Potenciais',
+                                    valor: vBens,
+                                    sub: 'Escopos mapeados na base'
+                                },
+                                {
+                                    nome: 'Fornecedores Potenciais',
+                                    valor: vForn,
+                                    sub: `~${fmtPt(mediaFornResp, 1)} fornecedores por resposta`
+                                },
+                                {
+                                    nome: 'Respostas ao Forms',
+                                    valor: vResp,
+                                    sub: 'Diagnósticos estruturados'
+                                }
                             ]
                         },
                         {
-                            titulo: 'Tração & Entregas do Programa',
+                            titulo: 'Entrega de Valor • Inteligência & Edições',
+                            verdeTopo: true,
                             itens: [
-                                { nome: 'Extratos Personalizados', valor: mapa['extratos personalizados']?.valor ?? 370 },
-                                { nome: 'Edições Realizadas', valor: mapa['edições']?.valor ?? 30 }
+                                {
+                                    nome: 'Extratos Personalizados',
+                                    valor: vExtr,
+                                    sub: 'Devolutivas direcionadas às empresas'
+                                },
+                                {
+                                    nome: 'Edições Realizadas',
+                                    valor: vEdic,
+                                    sub: 'Encontros de negócios e conexão'
+                                }
                             ]
                         }
                     ];
+
+                    const resumoEl = document.getElementById('rdo-resumo-executivo');
+                    const pillEl = document.getElementById('rdo-eficiencia-pill');
+                    if (resumoEl) {
+                        resumoEl.textContent =
+                            `Programa consolida ${fmtInt(vOpp)} oportunidades e ${fmtInt(vBens)} bens/serviços mapeados com ${fmtInt(vEmp)} empresas participantes.`;
+                    }
+                    if (pillEl) {
+                        pillEl.textContent = `${fmtInt(vForn)} fornecedores • ${fmtInt(vExtr)} extratos`;
+                    }
                 }
 
                 document.getElementById('rdo-kpis-topo').innerHTML = kpisTopo.map((k, i) => {
@@ -1514,16 +1616,18 @@
                     `;
                 }).join('');
 
-                document.getElementById('rdo-blocos-base').innerHTML = blocos.map(b => `
+                document.getElementById('rdo-blocos-base').innerHTML = blocos.map((b, idx) => `
                     <div class="box-card">
                         <div class="box-titulo">${b.titulo}</div>
                         <div class="rdo-cards-grid">
                             ${(b.itens || []).map(it => {
                                 const vFmt = typeof it.valor === 'number' ? fmtInt(it.valor) : (it.valor ?? '—');
+                                const topoCls = (b.verdeTopo || idx === 1) ? 'verde-topo' : '';
                                 return `
-                                    <div class="rdo-metrica-card">
+                                    <div class="rdo-metrica-card ${topoCls}">
                                         <div class="rdo-metrica-val">${vFmt}</div>
                                         <div class="rdo-metrica-nome">${it.nome}</div>
+                                        ${it.sub ? `<div class="rdo-metrica-sub">${it.sub}</div>` : ''}
                                     </div>
                                 `;
                             }).join('')}
@@ -1557,13 +1661,10 @@
         }
 
         function carregarWidgetsMercado() {
-            // Linha superior (4 cartões): Brent, WTI, Gás Henry Hub e Energia (Brava)
             injetarSingleQuote('tv-kpi-brent', 'BLACKBULL:BRENT');
             injetarSingleQuote('tv-kpi-wti', 'BLACKBULL:WTI');
             injetarSingleQuote('tv-kpi-henryhub', 'VANTAGE:NG');
             injetarSingleQuote('tv-kpi-energia', 'BMFBOVESPA:BRAV3');
-
-            // Linha inferior (2 cartões): Petrobras e Ibovespa
             injetarSingleQuote('tv-kpi-petr4', 'BMFBOVESPA:PETR4');
             injetarSingleQuote('tv-kpi-ibov', 'BMFBOVESPA:IBOV');
         }
