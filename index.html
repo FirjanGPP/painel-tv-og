@@ -7,26 +7,20 @@
     <style>
         :root {
             --firjan-azul: #003bd1;
-            --firjan-azul-ii: #0e65e5;
-            --firjan-azul-destaque: #3b82ff;
-            --firjan-azul-claro: #8bb2ff;
-            --senai-azul: #83c7e5;
+            --firjan-azul-destaque: #0e65e5;
+            --firjan-azul-claro: #83c7e5;
             --sesi-laranja: #ec8112;
-            --bg-fundo: #090e1a;
-            --bg-superficie: #10182b;
-            --bg-cartao: #152038;
-            --borda-sutil: #263659;
-            --texto-principal: #f4f7fc;
-            --texto-secundario: #b3c0d9;
-            --ouro: #fbbf24;
+            --bg-fundo: #131722;
+            --bg-superficie: #1e222d;
+            --bg-cartao: #181c27;
+            --borda-sutil: #2a2e39;
+            --texto-principal: #f8fafc;
+            --texto-secundario: #b2b5be;
             --verde: #22c55e;
+            --ouro: #fbbf24;
         }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
 
         html, body {
             height: 100vh;
@@ -43,9 +37,9 @@
         /* ── BARRA DE PROGRESSO DA ROTAÇÃO ───────────────────────────────── */
         #progresso-wrap {
             flex-shrink: 0;
-            height: 5px;
+            height: 4px;
             width: 100%;
-            background-color: #131d33;
+            background-color: #181c27;
         }
         #progresso {
             height: 100%;
@@ -53,41 +47,38 @@
             background: linear-gradient(90deg, var(--firjan-azul), var(--firjan-azul-destaque));
         }
 
-        /* ── CABEÇALHO CLEAN (ONDAS TOM SOBRE TOM) ───────────────────────── */
+        /* ── CABEÇALHO INSTITUCIONAL ─────────────────────────────────────── */
         #top-bar {
             flex-shrink: 0;
-            min-height: 56px;
-            height: clamp(56px, 7.2vh, 74px);
-            padding: 0 clamp(16px, 2.4vw, 32px);
-            background: linear-gradient(90deg, #0c1324 0%, var(--bg-superficie) 50%, #0c1324 100%);
+            height: clamp(56px, 6.8vh, 70px);
+            padding: 0 clamp(16px, 2.2vw, 32px);
+            background-color: var(--bg-superficie);
             border-bottom: 2px solid var(--firjan-azul);
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: clamp(10px, 1.5vw, 20px);
-            min-width: 0;
+            gap: 16px;
         }
         .top-left {
             display: flex;
             align-items: center;
-            gap: clamp(10px, 1.4vw, 18px);
+            gap: 14px;
             min-width: 0;
-            flex: 1;
         }
         .ondas-firjan {
-            width: clamp(38px, 3.6vw, 52px);
-            height: auto;
+            width: clamp(38px, 3.2vw, 48px);
+            height: clamp(30px, 2.6vw, 38px);
             flex-shrink: 0;
-            color: var(--firjan-azul-ii);
+            color: var(--firjan-azul-destaque);
         }
         .divisor-header {
             width: 1.5px;
-            height: clamp(24px, 3.4vh, 34px);
+            height: 30px;
             background-color: var(--borda-sutil);
             flex-shrink: 0;
         }
         .top-title {
-            font-size: clamp(15px, 1.65vw, 22px);
+            font-size: clamp(16px, 1.45vw, 22px);
             font-weight: 800;
             letter-spacing: 0.5px;
             color: #ffffff;
@@ -99,39 +90,36 @@
         .data-box {
             background-color: var(--bg-cartao);
             border: 1px solid var(--borda-sutil);
-            padding: clamp(5px, 0.7vh, 8px) clamp(12px, 1.4vw, 18px);
+            padding: 6px 14px;
             border-radius: 8px;
             font-weight: 700;
-            font-size: clamp(12px, 1.15vw, 16px);
+            font-size: clamp(12.5px, 1.05vw, 15px);
             color: var(--texto-secundario);
             white-space: nowrap;
             flex-shrink: 0;
         }
 
-        /* ── ÁREA CENTRAL E TRANSIÇÃO CLEAN ENTRE SLIDES ─────────────────── */
+        /* ── ÁREA CENTRAL DE SLIDES ──────────────────────────────────────── */
         #painel-container {
-            flex: 1 1 0;
+            flex: 1 1 auto;
             min-height: 0;
-            min-width: 0;
             position: relative;
             width: 100%;
-            background: radial-gradient(circle at top right, rgba(0, 59, 209, 0.22) 0%, var(--bg-fundo) 65%);
+            background: radial-gradient(circle at top right, rgba(0, 59, 209, 0.14) 0%, var(--bg-fundo) 65%);
             overflow: hidden;
         }
 
         .slide-item {
             position: absolute;
             inset: 0;
-            padding: clamp(10px, 1.5vh, 18px) clamp(16px, 2.4vw, 32px);
+            padding: clamp(12px, 1.5vh, 18px) clamp(16px, 2.2vw, 32px);
             display: flex;
             flex-direction: column;
-            gap: clamp(8px, 1.2vh, 15px);
-            min-height: 0;
-            min-width: 0;
-            overflow: hidden;
+            gap: clamp(10px, 1.3vh, 15px);
             transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
                         transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
             will-change: opacity, transform;
+            min-height: 0;
         }
         .frame-oculto {
             opacity: 0;
@@ -151,13 +139,12 @@
             display: flex;
             justify-content: space-between;
             align-items: baseline;
-            padding-bottom: clamp(5px, 0.7vh, 8px);
-            border-bottom: 1.5px solid var(--borda-sutil);
-            gap: 14px;
-            min-width: 0;
+            padding-bottom: 7px;
+            border-bottom: 1px solid var(--borda-sutil);
+            gap: 12px;
         }
         .slide-header h2 {
-            font-size: clamp(15px, 1.65vw, 22px);
+            font-size: clamp(15px, 1.35vw, 20px);
             font-weight: 800;
             color: #ffffff;
             text-transform: uppercase;
@@ -165,73 +152,60 @@
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
-            min-width: 0;
         }
         .slide-header span {
-            font-size: clamp(12px, 1.15vw, 15px);
-            font-weight: 700;
+            font-size: clamp(12px, 0.95vw, 14px);
+            font-weight: 600;
             color: var(--firjan-azul-claro);
             white-space: nowrap;
-            flex-shrink: 0;
         }
 
         /* ── COMPONENTES COMPARTILHADOS ──────────────────────────────────── */
         .kpi-row-3 {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: clamp(10px, 1.4vw, 20px);
             flex-shrink: 0;
-            min-width: 0;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: clamp(10px, 1.2vw, 16px);
         }
         .kpi-card {
             background-color: var(--bg-superficie);
             border: 1.5px solid var(--borda-sutil);
-            border-radius: 12px;
-            padding: clamp(10px, 1.3vh, 16px) clamp(14px, 1.6vw, 22px);
+            border-radius: 10px;
+            padding: clamp(10px, 1.3vh, 15px) clamp(14px, 1.5vw, 22px);
             min-width: 0;
-            overflow: hidden;
         }
-        .kpi-card.verde { border-left: 6px solid var(--verde); }
-        .kpi-card.azul  { border-left: 6px solid var(--firjan-azul-destaque); }
-        .kpi-card.ciano { border-left: 6px solid var(--senai-azul); }
-        .kpi-card.ambar { border-left: 6px solid var(--ouro); }
+        .kpi-card.verde { border-left: 5px solid var(--verde); }
+        .kpi-card.azul  { border-left: 5px solid var(--firjan-azul-destaque); }
+        .kpi-card.ciano { border-left: 5px solid var(--firjan-azul-claro); }
+        .kpi-card.ambar { border-left: 5px solid var(--sesi-laranja); }
 
         .kpi-label {
-            font-size: clamp(11px, 1.05vw, 14.5px);
-            font-weight: 800;
+            font-size: clamp(11px, 0.95vw, 14px);
+            font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 0.6px;
+            letter-spacing: 0.5px;
             color: var(--texto-secundario);
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
         }
         .kpi-valor {
-            font-size: clamp(26px, 3.3vw, 52px);
+            font-size: clamp(26px, 2.7vw, 42px);
             font-weight: 800;
             color: #ffffff;
-            margin-top: 2px;
+            margin-top: 3px;
             line-height: 1.08;
             font-variant-numeric: tabular-nums;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
         }
         .kpi-detalhe {
-            font-size: clamp(11.5px, 1.05vw, 15px);
+            font-size: clamp(11.5px, 0.95vw, 14px);
             color: var(--firjan-azul-claro);
             margin-top: 4px;
-            font-weight: 700;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
+            font-weight: 600;
         }
 
         .box-card {
             background-color: var(--bg-superficie);
             border: 1.5px solid var(--borda-sutil);
-            border-radius: 12px;
-            padding: clamp(10px, 1.3vh, 16px) clamp(14px, 1.6vw, 22px);
+            border-radius: 10px;
+            padding: clamp(12px, 1.4vh, 16px) clamp(14px, 1.5vw, 20px);
             display: flex;
             flex-direction: column;
             min-height: 0;
@@ -240,36 +214,26 @@
         }
         .box-titulo {
             flex-shrink: 0;
-            font-size: clamp(12.5px, 1.15vw, 16px);
+            font-size: clamp(13px, 1.05vw, 16px);
             font-weight: 800;
             text-transform: uppercase;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.4px;
             color: #ffffff;
-            margin-bottom: clamp(8px, 1vh, 12px);
-            padding-bottom: clamp(6px, 0.8vh, 8px);
-            border-bottom: 1px solid var(--borda-sutil);
+            margin-bottom: 10px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             gap: 8px;
-            min-width: 0;
-        }
-        .box-titulo > span:first-child {
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-            min-width: 0;
         }
 
-        /* ── PAINEL 1: ANIVERSARIANTES GGP + PRÓXIMAS FÉRIAS ─────────────── */
+        /* ── SLIDE 1: ANIVERSARIANTES GGP + PRÓXIMAS FÉRIAS ──────────────── */
         .banner-hoje {
-            display: none;
             flex-shrink: 0;
-            background: linear-gradient(120deg, rgba(0, 59, 209, 0.85), rgba(14, 101, 229, 0.6));
+            display: none;
+            background: linear-gradient(120deg, rgba(0, 59, 209, 0.75), rgba(30, 34, 45, 0.9));
             border: 2px solid var(--ouro);
             border-radius: 10px;
-            padding: 8px 16px;
-            min-width: 0;
+            padding: 10px 16px;
         }
         .banner-hoje.ativo {
             display: flex;
@@ -283,233 +247,74 @@
             50% { border-color: #fef08a; }
         }
         .banner-hoje-titulo {
-            font-size: clamp(12px, 1.05vw, 14.5px);
+            font-size: clamp(12px, 1vw, 14px);
             font-weight: 900;
             text-transform: uppercase;
-            letter-spacing: 0.7px;
+            letter-spacing: 0.6px;
             color: var(--ouro);
             white-space: nowrap;
         }
-        .hoje-lista {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            min-width: 0;
-        }
+        .hoje-lista { display: flex; flex-wrap: wrap; gap: 8px; }
         .hoje-chip {
-            background: rgba(9, 14, 26, 0.78);
+            background: rgba(19, 23, 34, 0.85);
             border: 1px solid rgba(251, 191, 36, 0.6);
             border-radius: 8px;
-            padding: 3px 12px;
-            font-size: clamp(13px, 1.2vw, 16.5px);
+            padding: 5px 12px;
+            font-size: clamp(14px, 1.15vw, 17px);
             font-weight: 800;
             color: #ffffff;
         }
 
         .aniv-grid {
-            flex: 1 1 0;
+            flex: 1 1 auto;
             min-height: 0;
-            min-width: 0;
             display: grid;
-            grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr) minmax(0, 1.15fr);
-            gap: clamp(10px, 1.4vw, 18px);
+            grid-template-columns: 1fr 1fr 1.15fr;
+            gap: clamp(10px, 1.2vw, 16px);
         }
         .aniv-lista {
-            flex: 1 1 0;
-            min-height: 0;
-            min-width: 0;
             display: flex;
             flex-direction: column;
-            gap: clamp(6px, 0.9vh, 10px);
-            overflow: hidden;
-            justify-content: flex-start;
-        }
-        .destaque-wrap {
-            flex: 1 1 0;
-            min-height: 0;
-            min-width: 0;
-            display: flex;
-            flex-direction: column;
-            gap: clamp(6px, 0.9vh, 10px);
-            justify-content: space-between;
-            overflow: hidden;
-        }
-        .hero-pessoa {
-            flex: 1 1 0;
-            min-height: 0;
-            min-width: 0;
-            background: linear-gradient(145deg, rgba(0, 59, 209, 0.34) 0%, var(--bg-cartao) 100%);
-            border: 1.5px solid var(--firjan-azul-destaque);
-            border-left: 7px solid var(--firjan-azul-destaque);
-            border-radius: 12px;
-            padding: clamp(10px, 1.3vh, 15px) clamp(12px, 1.4vw, 18px);
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            gap: 6px;
-            overflow: hidden;
-        }
-        .hero-pessoa.ouro {
-            background: linear-gradient(145deg, rgba(251, 191, 36, 0.16) 0%, var(--bg-cartao) 100%);
-            border-color: var(--ouro);
-            border-left: 7px solid var(--ouro);
-        }
-        .hero-pessoa.verde {
-            background: linear-gradient(145deg, rgba(34, 197, 94, 0.18) 0%, var(--bg-cartao) 100%);
-            border-color: rgba(34, 197, 94, 0.75);
-            border-left: 7px solid var(--verde);
-        }
-        .hero-topo {
-            display: flex;
-            align-items: center;
-            gap: clamp(10px, 1.1vw, 14px);
-            min-width: 0;
-        }
-        .avatar-circle {
-            width: clamp(38px, 3.8vw, 52px);
-            height: clamp(38px, 3.8vw, 52px);
-            border-radius: 50%;
-            flex-shrink: 0;
-            background: rgba(59, 130, 255, 0.22);
-            border: 1.5px solid var(--firjan-azul-destaque);
-            color: #ffffff;
-            font-weight: 800;
-            font-size: clamp(14px, 1.35vw, 18px);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .hero-pessoa.ouro .avatar-circle {
-            background: rgba(251, 191, 36, 0.22);
-            border-color: var(--ouro);
-            color: var(--ouro);
-        }
-        .hero-pessoa.verde .avatar-circle {
-            background: rgba(34, 197, 94, 0.22);
-            border-color: var(--verde);
-            color: #4ade80;
-        }
-        .hero-ident {
-            min-width: 0;
-            flex: 1;
-        }
-        .hero-kicker {
-            font-size: clamp(10.5px, 0.9vw, 12px);
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 0.6px;
-            color: var(--firjan-azul-claro);
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-        .hero-pessoa.ouro .hero-kicker { color: var(--ouro); }
-        .hero-pessoa.verde .hero-kicker { color: #4ade80; }
-        .hero-nome {
-            font-size: clamp(16px, 1.65vw, 23px);
-            font-weight: 800;
-            color: #ffffff;
-            line-height: 1.15;
-            margin-top: 2px;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-        .hero-meta {
-            font-size: clamp(11.5px, 1vw, 14px);
-            font-weight: 600;
-            color: var(--texto-secundario);
-            margin-top: 2px;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-        .hero-rodape {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding-top: 6px;
-            border-top: 1px solid rgba(255, 255, 255, 0.08);
             gap: 8px;
-            min-width: 0;
+            overflow-y: auto;
+            justify-content: flex-start;
+            flex: 1;
+            min-height: 0;
+            padding-right: 2px;
         }
-        .hero-data-grande {
-            font-size: clamp(16px, 1.7vw, 24px);
-            font-weight: 900;
-            color: #ffffff;
-            font-variant-numeric: tabular-nums;
-            white-space: nowrap;
-        }
-        .hero-pill {
-            padding: 3px 10px;
-            border-radius: 999px;
-            font-size: clamp(10.5px, 0.95vw, 13px);
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 0.4px;
-            white-space: nowrap;
-            background: rgba(59, 130, 255, 0.2);
-            color: var(--firjan-azul-claro);
-            border: 1px solid rgba(59, 130, 255, 0.45);
-        }
-        .hero-pessoa.ouro .hero-pill {
-            background: var(--ouro);
-            color: #090e1a;
-            border-color: var(--ouro);
-        }
-        .hero-pessoa.verde .hero-pill {
-            background: rgba(34, 197, 94, 0.22);
-            color: #4ade80;
-            border-color: rgba(34, 197, 94, 0.55);
-        }
-        .sub-lista-label {
-            font-size: clamp(10.5px, 0.9vw, 12px);
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 0.6px;
-            color: var(--texto-secundario);
-            flex-shrink: 0;
-        }
-        .sub-cards {
-            display: flex;
-            flex-direction: column;
-            gap: clamp(5px, 0.7vh, 8px);
-            flex-shrink: 0;
-            min-width: 0;
-        }
+        .aniv-lista::-webkit-scrollbar { width: 4px; }
+        .aniv-lista::-webkit-scrollbar-thumb { background: var(--borda-sutil); border-radius: 4px; }
+
         .pessoa-card {
             flex-shrink: 0;
             background: var(--bg-cartao);
             border: 1px solid var(--borda-sutil);
             border-left: 5px solid var(--firjan-azul-destaque);
-            border-radius: 9px;
-            padding: clamp(7px, 0.9vh, 10px) clamp(10px, 1.1vw, 15px);
+            border-radius: 8px;
+            padding: 9px 14px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             gap: 10px;
-            min-width: 0;
         }
-        .pessoa-card.hoje {
+        .pessoa-card.hoje,
+        .pessoa-card.destaque-proximo {
             border-color: var(--ouro);
-            border-left: 6px solid var(--ouro);
-            background: rgba(251, 191, 36, 0.14);
+            border-left-width: 6px;
+            background: rgba(251, 191, 36, 0.12);
         }
-        .pessoa-card.ferias-ativas {
-            border-color: rgba(34, 197, 94, 0.7);
-            border-left: 6px solid var(--verde);
-            background: rgba(34, 197, 94, 0.14);
+        .pessoa-card.ativa {
+            border-color: var(--verde);
+            border-left-width: 6px;
+            background: rgba(34, 197, 94, 0.12);
         }
         .pessoa-card.passou {
             opacity: 0.6;
             border-left-color: #64748b;
         }
-        .pessoa-info {
-            min-width: 0;
-            flex: 1;
-        }
+        .pessoa-info { min-width: 0; flex: 1; }
         .pessoa-nome {
-            font-size: clamp(13.5px, 1.25vw, 17.5px);
+            font-size: clamp(14px, 1.15vw, 17px);
             font-weight: 700;
             color: #ffffff;
             white-space: nowrap;
@@ -517,66 +322,53 @@
             text-overflow: ellipsis;
         }
         .pessoa-sub {
-            font-size: clamp(11px, 0.95vw, 13.5px);
+            font-size: clamp(11.5px, 0.9vw, 13px);
             color: var(--texto-secundario);
-            margin-top: 1px;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
+            margin-top: 2px;
         }
         .data-tag {
-            flex-shrink: 0;
-            font-size: clamp(13.5px, 1.25vw, 17px);
+            font-size: clamp(13px, 1.1vw, 16px);
             font-weight: 800;
             color: var(--firjan-azul-claro);
             font-variant-numeric: tabular-nums;
             white-space: nowrap;
-            text-align: right;
+            flex-shrink: 0;
         }
         .tag-hoje {
             background: var(--ouro);
-            color: #090e1a;
+            color: #131722;
             padding: 2px 7px;
             border-radius: 5px;
-            font-size: 10.5px;
+            font-size: 11px;
             font-weight: 900;
             text-transform: uppercase;
             margin-left: 6px;
         }
-        .tag-ferias {
-            background: rgba(34, 197, 94, 0.22);
+        .tag-breve {
             color: #4ade80;
-            border: 1px solid rgba(34, 197, 94, 0.5);
-            padding: 2px 7px;
-            border-radius: 5px;
-            font-size: 10.5px;
-            font-weight: 800;
-            text-transform: uppercase;
+            font-weight: 700;
             margin-left: 6px;
         }
-        .tag-breve { color: #4ade80; font-weight: 700; }
         .vazio-msg {
             color: var(--texto-secundario);
-            font-size: clamp(13px, 1.1vw, 15px);
+            font-size: 14px;
             text-align: center;
-            padding: 14px;
+            padding: 18px;
             background: var(--bg-cartao);
             border-radius: 8px;
         }
 
-        /* ── PAINEL 2: COMPULSÓRIO PGEN ──────────────────────────────────── */
+        /* ── SLIDE 2: COMPULSÓRIO PGEN (OPÇÃO 1) ─────────────────────────── */
         .comp-bottom-grid {
-            flex: 1 1 0;
+            flex: 1 1 auto;
             min-height: 0;
-            min-width: 0;
             display: grid;
-            grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.05fr);
-            gap: clamp(10px, 1.4vw, 20px);
+            grid-template-columns: 1.45fr 1fr;
+            gap: clamp(10px, 1.2vw, 16px);
         }
         .linha-svg-wrap {
             flex: 1;
             min-height: 0;
-            min-width: 0;
             width: 100%;
             display: flex;
             align-items: center;
@@ -588,264 +380,141 @@
             max-height: 100%;
             overflow: visible;
         }
-        .cnae-item {
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-            min-width: 0;
-        }
-        .cnae-topo {
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            font-size: clamp(12.5px, 1.1vw, 15px);
-            gap: 8px;
-            min-width: 0;
-        }
-        .cnae-nome {
-            color: #f1f5f9;
-            font-weight: 700;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            min-width: 0;
-        }
-        .cnae-val {
-            color: var(--firjan-azul-claro);
-            font-weight: 800;
-            font-size: clamp(13px, 1.15vw, 16px);
-            white-space: nowrap;
-            font-variant-numeric: tabular-nums;
-            flex-shrink: 0;
-        }
-        .barra-bg {
-            height: clamp(9px, 1.1vh, 13px);
-            width: 100%;
-            background: #090e1a;
-            border-radius: 999px;
-            overflow: hidden;
-            border: 1px solid var(--borda-sutil);
-        }
-        .barra-fill {
-            height: 100%;
-            border-radius: 999px;
-            background: linear-gradient(90deg, var(--firjan-azul), var(--firjan-azul-destaque));
-        }
 
-        .inst-split-box {
+        .ritmo-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            flex: 1;
+            justify-content: space-between;
+            min-height: 0;
+        }
+        .ritmo-cards {
             display: flex;
             flex-direction: column;
             gap: 8px;
-            padding-top: 8px;
-            border-top: 1px solid var(--borda-sutil);
-            flex-shrink: 0;
         }
-        .inst-cards-row {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 10px;
-        }
-        .inst-badge-card {
+        .ritmo-item {
             background: var(--bg-cartao);
             border: 1px solid var(--borda-sutil);
+            border-left: 4px solid #4ade80;
             border-radius: 8px;
-            padding: 7px 11px;
-            display: flex;
-            flex-direction: column;
-            gap: 2px;
-            min-width: 0;
+            padding: 9px 12px;
         }
-        .inst-badge-card.senai { border-top: 3px solid var(--senai-azul); }
-        .inst-badge-card.sesi  { border-top: 3px solid var(--sesi-laranja); }
-        .inst-nome-pct {
+        .ritmo-item.nao-pgen {
+            border-left-color: var(--firjan-azul-claro);
+        }
+        .ritmo-topo {
             display: flex;
             justify-content: space-between;
             align-items: baseline;
-            gap: 6px;
+            gap: 8px;
         }
-        .inst-nome {
-            font-size: clamp(11px, 0.95vw, 12.5px);
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 0.4px;
-        }
-        .inst-badge-card.senai .inst-nome { color: var(--senai-azul); }
-        .inst-badge-card.sesi  .inst-nome { color: var(--sesi-laranja); }
-        .inst-pct-num {
-            font-size: clamp(14.5px, 1.3vw, 18px);
-            font-weight: 900;
-            color: #ffffff;
-            font-variant-numeric: tabular-nums;
-        }
-        .inst-valor-sub {
-            font-size: clamp(11px, 0.95vw, 12.5px);
+        .ritmo-nome {
+            font-size: clamp(12px, 0.95vw, 14px);
             font-weight: 700;
-            color: var(--texto-secundario);
+            color: #e2e8f0;
+        }
+        .ritmo-val {
+            font-size: clamp(13px, 1.05vw, 16px);
+            font-weight: 800;
+            color: #4ade80;
             font-variant-numeric: tabular-nums;
             white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
         }
-        .barra-inst-dupla {
-            height: clamp(12px, 1.5vh, 18px);
+        .ritmo-item.nao-pgen .ritmo-val {
+            color: var(--firjan-azul-claro);
+        }
+        .ritmo-detalhe {
+            font-size: clamp(11.5px, 0.88vw, 13px);
+            color: var(--texto-secundario);
+            margin-top: 3px;
+        }
+
+        .senai-sesi-box {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            padding-top: 8px;
+            border-top: 1px solid var(--borda-sutil);
+        }
+        .senai-sesi-legenda {
+            display: flex;
+            justify-content: space-between;
+            font-size: clamp(12px, 0.95vw, 14px);
+            font-weight: 800;
+            gap: 8px;
+        }
+        .senai-sesi-barra {
+            height: 12px;
             width: 100%;
             border-radius: 999px;
             overflow: hidden;
             display: flex;
-            background: #090e1a;
+            background: #0d111a;
             border: 1px solid var(--borda-sutil);
         }
-        .barra-inst-senai {
-            height: 100%;
-            background-color: var(--senai-azul);
-            transition: width 0.4s ease;
-        }
-        .barra-inst-sesi {
-            height: 100%;
-            background-color: var(--sesi-laranja);
-            transition: width 0.4s ease;
-        }
 
-        /* ── PAINEL 3: RESULTADOS RDO ────────────────────────────────────── */
+        /* ── SLIDE 3: RESULTADOS RDO ─────────────────────────────────────── */
         .rdo-bottom-grid {
-            flex: 1 1 0;
+            flex: 1 1 auto;
             min-height: 0;
-            min-width: 0;
             display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: clamp(10px, 1.4vw, 20px);
+            grid-template-columns: 1.2fr 1fr;
+            gap: clamp(10px, 1.2vw, 16px);
         }
         .rdo-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 10px;
+            flex: 1;
+            align-content: center;
+        }
+        .rdo-metrica-card {
+            background: var(--bg-cartao);
+            border: 1px solid var(--borda-sutil);
+            border-top: 4px solid var(--firjan-azul-destaque);
+            border-radius: 8px;
+            padding: 12px 14px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .rdo-metrica-val {
+            font-size: clamp(22px, 2.1vw, 34px);
+            font-weight: 800;
+            color: #ffffff;
+            font-variant-numeric: tabular-nums;
+            line-height: 1.1;
+        }
+        .rdo-metrica-nome {
+            font-size: clamp(12px, 0.95vw, 14.5px);
+            font-weight: 700;
+            color: var(--firjan-azul-claro);
+            margin-top: 5px;
+        }
+
+        /* ── SLIDE 4: MERCADO ENERGIA & NAVAL (TRADINGVIEW) ──────────────── */
+        .mercado-grid {
+            flex: 1 1 auto;
+            min-height: 0;
+            display: grid;
+            grid-template-columns: 1fr 1.15fr;
+            gap: clamp(10px, 1.2vw, 16px);
+        }
+        .tv-widget-wrap {
             flex: 1;
             min-height: 0;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
-            gap: clamp(10px, 1.2vw, 14px);
-            align-items: stretch;
-        }
-        .rdo-stat-card {
-            background: linear-gradient(155deg, rgba(0, 59, 209, 0.22) 0%, var(--bg-cartao) 100%);
-            border: 1.5px solid var(--borda-sutil);
-            border-top: 4px solid var(--firjan-azul-destaque);
-            border-radius: 12px;
-            padding: clamp(10px, 1.3vh, 16px) clamp(12px, 1.3vw, 18px);
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            gap: 6px;
-            min-width: 0;
-            overflow: hidden;
-        }
-        .rdo-stat-card.destaque-verde {
-            border-top-color: var(--verde);
-            background: linear-gradient(155deg, rgba(34, 197, 94, 0.14) 0%, var(--bg-cartao) 100%);
-        }
-        .rdo-stat-val {
-            font-size: clamp(24px, 2.9vw, 46px);
-            font-weight: 800;
-            color: #ffffff;
-            line-height: 1.05;
-            font-variant-numeric: tabular-nums;
-            white-space: nowrap;
-        }
-        .rdo-stat-nome {
-            font-size: clamp(11.5px, 1.05vw, 14.5px);
-            font-weight: 700;
-            color: var(--texto-secundario);
-            text-transform: uppercase;
-            letter-spacing: 0.4px;
-            line-height: 1.25;
-        }
-
-        /* ── PAINEL 4: MERCADO TRADINGVIEW (6 CARTÕES KPI EM GRADE 3x2) ───── */
-        .mercado-grid-6 {
-            flex: 1 1 0;
-            min-height: 0;
-            min-width: 0;
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            grid-template-rows: repeat(2, minmax(0, 1fr));
-            gap: clamp(10px, 1.3vw, 18px);
-        }
-        .kpi-ticker-card {
-            background: linear-gradient(155deg, rgba(16, 24, 43, 0.96) 0%, var(--bg-cartao) 100%);
-            border: 1.5px solid var(--borda-sutil);
-            border-left: 7px solid var(--firjan-azul-destaque);
-            border-radius: 12px;
-            padding: clamp(9px, 1.1vh, 12px) clamp(12px, 1.3vw, 18px);
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            min-height: 0;
-            min-width: 0;
-            overflow: hidden;
-        }
-        .kpi-ticker-card.brent { border-left-color: var(--verde); }
-        .kpi-ticker-card.wti   { border-left-color: var(--senai-azul); }
-        .kpi-ticker-card.gas   { border-left-color: var(--ouro); }
-        .kpi-ticker-card.xle   { border-left-color: var(--sesi-laranja); }
-        .kpi-ticker-card.ep    { border-left-color: var(--firjan-azul-destaque); }
-        .kpi-ticker-card.etfbr { border-left-color: #c084fc; }
-
-        .kpi-ticker-topo {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 8px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-            padding-bottom: 6px;
-            flex-shrink: 0;
-            min-width: 0;
-        }
-        .kpi-ticker-titulo {
-            font-size: clamp(12.5px, 1.1vw, 15px);
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 0.4px;
-            color: #ffffff;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            min-width: 0;
-        }
-        .kpi-ticker-tag {
-            font-size: clamp(10px, 0.85vw, 11.5px);
-            font-weight: 800;
-            text-transform: uppercase;
-            color: var(--firjan-azul-claro);
-            background: rgba(59, 130, 255, 0.14);
-            border: 1px solid rgba(59, 130, 255, 0.35);
-            padding: 2px 8px;
-            border-radius: 999px;
-            white-space: nowrap;
-            flex-shrink: 0;
-        }
-        .tv-kpi-widget-wrap {
-            flex: 1 1 0;
-            min-height: 0;
             width: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
             overflow: hidden;
-        }
-        .tv-kpi-widget-inner {
-            width: 100%;
-            height: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transform: scale(clamp(0.95, 1.05vw, 1.12));
-            transform-origin: center center;
+            border-radius: 8px;
         }
 
         /* ── BARRA DE NOTÍCIAS ───────────────────────────────────────────── */
         #news-bar {
             flex-shrink: 0;
-            height: clamp(46px, 6.2vh, 68px);
-            background-color: #070b14;
+            height: clamp(50px, 5.8vh, 62px);
+            background-color: #0d111a;
             color: var(--texto-principal);
             display: flex;
             align-items: center;
@@ -857,7 +526,7 @@
             background-color: var(--firjan-azul);
             color: #ffffff;
             font-weight: 800;
-            padding: 0 clamp(14px, 1.8vw, 24px);
+            padding: 0 20px;
             height: 100%;
             display: flex;
             align-items: center;
@@ -865,25 +534,25 @@
             left: 0;
             z-index: 10;
             text-transform: uppercase;
-            font-size: clamp(14px, 1.45vw, 19px);
+            font-size: clamp(14px, 1.2vw, 18px);
             letter-spacing: 0.5px;
         }
         #news-ticker-container {
             flex-grow: 1;
             overflow: hidden;
-            padding-left: clamp(115px, 12vw, 165px);
+            padding-left: clamp(125px, 11vw, 155px);
             white-space: nowrap;
         }
         #news-ticker {
             display: inline-block;
             white-space: nowrap;
             animation: tickerScroll 180s linear infinite;
-            font-size: clamp(15px, 1.6vw, 22px);
+            font-size: clamp(16px, 1.35vw, 21px);
             font-weight: 600;
             will-change: transform;
             transform: translateZ(0);
         }
-        .news-item { margin-right: clamp(40px, 5vw, 70px); }
+        .news-item { margin-right: 64px; }
         .news-item::before {
             content: "•";
             color: var(--firjan-azul-claro);
@@ -894,37 +563,28 @@
             100% { transform: translateX(-100%); }
         }
 
-        /* ── RODAPÉ TRADINGVIEW ──────────────────────────────────────────── */
+        /* ── RODAPÉ TRADINGVIEW (CORRIGIDO SEM CORTE) ────────────────────── */
         #ticker-footer {
             flex-shrink: 0;
-            height: clamp(54px, 7vh, 76px);
             width: 100%;
+            min-height: 76px;
+            height: 78px;
             background-color: var(--bg-fundo);
             border-top: 1px solid var(--borda-sutil);
             overflow: hidden;
+            display: flex;
+            align-items: center;
         }
-
-        /* ── AJUSTES PARA TELAS DE LAPTOP OU BAIXA ALTURA ───────────────── */
-        @media (max-width: 1200px) {
-            .aniv-grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
-            .aniv-grid > .box-card:last-child {
-                grid-column: 1 / -1;
-            }
-            .mercado-grid-6 {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-                grid-template-rows: repeat(3, minmax(0, 1fr));
-            }
+        #ticker-footer tv-ticker-tape {
+            display: block;
+            width: 100%;
+            height: 100%;
         }
 
         @media (max-height: 760px) {
-            .sub-cards .pessoa-card:nth-child(n+2) {
-                display: none;
-            }
-            .aniv-lista .pessoa-card:nth-child(n+4) {
-                display: none;
-            }
+            .aniv-grid { grid-template-columns: repeat(3, 1fr); }
+            .pessoa-card { padding: 7px 10px; }
+            .ritmo-item { padding: 7px 10px; }
         }
     </style>
 </head>
@@ -950,12 +610,12 @@
         <!-- SLIDE 1: ANIVERSARIANTES GGP + PRÓXIMAS FÉRIAS -->
         <section class="slide-item frame-visivel" id="slide-aniversariantes">
             <div class="slide-header">
-                <h2 id="aniv-titulo-painel">Aniversariantes GGP • Celebrações &amp; Férias</h2>
-                <span id="aniv-subtitulo-mes">Visão rápida da equipe</span>
+                <h2 id="aniv-titulo-painel">Aniversariantes GGP • Celebrações da Equipe</h2>
+                <span id="aniv-subtitulo-mes">Mês atual, próximos aniversários e próximas férias</span>
             </div>
 
             <div class="banner-hoje" id="banner-hoje">
-                <div class="banner-hoje-titulo">🎂 Parabéns hoje! Aniversariantes do dia</div>
+                <div class="banner-hoje-titulo">Parabéns hoje! Aniversariantes do dia</div>
                 <div class="hoje-lista" id="lista-hoje"></div>
             </div>
 
@@ -970,23 +630,23 @@
 
                 <div class="box-card">
                     <div class="box-titulo">
-                        <span>Próximo Aniversário</span>
-                        <span style="color:var(--firjan-azul-claro);">Destaque</span>
+                        <span>Próximos Aniversários</span>
+                        <span style="color:var(--firjan-azul-claro);">Agenda</span>
                     </div>
-                    <div class="destaque-wrap" id="bloco-proximos-aniv"></div>
+                    <div class="aniv-lista" id="lista-proximos-aniv"></div>
                 </div>
 
                 <div class="box-card">
                     <div class="box-titulo">
                         <span>Próximas Férias</span>
-                        <span style="color:var(--firjan-azul-claro);" id="badge-proximas-ferias">Destaque</span>
+                        <span style="color:var(--firjan-azul-claro);" id="badge-proximas-ferias">0</span>
                     </div>
-                    <div class="destaque-wrap" id="bloco-proximas-ferias"></div>
+                    <div class="aniv-lista" id="lista-proximas-ferias"></div>
                 </div>
             </div>
         </section>
 
-        <!-- SLIDE 2: COMPULSÓRIO PGEN -->
+        <!-- SLIDE 2: COMPULSÓRIO PGEN (OPÇÃO 1) -->
         <section class="slide-item frame-oculto" id="slide-compulsorio">
             <div class="slide-header">
                 <h2>Arrecadação Compulsória PGEN • Participação Setorial</h2>
@@ -1010,51 +670,47 @@
 
             <div class="comp-bottom-grid">
                 <div class="box-card">
-                    <div class="box-titulo"><span>Participação PGEN ao Longo dos Anos (%)</span></div>
+                    <div class="box-titulo">Peso % no Total Arrecadado ao Longo dos Anos</div>
                     <div class="linha-svg-wrap" id="grafico-linha-pct"></div>
                 </div>
 
                 <div class="box-card">
                     <div class="box-titulo">
-                        <span>Raio-X do PGEN (<span class="ano-ref">2025</span>)</span>
-                        <span id="pgen-pill-var" style="font-size:12.5px; padding:3px 10px; border-radius:999px; background:rgba(34,197,94,0.16); color:#4ade80; border:1px solid rgba(34,197,94,0.35); white-space:nowrap;">—</span>
+                        <span>Ritmo em R$ vs. Peso % (<span class="ano-ref">2025</span>)</span>
+                        <span id="pgen-pill-var" style="font-size:12px; padding:3px 10px; border-radius:999px; background:rgba(34,197,94,0.16); color:#4ade80; border:1px solid rgba(34,197,94,0.35);">—</span>
                     </div>
 
-                    <div style="display:flex; flex-direction:column; gap:10px; flex:1; min-height:0; justify-content:space-between;">
-                        <div style="display:flex; flex-direction:column; gap:7px; min-height:0;">
-                            <div style="font-size:12px; font-weight:700; text-transform:uppercase; color:var(--texto-secundario); letter-spacing:0.5px;">
-                                Principais CNAEs PGEN
+                    <div class="ritmo-stack">
+                        <div class="ritmo-cards">
+                            <div class="ritmo-item">
+                                <div class="ritmo-topo">
+                                    <span class="ritmo-nome">PGEN (CNAEs mapeados)</span>
+                                    <strong class="ritmo-val" id="pgen-var-reais">—</strong>
+                                </div>
+                                <div class="ritmo-detalhe" id="pgen-var-detalhe">—</div>
                             </div>
-                            <div id="pgen-top3-lista" style="display:flex; flex-direction:column; gap:7px;"></div>
+
+                            <div class="ritmo-item nao-pgen">
+                                <div class="ritmo-topo">
+                                    <span class="ritmo-nome">Demais CNAEs (Não PGEN)</span>
+                                    <strong class="ritmo-val" id="naopgen-var-reais">—</strong>
+                                </div>
+                                <div class="ritmo-detalhe" id="naopgen-var-detalhe">—</div>
+                            </div>
                         </div>
 
-                        <div class="inst-split-box">
-                            <div style="display:flex; justify-content:space-between; align-items:center; font-size:11.5px; font-weight:800; text-transform:uppercase; letter-spacing:0.5px; color:var(--texto-secundario);">
-                                <span>Participação % no PGEN</span>
-                                <span id="pgen-qtd-cnaes-txt" style="color:#ffffff;">— CNAEs</span>
+                        <div class="senai-sesi-box">
+                            <div class="senai-sesi-legenda">
+                                <span style="color:var(--firjan-azul-claro);" id="pgen-leg-senai">Firjan SENAI • —</span>
+                                <span style="color:var(--sesi-laranja);" id="pgen-leg-sesi">Firjan SESI • —</span>
                             </div>
-
-                            <div class="inst-cards-row">
-                                <div class="inst-badge-card senai">
-                                    <div class="inst-nome-pct">
-                                        <span class="inst-nome">SENAI</span>
-                                        <span class="inst-pct-num" id="pgen-pct-senai">—%</span>
-                                    </div>
-                                    <div class="inst-valor-sub" id="pgen-val-senai">—</div>
-                                </div>
-
-                                <div class="inst-badge-card sesi">
-                                    <div class="inst-nome-pct">
-                                        <span class="inst-nome">SESI</span>
-                                        <span class="inst-pct-num" id="pgen-pct-sesi">—%</span>
-                                    </div>
-                                    <div class="inst-valor-sub" id="pgen-val-sesi">—</div>
-                                </div>
+                            <div class="senai-sesi-barra">
+                                <div id="barra-pgen-senai" style="width:40%; height:100%; background-color:var(--firjan-azul-claro);"></div>
+                                <div id="barra-pgen-sesi" style="width:60%; height:100%; background-color:var(--sesi-laranja);"></div>
                             </div>
-
-                            <div class="barra-inst-dupla" role="img" aria-label="Comparativo percentual SENAI em azul e SESI em laranja">
-                                <div class="barra-inst-senai" id="barra-pgen-senai" style="width:40%;"></div>
-                                <div class="barra-inst-sesi" id="barra-pgen-sesi" style="width:60%;"></div>
+                            <div style="font-size:12px; color:var(--texto-secundario); display:flex; justify-content:space-between;">
+                                <span>Escopo mapeado</span>
+                                <strong style="color:#ffffff;" id="pgen-qtd-cnaes-txt">— CNAEs</strong>
                             </div>
                         </div>
                     </div>
@@ -1074,71 +730,88 @@
             <div class="rdo-bottom-grid" id="rdo-blocos-base"></div>
         </section>
 
-        <!-- SLIDE 4: MERCADO TRADINGVIEW (6 CARTÕES KPI — O&G, GÁS & FUNDOS DE ÍNDICE) -->
+        <!-- SLIDE 4: MERCADO ENERGIA, ÓLEO, GÁS & NAVAL (TRADINGVIEW) -->
         <section class="slide-item frame-oculto" id="slide-mercado">
             <div class="slide-header">
-                <h2>Indicadores de Mercado • Petróleo, Gás &amp; Fundos de Índice</h2>
-                <span>Cotações ao Vivo via TradingView</span>
+                <h2>Mercado &amp; Referências Setoriais • Petróleo, Gás, Energias e Naval</h2>
+                <span>Cotações em Tempo Real • TradingView</span>
             </div>
 
-            <div class="mercado-grid-6">
-                <div class="kpi-ticker-card brent">
-                    <div class="kpi-ticker-topo">
-                        <span class="kpi-ticker-titulo">Petróleo Brent</span>
-                        <span class="kpi-ticker-tag">Ref. Global • US$</span>
-                    </div>
-                    <div class="tv-kpi-widget-wrap">
-                        <div class="tv-kpi-widget-inner" id="tv-kpi-brent"></div>
-                    </div>
-                </div>
-
-                <div class="kpi-ticker-card wti">
-                    <div class="kpi-ticker-topo">
-                        <span class="kpi-ticker-titulo">Petróleo WTI</span>
-                        <span class="kpi-ticker-tag">Ref. EUA • US$</span>
-                    </div>
-                    <div class="tv-kpi-widget-wrap">
-                        <div class="tv-kpi-widget-inner" id="tv-kpi-wti"></div>
-                    </div>
-                </div>
-
-                <div class="kpi-ticker-card gas">
-                    <div class="kpi-ticker-topo">
-                        <span class="kpi-ticker-titulo">Gás Henry Hub</span>
-                        <span class="kpi-ticker-tag">Gás Natural • US$</span>
-                    </div>
-                    <div class="tv-kpi-widget-wrap">
-                        <div class="tv-kpi-widget-inner" id="tv-kpi-henryhub"></div>
-                    </div>
-                </div>
-
-                <div class="kpi-ticker-card xle">
-                    <div class="kpi-ticker-topo">
-                        <span class="kpi-ticker-titulo">Energy Select ETF</span>
-                        <span class="kpi-ticker-tag">XLE • ETF Energia</span>
-                    </div>
-                    <div class="tv-kpi-widget-wrap">
-                        <div class="tv-kpi-widget-inner" id="tv-kpi-xle"></div>
-                    </div>
-                </div>
-
-                <div class="kpi-ticker-card ep">
-                    <div class="kpi-ticker-topo">
-                        <span class="kpi-ticker-titulo">US Oil &amp; Gas E&amp;P</span>
-                        <span class="kpi-ticker-tag">BIEO39 • ETF E&amp;P</span>
-                    </div>
-                    <div class="tv-kpi-widget-wrap">
-                        <div class="tv-kpi-widget-inner" id="tv-kpi-ep"></div>
+            <div class="mercado-grid">
+                <div class="box-card">
+                    <div class="box-titulo">Commodities Internacionais &amp; Índice</div>
+                    <div class="tv-widget-wrap">
+                        <div class="tradingview-widget-container" style="height:100%;width:100%">
+                            <div class="tradingview-widget-container__widget" style="height:100%;width:100%"></div>
+                            <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-market-overview.js" async>
+                            {
+                                "colorTheme": "dark",
+                                "dateRange": "1D",
+                                "showChart": true,
+                                "locale": "br",
+                                "width": "100%",
+                                "height": "100%",
+                                "largeChartUrl": "",
+                                "isTransparent": true,
+                                "showSymbolLogo": true,
+                                "showFloatingTooltip": false,
+                                "plotLineColorGrowing": "rgba(14, 101, 229, 1)",
+                                "plotLineColorFalling": "rgba(236, 129, 18, 1)",
+                                "gridLineColor": "rgba(42, 46, 57, 0.4)",
+                                "scaleFontColor": "rgba(178, 181, 190, 1)",
+                                "belowLineFillColorGrowing": "rgba(14, 101, 229, 0.15)",
+                                "belowLineFillColorFalling": "rgba(236, 129, 18, 0.12)",
+                                "belowLineFillColorGrowingBottom": "rgba(14, 101, 229, 0)",
+                                "belowLineFillColorFallingBottom": "rgba(236, 129, 18, 0)",
+                                "symbolActiveColor": "rgba(14, 101, 229, 0.25)",
+                                "tabs": [
+                                    {
+                                        "title": "Commodities & Índice",
+                                        "symbols": [
+                                            { "s": "BLACKBULL:BRENT", "d": "Petróleo Brent" },
+                                            { "s": "BLACKBULL:WTI", "d": "Petróleo WTI" },
+                                            { "s": "VANTAGE:NG", "d": "Gás Natural (Henry Hub)" },
+                                            { "s": "BMFBOVESPA:IBOV", "d": "Ibovespa" }
+                                        ]
+                                    }
+                                ]
+                            }
+                            </script>
+                        </div>
                     </div>
                 </div>
 
-                <div class="kpi-ticker-card etfbr">
-                    <div class="kpi-ticker-topo">
-                        <span class="kpi-ticker-titulo">BB ETF Ibovespa</span>
-                        <span class="kpi-ticker-tag">BBOV11 • ETF Bolsa BR</span>
-                    </div>
-                    <div class="tv-kpi-widget-wrap">
-                        <div class="tv-kpi-widget-inner" id="tv-kpi-etfbr"></div>
+                <div class="box-card">
+                    <div class="box-titulo">Empresas de Óleo, Gás, Energias &amp; Naval</div>
+                    <div class="tv-widget-wrap">
+                        <div class="tradingview-widget-container" style="height:100%;width:100%">
+                            <div class="tradingview-widget-container__widget" style="height:100%;width:100%"></div>
+                            <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-market-quotes.js" async>
+                            {
+                                "width": "100%",
+                                "height": "100%",
+                                "symbolsGroups": [
+                                    {
+                                        "name": "Óleo, Gás & Naval",
+                                        "symbols": [
+                                            { "name": "BMFBOVESPA:PETR4", "displayName": "Petrobras PN" },
+                                            { "name": "BMFBOVESPA:PRIO3", "displayName": "PRIO" },
+                                            { "name": "BMFBOVESPA:BRAV3", "displayName": "Brava Energia" },
+                                            { "name": "BMFBOVESPA:RECV3", "displayName": "PetroRecôncavo" },
+                                            { "name": "BMFBOVESPA:OPCT3", "displayName": "OceanPact (Naval)" },
+                                            { "name": "BMFBOVESPA:WEGE3", "displayName": "WEG (Energia)" },
+                                            { "name": "BMFBOVESPA:EGIE3", "displayName": "Engie Brasil" },
+                                            { "name": "BMFBOVESPA:EQTL3", "displayName": "Equatorial" }
+                                        ]
+                                    }
+                                ],
+                                "showSymbolLogo": true,
+                                "isTransparent": true,
+                                "colorTheme": "dark",
+                                "locale": "br"
+                            }
+                            </script>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -1156,20 +829,19 @@
     <div id="ticker-footer">
         <script type="module" src="https://widgets.tradingview-widget.com/w/en/tv-ticker-tape.js"></script>
         <tv-ticker-tape
-            symbols="BLACKBULL:BRENT,BLACKBULL:WTI,VANTAGE:NG,AMEX:XLE,BMFBOVESPA:BBOV11,BMFBOVESPA:PETR4,BMFBOVESPA:BRAV3"
+            symbols="BLACKBULL:BRENT,BLACKBULL:WTI,VANTAGE:NG,NYSE:XOM,NYSE:CVX,NYSE:SHEL,NYSE:NEE,NYSE:FLNG,NYSE:ZIM,BMFBOVESPA:PETR4,BMFBOVESPA:PETR3,BMFBOVESPA:BRAV3,BMFBOVESPA:RECV3,BMFBOVESPA:UGPA3,BMFBOVESPA:VBBR3,BMFBOVESPA:CSAN3,BMFBOVESPA:OPCT3,BMFBOVESPA:WEGE3,BMFBOVESPA:AXIA3,BMFBOVESPA:EGIE3,BMFBOVESPA:EQTL3,BMFBOVESPA:CPLE3,BMFBOVESPA:AURE3,BMFBOVESPA:CPFE3"
             theme="dark"
             line-chart-type="Line">
         </tv-ticker-tape>
     </div>
 
     <script>
-        const ARQUIVO_ANIV = './aniversariantes_ggp.json';
-        const ARQUIVO_FERIAS = './ferias_ggp.json';
+        const ARQUIVO_ANIV       = './aniversariantes_ggp.json';
+        const ARQUIVO_FERIAS     = './ferias_ggp.json';
         const ARQUIVO_FERIAS_MES = './ferias_mes.json';
-        const ARQUIVO_COMP = './compulsorio_pgen.json';
-        const ARQUIVO_RDO  = './resultados_rdo.json';
-        const TEMPO_TROCA_MS = 20000;
-        const INTERVALO_AUTO_REFRESH_PAGINA_MS = 3600000;
+        const ARQUIVO_COMP       = './compulsorio_pgen.json';
+        const ARQUIVO_RDO        = './resultados_rdo.json';
+        const TEMPO_TROCA_MS     = 20000;
 
         const NOMES_MESES = [
             'Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho',
@@ -1206,13 +878,6 @@
             return new Date(y, m - 1, d);
         }
 
-        function iniciaisNome(nome) {
-            const partes = String(nome || '').trim().split(/\s+/).filter(Boolean);
-            if (partes.length === 0) return 'GG';
-            if (partes.length === 1) return partes[0].slice(0, 2).toUpperCase();
-            return (partes[0][0] + partes[partes.length - 1][0]).toUpperCase();
-        }
-
         function atualizarData() {
             const el = document.getElementById('data-tv');
             if (!el) return;
@@ -1223,6 +888,7 @@
             el.textContent = s.charAt(0).toUpperCase() + s.slice(1);
         }
 
+        /* ── ROTAÇÃO ENTRE OS PAINÉIS ────────────────────────────────────── */
         function iniciarBarraProgresso() {
             const barra = document.getElementById('progresso');
             if (!barra) return;
@@ -1241,6 +907,7 @@
             iniciarBarraProgresso();
         }
 
+        /* ── 1. ANIVERSARIANTES GGP + PRÓXIMAS FÉRIAS ────────────────────── */
         function diasAteProximoAniversario(dia, mes, hoje) {
             const anoAtual = hoje.getFullYear();
             const inicioHoje = new Date(anoAtual, hoje.getMonth(), hoje.getDate());
@@ -1261,7 +928,7 @@
                 const nomeMes = NOMES_MESES[mesHoje - 1];
 
                 document.getElementById('aniv-titulo-painel').textContent =
-                    `${dados.titulo || 'Aniversariantes GGP'} • Celebrações & Férias`;
+                    `${dados.titulo || 'Aniversariantes GGP'} • Celebrações da Equipe`;
                 document.getElementById('titulo-mes-aniv').textContent =
                     `Aniversariantes de ${nomeMes}`;
 
@@ -1273,7 +940,7 @@
                 if (hojeLista.length > 0) {
                     bannerHoje.classList.add('ativo');
                     listaHojeEl.innerHTML = hojeLista.map(p =>
-                        `<div class="hoje-chip">🎂 ${p.nome} (${pad2(p.dia)}/${pad2(p.mes)})</div>`
+                        `<div class="hoje-chip">${p.nome} (${pad2(p.dia)}/${pad2(p.mes)})</div>`
                     ).join('');
                 } else {
                     bannerHoje.classList.remove('ativo');
@@ -1290,17 +957,17 @@
                 if (doMes.length === 0) {
                     listaMesEl.innerHTML = `<div class="vazio-msg">Nenhum aniversariante em ${nomeMes}.</div>`;
                 } else {
-                    listaMesEl.innerHTML = doMes.slice(0, 4).map(p => {
+                    listaMesEl.innerHTML = doMes.map(p => {
                         const ehHoje = Number(p.dia) === diaHoje;
                         const jaPassou = Number(p.dia) < diaHoje;
                         const cls = ehHoje ? 'hoje' : (jaPassou ? 'passou' : '');
                         const status = ehHoje
-                            ? '🎂 Hoje'
-                            : (jaPassou ? 'Já comemorado' : 'Ainda este mês');
+                            ? 'Hoje'
+                            : (jaPassou ? 'Já comemorado no mês' : 'Ainda este mês');
                         return `
                             <div class="pessoa-card ${cls}">
                                 <div class="pessoa-info">
-                                    <div class="pessoa-nome">${p.nome}${ehHoje ? '<span class="tag-hoje">🎂 Hoje</span>' : ''}</div>
+                                    <div class="pessoa-nome">${p.nome}${ehHoje ? '<span class="tag-hoje">Hoje</span>' : ''}</div>
                                     <div class="pessoa-sub">${status}</div>
                                 </div>
                                 <div class="data-tag">${pad2(p.dia)}/${pad2(p.mes)}</div>
@@ -1315,51 +982,25 @@
                         dias: diasAteProximoAniversario(Number(p.dia), Number(p.mes), hoje)
                     }))
                     .sort((a, b) => a.dias - b.dias)
-                    .slice(0, 3);
+                    .slice(0, 6);
 
-                const blocoProxEl = document.getElementById('bloco-proximos-aniv');
-                if (proximos.length === 0) {
-                    blocoProxEl.innerHTML = `<div class="vazio-msg">Sem aniversários cadastrados.</div>`;
-                } else {
-                    const primeiro = proximos[0];
-                    const demais = proximos.slice(1);
-                    const ehHoje = primeiro.dias === 0;
-                    const pillTxt = ehHoje
-                        ? '🎂 É hoje!'
-                        : (primeiro.dias === 1 ? '🎂 Amanhã' : `🎂 Faltam ${primeiro.dias} dias`);
-
-                    blocoProxEl.innerHTML = `
-                        <div class="hero-pessoa ouro">
-                            <div class="hero-topo">
-                                <div class="avatar-circle">${iniciaisNome(primeiro.nome)}</div>
-                                <div class="hero-ident">
-                                    <div class="hero-kicker">${ehHoje ? '🎂 Aniversariante do dia' : '🎂 Próximo a celebrar'}</div>
-                                    <div class="hero-nome">${primeiro.nome}</div>
-                                    <div class="hero-meta">${NOMES_MESES[Number(primeiro.mes) - 1]}</div>
-                                </div>
+                document.getElementById('lista-proximos-aniv').innerHTML = proximos.map(p => {
+                    const ehHoje = p.dias === 0;
+                    const tempo = ehHoje
+                        ? '<span class="tag-hoje">É hoje!</span>'
+                        : (p.dias === 1
+                            ? '<span class="tag-breve">Amanhã</span>'
+                            : `<span class="tag-breve">Em ${p.dias} dias</span>`);
+                    return `
+                        <div class="pessoa-card ${ehHoje ? 'hoje' : ''}">
+                            <div class="pessoa-info">
+                                <div class="pessoa-nome">${p.nome}</div>
+                                <div class="pessoa-sub">${NOMES_MESES[Number(p.mes) - 1]} • ${tempo}</div>
                             </div>
-                            <div class="hero-rodape">
-                                <div class="hero-data-grande">${pad2(primeiro.dia)}/${pad2(primeiro.mes)}</div>
-                                <div class="hero-pill">${pillTxt}</div>
-                            </div>
+                            <div class="data-tag">${pad2(p.dia)}/${pad2(p.mes)}</div>
                         </div>
-
-                        ${demais.length > 0 ? `
-                            <div class="sub-lista-label">Na sequência</div>
-                            <div class="sub-cards">
-                                ${demais.map(p => `
-                                    <div class="pessoa-card">
-                                        <div class="pessoa-info">
-                                            <div class="pessoa-nome">${p.nome}</div>
-                                            <div class="pessoa-sub">${NOMES_MESES[Number(p.mes) - 1]} • <span class="tag-breve">${p.dias === 1 ? '🎂 Amanhã' : `Em ${p.dias} dias`}</span></div>
-                                        </div>
-                                        <div class="data-tag">${pad2(p.dia)}/${pad2(p.mes)}</div>
-                                    </div>
-                                `).join('')}
-                            </div>
-                        ` : ''}
                     `;
-                }
+                }).join('');
             } catch (err) {
                 console.warn('Erro ao carregar aniversariantes_ggp.json:', err);
             }
@@ -1382,7 +1023,7 @@
 
                 const emAndamento = comDatas.find(p => inicioHoje >= p.dIni && inicioHoje <= p.dFim);
                 const futuros = comDatas
-                    .filter(p => p.dIni > inicioHoje)
+                    .filter(p => p.dIni >= inicioHoje)
                     .sort((a, b) => a.dIni - b.dIni);
 
                 let escolhido = null;
@@ -1423,88 +1064,9 @@
             });
         }
 
-        function renderizarBlocoFerias(lista, el) {
-            if (!lista || lista.length === 0) {
-                el.innerHTML = `<div class="vazio-msg">Sem próximas férias registradas.</div>`;
-                return;
-            }
-
-            const emFerias = lista.filter(item => item.em_andamento);
-            const proximos = lista.filter(item => !item.em_andamento);
-
-            const destaque = proximos.length > 0 ? proximos[0] : emFerias[0];
-            const secundarios = [
-                ...emFerias.filter(item => item !== destaque),
-                ...proximos.filter(item => item !== destaque)
-            ].slice(0, 2);
-
-            const heroCls = destaque.em_andamento ? 'verde' : 'ouro';
-            const kickerTxt = destaque.em_andamento ? '🏖️ Em férias no momento' : '🏖️ Próximo a sair de férias';
-
-            let pillTxt = 'Agendado';
-            if (destaque.em_andamento) {
-                pillTxt = '🏖️ Em férias';
-            } else if (destaque.diasAteInicio === 0) {
-                pillTxt = '🏖️ Começa hoje';
-            } else if (destaque.diasAteInicio === 1) {
-                pillTxt = 'Amanhã';
-            } else if (destaque.diasAteInicio > 1) {
-                pillTxt = `Em ${destaque.diasAteInicio} dias`;
-            }
-
-            const metaParts = [
-                destaque.gerencia || '',
-                destaque.qtd_dias ? `${destaque.qtd_dias} dias` : ''
-            ].filter(Boolean).join(' • ') || 'Período programado';
-
-            const subLabel = emFerias.length > 0 && !destaque.em_andamento
-                ? 'Em férias / Na sequência'
-                : 'Na sequência';
-
-            el.innerHTML = `
-                <div class="hero-pessoa ${heroCls}">
-                    <div class="hero-topo">
-                        <div class="avatar-circle">${iniciaisNome(destaque.nome)}</div>
-                        <div class="hero-ident">
-                            <div class="hero-kicker">${kickerTxt}</div>
-                            <div class="hero-nome">${destaque.nome}</div>
-                            <div class="hero-meta">${metaParts}</div>
-                        </div>
-                    </div>
-                    <div class="hero-rodape">
-                        <div class="hero-data-grande">${fmtDataCurta(destaque.inicio)} – ${fmtDataCurta(destaque.termino)}</div>
-                        <div class="hero-pill">${pillTxt}</div>
-                    </div>
-                </div>
-
-                ${secundarios.length > 0 ? `
-                    <div class="sub-lista-label">${subLabel}</div>
-                    <div class="sub-cards">
-                        ${secundarios.map(item => {
-                            const subInfo = [
-                                item.gerencia || '',
-                                item.qtd_dias ? `${item.qtd_dias}d` : '',
-                                item.em_andamento
-                                    ? '🏖️ Em férias'
-                                    : (item.diasAteInicio > 0 ? `Em ${item.diasAteInicio} dias` : 'Agendado')
-                            ].filter(Boolean).join(' • ');
-                            return `
-                                <div class="pessoa-card ${item.em_andamento ? 'ferias-ativas' : ''}">
-                                    <div class="pessoa-info">
-                                        <div class="pessoa-nome">${item.nome}${item.em_andamento ? '<span class="tag-ferias">🏖️ Em férias</span>' : ''}</div>
-                                        <div class="pessoa-sub">${subInfo}</div>
-                                    </div>
-                                    <div class="data-tag">${fmtDataCurta(item.inicio)} – ${fmtDataCurta(item.termino)}</div>
-                                </div>
-                            `;
-                        }).join('')}
-                    </div>
-                ` : ''}
-            `;
-        }
-
         async function carregarProximasFerias() {
-            const el = document.getElementById('bloco-proximas-ferias');
+            const el = document.getElementById('lista-proximas-ferias');
+            const badge = document.getElementById('badge-proximas-ferias');
             const agora = new Date();
             const inicioHoje = new Date(agora.getFullYear(), agora.getMonth(), agora.getDate());
 
@@ -1514,7 +1076,42 @@
                     const dados = await resp.json();
                     if (Array.isArray(dados.colaboradores)) {
                         const lista = extrairProximasFeriasDeColaboradores(dados.colaboradores, inicioHoje);
-                        renderizarBlocoFerias(lista, el);
+                        badge.textContent = `${lista.length}`;
+
+                        if (lista.length === 0) {
+                            el.innerHTML = `<div class="vazio-msg">Sem próximas férias registradas.</div>`;
+                            return;
+                        }
+
+                        el.innerHTML = lista.slice(0, 6).map((item, idx) => {
+                            const ehPrimeiroDestaque = idx === 0;
+                            const cardCls = item.em_andamento
+                                ? 'ativa'
+                                : (ehPrimeiroDestaque ? 'destaque-proximo' : '');
+
+                            const diasTxt = item.qtd_dias ? `${item.qtd_dias}d` : '';
+                            const gerTxt = item.gerencia ? `${item.gerencia}` : '';
+                            const metaParts = [gerTxt, diasTxt].filter(Boolean).join(' • ');
+
+                            let statusBadge = '';
+                            if (item.em_andamento) {
+                                statusBadge = '<span class="tag-breve">Em férias</span>';
+                            } else if (ehPrimeiroDestaque) {
+                                statusBadge = '<span class="tag-hoje">Próximo</span>';
+                            } else if (item.diasAteInicio > 0) {
+                                statusBadge = `<span class="tag-breve">Em ${item.diasAteInicio}d</span>`;
+                            }
+
+                            return `
+                                <div class="pessoa-card ${cardCls}">
+                                    <div class="pessoa-info">
+                                        <div class="pessoa-nome">${item.nome}${statusBadge}</div>
+                                        <div class="pessoa-sub">${metaParts || 'Período programado'}</div>
+                                    </div>
+                                    <div class="data-tag">${fmtDataCurta(item.inicio)} – ${fmtDataCurta(item.termino)}</div>
+                                </div>
+                            `;
+                        }).join('');
                         return;
                     }
                 }
@@ -1527,33 +1124,39 @@
                 if (!respMes.ok) throw new Error(`HTTP ${respMes.status}`);
                 const dadosMes = await respMes.json();
                 const proxLista = Array.isArray(dadosMes.proximas_ferias) ? dadosMes.proximas_ferias : [];
-                const normalizada = proxLista.map(item => {
-                    const dIni = parseDataLocal(item.proxima_inicio);
-                    const dFim = parseDataLocal(item.proxima_termino);
-                    const emAndamento = Boolean(item.em_andamento) || (dIni && dFim && inicioHoje >= dIni && inicioHoje <= dFim);
-                    const diasAteInicio = dIni ? Math.round((dIni - inicioHoje) / 86400000) : 0;
-                    return {
-                        nome: item.nome,
-                        gerencia: item.gerencia || '',
-                        inicio: item.proxima_inicio,
-                        termino: item.proxima_termino,
-                        qtd_dias: item.qtd_dias,
-                        em_andamento: emAndamento,
-                        diasAteInicio
-                    };
-                });
-                renderizarBlocoFerias(normalizada, el);
+                badge.textContent = `${proxLista.length}`;
+
+                if (proxLista.length === 0) {
+                    el.innerHTML = `<div class="vazio-msg">Sem próximas férias registradas.</div>`;
+                    return;
+                }
+
+                el.innerHTML = proxLista.slice(0, 6).map((item, idx) => {
+                    const cardCls = item.em_andamento ? 'ativa' : (idx === 0 ? 'destaque-proximo' : '');
+                    const diasTxt = item.qtd_dias ? `${item.qtd_dias}d • ` : '';
+                    const gerTxt = item.gerencia ? `${item.gerencia} • ` : '';
+                    return `
+                        <div class="pessoa-card ${cardCls}">
+                            <div class="pessoa-info">
+                                <div class="pessoa-nome">${item.nome}${idx === 0 && !item.em_andamento ? '<span class="tag-hoje">Próximo</span>' : ''}</div>
+                                <div class="pessoa-sub">${gerTxt}${diasTxt}${item.em_andamento ? 'Em férias' : 'Agendado'}</div>
+                            </div>
+                            <div class="data-tag">${fmtDataCurta(item.proxima_inicio)} – ${fmtDataCurta(item.proxima_termino)}</div>
+                        </div>
+                    `;
+                }).join('');
             } catch (err2) {
                 console.warn('Erro ao carregar ferias_mes.json:', err2);
             }
         }
 
+        /* ── 2. COMPULSÓRIO PGEN (OPÇÃO 1) ───────────────────────────────── */
         function renderizarGraficoLinha(serie) {
             const wrap = document.getElementById('grafico-linha-pct');
             if (!Array.isArray(serie) || serie.length === 0) return;
 
-            const w = 780, h = 230;
-            const padL = 48, padR = 24, padT = 26, padB = 36;
+            const w = 740, h = 215;
+            const padL = 42, padR = 20, padT = 24, padB = 32;
             const plotW = w - padL - padR;
             const plotH = h - padT - padB;
 
@@ -1579,20 +1182,75 @@
                 <svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Gráfico de linha do percentual PGEN por ano">
                     <defs>
                         <linearGradient id="areaPgenGrad" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0%" stop-color="#3b82ff" stop-opacity="0.35"/>
-                            <stop offset="100%" stop-color="#3b82ff" stop-opacity="0.02"/>
+                            <stop offset="0%" stop-color="#0e65e5" stop-opacity="0.38"/>
+                            <stop offset="100%" stop-color="#0e65e5" stop-opacity="0.02"/>
                         </linearGradient>
                     </defs>
-                    <line x1="${padL}" y1="${padT + plotH}" x2="${w - padR}" y2="${padT + plotH}" stroke="#263659" stroke-width="1.5"/>
+                    <line x1="${padL}" y1="${padT + plotH}" x2="${w - padR}" y2="${padT + plotH}" stroke="#2a2e39" stroke-width="1.5"/>
                     <polygon points="${areaPts}" fill="url(#areaPgenGrad)"/>
-                    <polyline fill="none" stroke="#3b82ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" points="${polylinePts}"/>
+                    <polyline fill="none" stroke="#0e65e5" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" points="${polylinePts}"/>
                     ${pontos.map(p => `
-                        <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="6" fill="#22c55e" stroke="#090e1a" stroke-width="2"/>
-                        <text x="${p.x.toFixed(1)}" y="${(p.y - 12).toFixed(1)}" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="800">${fmtPt(p.pct, 1)}%</text>
-                        <text x="${p.x.toFixed(1)}" y="${(padT + plotH + 24).toFixed(1)}" text-anchor="middle" fill="#b3c0d9" font-size="14" font-weight="700">${p.ano}</text>
+                        <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="5.5" fill="#22c55e" stroke="#131722" stroke-width="2"/>
+                        <text x="${p.x.toFixed(1)}" y="${(p.y - 10).toFixed(1)}" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="700">${fmtPt(p.pct, 1)}%</text>
+                        <text x="${p.x.toFixed(1)}" y="${(padT + plotH + 20).toFixed(1)}" text-anchor="middle" fill="#b2b5be" font-size="12" font-weight="700">${p.ano}</text>
                     `).join('')}
                 </svg>
             `;
+        }
+
+        function atualizarOpcao1Compulsorio(d) {
+            const serie = Array.isArray(d.serie_anual) ? d.serie_anual : [];
+            const r = d.resumo_peso || {};
+            const pillEl = document.getElementById('pgen-pill-var');
+            const pgenVarEl = document.getElementById('pgen-var-reais');
+            const pgenDetEl = document.getElementById('pgen-var-detalhe');
+            const naoPgenVarEl = document.getElementById('naopgen-var-reais');
+            const naoPgenDetEl = document.getElementById('naopgen-var-detalhe');
+
+            if (serie.length >= 2) {
+                const ult = serie[serie.length - 1];
+                const ant = serie[serie.length - 2];
+
+                const pgenUlt = Number(ult.pgen_mi) || 0;
+                const pgenAnt = Number(ant.pgen_mi) || 0;
+                const diffPgen = pgenUlt - pgenAnt;
+                const pctPgenVar = pgenAnt ? ((pgenUlt / pgenAnt - 1) * 100) : 0;
+                const sinalPgen = pctPgenVar >= 0 ? '+' : '';
+
+                if (pillEl) {
+                    pillEl.textContent = `${sinalPgen}${fmtPt(pctPgenVar, 1)}% em R$ vs. ${ant.ano}`;
+                }
+                if (pgenVarEl) {
+                    pgenVarEl.textContent = `${sinalPgen}${fmtPt(pctPgenVar, 1)}% (${diffPgen >= 0 ? '+' : ''}R$ ${fmtPt(diffPgen, 1)} mi)`;
+                }
+                if (pgenDetEl) {
+                    pgenDetEl.textContent = `R$ ${fmtPt(pgenAnt, 1)} mi (${ant.ano}) → R$ ${fmtPt(pgenUlt, 1)} mi (${ult.ano})`;
+                }
+
+                const naoUlt = Number(ult.nao_pgen_mi) || 0;
+                const naoAnt = Number(ant.nao_pgen_mi) || 0;
+                const diffNao = naoUlt - naoAnt;
+                const pctNaoVar = naoAnt ? ((naoUlt / naoAnt - 1) * 100) : 0;
+                const sinalNao = pctNaoVar >= 0 ? '+' : '';
+
+                if (naoPgenVarEl) {
+                    naoPgenVarEl.textContent = `${sinalNao}${fmtPt(pctNaoVar, 1)}% (${diffNao >= 0 ? '+' : ''}R$ ${fmtPt(diffNao, 1)} mi)`;
+                }
+                if (naoPgenDetEl) {
+                    naoPgenDetEl.textContent = `Ritmo maior elevou o total e reduziu o peso % do PGEN`;
+                }
+            }
+
+            const senaiPct = Number(r.senai_pct ?? 40);
+            const sesiPct  = Number(r.sesi_pct ?? 60);
+            document.getElementById('pgen-leg-senai').textContent =
+                `Firjan SENAI • ${r.senai_pgen_texto || '—'} (${fmtPt(senaiPct, 1)}%)`;
+            document.getElementById('pgen-leg-sesi').textContent =
+                `Firjan SESI • ${r.sesi_pgen_texto || '—'} (${fmtPt(sesiPct, 1)}%)`;
+            document.getElementById('barra-pgen-senai').style.width = `${senaiPct}%`;
+            document.getElementById('barra-pgen-sesi').style.width  = `${sesiPct}%`;
+            document.getElementById('pgen-qtd-cnaes-txt').textContent =
+                `${r.cnaes_pgen_qtd || 33} CNAEs`;
         }
 
         async function carregarCompulsorio() {
@@ -1614,44 +1272,13 @@
 
                 const serie = Array.isArray(d.serie_anual) ? d.serie_anual : [];
                 renderizarGraficoLinha(serie);
-
-                const pillEl = document.getElementById('pgen-pill-var');
-                if (serie.length >= 2) {
-                    const ult = serie[serie.length - 1];
-                    const ant = serie[serie.length - 2];
-                    const varPct = ant.pgen_mi ? ((ult.pgen_mi / ant.pgen_mi - 1) * 100) : 0;
-                    const sinal = varPct >= 0 ? '+' : '';
-                    pillEl.textContent = `${sinal}${fmtPt(varPct, 1)}% vs. ${ant.ano}`;
-                }
-
-                const top3 = Array.isArray(d.top_cnaes) ? d.top_cnaes.slice(0, 3) : [];
-                document.getElementById('pgen-top3-lista').innerHTML = top3.map(c => `
-                    <div class="cnae-item">
-                        <div class="cnae-topo">
-                            <span class="cnae-nome" title="${c.nome}">${c.nome}</span>
-                            <span class="cnae-val">${c.valor_texto}</span>
-                        </div>
-                        <div class="barra-bg">
-                            <div class="barra-fill" style="width:${c.pct || 0}%;"></div>
-                        </div>
-                    </div>
-                `).join('');
-
-                const senaiPct = Number(r.senai_pct ?? 39.9);
-                const sesiPct  = Number(r.sesi_pct ?? 60.1);
-                document.getElementById('pgen-pct-senai').textContent = `${fmtPt(senaiPct, 1)}%`;
-                document.getElementById('pgen-pct-sesi').textContent  = `${fmtPt(sesiPct, 1)}%`;
-                document.getElementById('pgen-val-senai').textContent = r.senai_pgen_texto || '—';
-                document.getElementById('pgen-val-sesi').textContent  = r.sesi_pgen_texto || '—';
-                document.getElementById('barra-pgen-senai').style.width = `${senaiPct}%`;
-                document.getElementById('barra-pgen-sesi').style.width  = `${sesiPct}%`;
-                document.getElementById('pgen-qtd-cnaes-txt').textContent =
-                    `${r.cnaes_pgen_qtd || 33} CNAEs`;
+                atualizarOpcao1Compulsorio(d);
             } catch (err) {
                 console.warn('Erro ao carregar compulsorio_pgen.json:', err);
             }
         }
 
+        /* ── 3. RESULTADOS RDO (CARTÕES LIMPOS SEM BARRAS FALSAS) ─────────── */
         async function carregarRdo() {
             try {
                 const resp = await fetch(`${ARQUIVO_RDO}?_=${Date.now()}`, { cache: 'no-store' });
@@ -1671,14 +1298,14 @@
                     kpisTopo = d.kpis_destaque.slice(0, 3);
                     blocos = Array.isArray(d.blocos) ? d.blocos.slice(0, 2) : [];
                 } else if (Array.isArray(d.kpis) && d.kpis.length > 0) {
-                    const mapa = Object.fromEntries(d.kpis.map(k => [String(k.label || '').toLowerCase(), k]));
+                    const mapa = Object.fromEntries(d.kpis.map(k => [String(k.label || '').toLowerCase().trim(), k]));
                     const opp = mapa['oportunidades'] || d.kpis[1] || d.kpis[0];
                     const emp = mapa['empresas presentes'] || d.kpis[2] || d.kpis[1];
                     const nota = mapa['nota do programa'] || d.kpis[d.kpis.length - 1];
 
                     kpisTopo = [
-                        { label: 'Oportunidades Mapeadas', valor: opp?.valor ?? '—', detalhe: 'Em 30 edições realizadas', cor: 'azul' },
-                        { label: 'Empresas Presentes', valor: emp?.valor ?? '—', detalhe: '370 extratos personalizados entregues', cor: 'verde' },
+                        { label: 'Oportunidades Mapeadas', valor: opp?.valor ?? '—', detalhe: 'Em edições realizadas', cor: 'azul' },
+                        { label: 'Empresas Presentes', valor: emp?.valor ?? '—', detalhe: 'Participação ativa na rede', cor: 'verde' },
                         { label: 'Nota do Programa', valor: typeof nota?.valor === 'number' ? fmtPt(nota.valor, 1) : (nota?.valor ?? '—'), detalhe: 'Avaliação dos participantes (escala 0–10)', cor: 'ambar' }
                     ];
 
@@ -1713,60 +1340,28 @@
                     `;
                 }).join('');
 
-                document.getElementById('rdo-blocos-base').innerHTML = blocos.map((b, idxBloco) => {
-                    const itens = Array.isArray(b.itens) ? b.itens : [];
-                    return `
-                        <div class="box-card">
-                            <div class="box-titulo"><span>${b.titulo}</span></div>
-                            <div class="rdo-cards-grid">
-                                ${itens.map(it => {
-                                    const vFmt = typeof it.valor === 'number' ? fmtInt(it.valor) : (it.valor ?? '—');
-                                    const cardCls = idxBloco === 1 ? 'destaque-verde' : '';
-                                    return `
-                                        <div class="rdo-stat-card ${cardCls}">
-                                            <div class="rdo-stat-val">${vFmt}</div>
-                                            <div class="rdo-stat-nome">${it.nome}</div>
-                                        </div>
-                                    `;
-                                }).join('')}
-                            </div>
+                document.getElementById('rdo-blocos-base').innerHTML = blocos.map(b => `
+                    <div class="box-card">
+                        <div class="box-titulo">${b.titulo}</div>
+                        <div class="rdo-cards-grid">
+                            ${(b.itens || []).map(it => {
+                                const vFmt = typeof it.valor === 'number' ? fmtInt(it.valor) : (it.valor ?? '—');
+                                return `
+                                    <div class="rdo-metrica-card">
+                                        <div class="rdo-metrica-val">${vFmt}</div>
+                                        <div class="rdo-metrica-nome">${it.nome}</div>
+                                    </div>
+                                `;
+                            }).join('')}
                         </div>
-                    `;
-                }).join('');
+                    </div>
+                `).join('');
             } catch (err) {
                 console.warn('Erro ao carregar resultados_rdo.json:', err);
             }
         }
 
-        function injetarSingleQuote(containerId, symbol) {
-            const el = document.getElementById(containerId);
-            if (!el || el.dataset.loaded) return;
-            el.dataset.loaded = '1';
-
-            const script = document.createElement('script');
-            script.type = 'text/javascript';
-            script.src = 'https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js';
-            script.async = true;
-            script.text = JSON.stringify({
-                symbol: symbol,
-                width: '100%',
-                height: '100%',
-                isTransparent: true,
-                colorTheme: 'dark',
-                locale: 'pt'
-            });
-            el.appendChild(script);
-        }
-
-        function carregarWidgetsMercado() {
-            injetarSingleQuote('tv-kpi-brent', 'BLACKBULL:BRENT');
-            injetarSingleQuote('tv-kpi-wti', 'BLACKBULL:WTI');
-            injetarSingleQuote('tv-kpi-henryhub', 'VANTAGE:NG');
-            injetarSingleQuote('tv-kpi-xle', 'AMEX:XLE');
-            injetarSingleQuote('tv-kpi-ep', 'BIEO39');
-            injetarSingleQuote('tv-kpi-etfbr', 'BMFBOVESPA:BBOV11');
-        }
-
+        /* ── NOTÍCIAS ÓLEO & GÁS ─────────────────────────────────────────── */
         const FEEDS_RSS = [
             'https://br.investing.com/rss/commodities_11.rss',
             'https://br.investing.com/rss/news_11.rss'
@@ -1827,11 +1422,11 @@
 
             requestAnimationFrame(() => {
                 const larguraTotal = ticker.scrollWidth + window.innerWidth;
-                const duracaoSeg   = Math.max(45, Math.round(larguraTotal / 90));
-                ticker.style.animationDuration = `${duracaoSeg}s`;
+                ticker.style.animationDuration = `${Math.max(45, Math.round(larguraTotal / 90))}s`;
             });
         }
 
+        /* ── INICIALIZAÇÃO ───────────────────────────────────────────────── */
         function atualizarTodosDados() {
             carregarAniversariantes();
             carregarProximasFerias();
@@ -1844,7 +1439,6 @@
             setInterval(atualizarData, 3600000);
 
             atualizarTodosDados();
-            carregarWidgetsMercado();
             setInterval(atualizarTodosDados, 900000);
 
             if (slides.length > 1) {
@@ -1855,9 +1449,8 @@
             carregarNoticiasDinamicas();
             setInterval(carregarNoticiasDinamicas, 1800000);
 
-            setInterval(() => {
-                window.location.reload();
-            }, INTERVALO_AUTO_REFRESH_PAGINA_MS);
+            // Auto-refresh completo da página a cada 1 hora
+            setInterval(() => window.location.reload(), 3600000);
         });
     </script>
 </body>
