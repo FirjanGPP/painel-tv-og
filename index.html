@@ -6,9 +6,12 @@
     <title>Painel de Gestão à Vista PGEN — Firjan</title>
     <style>
         :root {
-            --firjan-azul: #0033A0;
+            --firjan-azul: #003bd1;
+            --firjan-azul-ii: #0e65e5;
             --firjan-azul-destaque: #3b82ff;
             --firjan-azul-claro: #8bb2ff;
+            --senai-azul: #83c7e5;
+            --sesi-laranja: #ec8112;
             --bg-fundo: #090e1a;
             --bg-superficie: #10182b;
             --bg-cartao: #152038;
@@ -50,7 +53,7 @@
         .top-left { display: flex; align-items: center; gap: 18px; }
         .ondas-firjan {
             width: 52px; height: 42px; flex-shrink: 0;
-            color: #1e3a8a;
+            color: var(--firjan-azul-ii);
         }
         .divisor-header { width: 1.5px; height: 34px; background-color: var(--borda-sutil); }
         .top-title {
@@ -70,7 +73,7 @@
         #painel-container {
             flex: 1 1 0; min-height: 0;
             position: relative; width: 100%;
-            background: radial-gradient(circle at top right, rgba(0, 51, 160, 0.22) 0%, var(--bg-fundo) 65%);
+            background: radial-gradient(circle at top right, rgba(0, 59, 209, 0.22) 0%, var(--bg-fundo) 65%);
             overflow: hidden;
         }
 
@@ -122,7 +125,7 @@
         }
         .kpi-card.verde { border-left: 6px solid var(--verde); }
         .kpi-card.azul  { border-left: 6px solid var(--firjan-azul-destaque); }
-        .kpi-card.ciano { border-left: 6px solid #38bdf8; }
+        .kpi-card.ciano { border-left: 6px solid var(--senai-azul); }
         .kpi-card.ambar { border-left: 6px solid var(--ouro); }
 
         .kpi-label {
@@ -157,7 +160,7 @@
         /* ── PAINEL 1: ANIVERSARIANTES GGP + PRÓXIMAS FÉRIAS ─────────────── */
         .banner-hoje {
             display: none; flex-shrink: 0;
-            background: linear-gradient(120deg, rgba(0, 51, 160, 0.85), rgba(30, 58, 138, 0.6));
+            background: linear-gradient(120deg, rgba(0, 59, 209, 0.85), rgba(14, 101, 229, 0.6));
             border: 2px solid var(--ouro);
             border-radius: 10px; padding: 9px 18px;
         }
@@ -197,7 +200,7 @@
         }
         .hero-pessoa {
             flex: 1 1 0; min-height: 0;
-            background: linear-gradient(145deg, rgba(0, 51, 160, 0.34) 0%, var(--bg-cartao) 100%);
+            background: linear-gradient(145deg, rgba(0, 59, 209, 0.34) 0%, var(--bg-cartao) 100%);
             border: 1.5px solid var(--firjan-azul-destaque);
             border-left: 7px solid var(--firjan-azul-destaque);
             border-radius: 12px; padding: 14px 18px;
@@ -340,7 +343,55 @@
             background: linear-gradient(90deg, var(--firjan-azul), var(--firjan-azul-destaque));
         }
 
-        /* ── PAINEL 3: RESULTADOS RDO (SIMÉTRICO, GRANDES NÚMEROS, SEM GRÁFICOS) ── */
+        /* Indicador explícito SENAI (Azul #83c7e5) vs. SESI (Laranja #ec8112) */
+        .inst-split-box {
+            display: flex; flex-direction: column; gap: 9px;
+            padding-top: 10px; border-top: 1px solid var(--borda-sutil);
+        }
+        .inst-cards-row {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+        }
+        .inst-badge-card {
+            background: var(--bg-cartao);
+            border: 1px solid var(--borda-sutil);
+            border-radius: 8px;
+            padding: 8px 12px;
+            display: flex; flex-direction: column; gap: 2px;
+        }
+        .inst-badge-card.senai { border-top: 3px solid var(--senai-azul); }
+        .inst-badge-card.sesi  { border-top: 3px solid var(--sesi-laranja); }
+        .inst-nome-pct {
+            display: flex; justify-content: space-between; align-items: baseline;
+            gap: 6px;
+        }
+        .inst-nome {
+            font-size: 12.5px; font-weight: 800; text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+        .inst-badge-card.senai .inst-nome { color: var(--senai-azul); }
+        .inst-badge-card.sesi  .inst-nome { color: var(--sesi-laranja); }
+        .inst-pct-num {
+            font-size: 18px; font-weight: 900; color: #ffffff;
+            font-variant-numeric: tabular-nums;
+        }
+        .inst-valor-sub {
+            font-size: 12.5px; font-weight: 700; color: var(--texto-secundario);
+            font-variant-numeric: tabular-nums;
+        }
+        .barra-inst-dupla {
+            height: 18px; width: 100%; border-radius: 999px; overflow: hidden;
+            display: flex; background: #090e1a; border: 1px solid var(--borda-sutil);
+        }
+        .barra-inst-senai {
+            height: 100%; background-color: var(--senai-azul);
+            transition: width 0.4s ease;
+        }
+        .barra-inst-sesi {
+            height: 100%; background-color: var(--sesi-laranja);
+            transition: width 0.4s ease;
+        }
+
+        /* ── PAINEL 3: RESULTADOS RDO ────────────────────────────────────── */
         .rdo-bottom-grid {
             flex: 1 1 0; min-height: 0;
             display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
@@ -353,7 +404,7 @@
             align-items: stretch;
         }
         .rdo-stat-card {
-            background: linear-gradient(155deg, rgba(0, 51, 160, 0.22) 0%, var(--bg-cartao) 100%);
+            background: linear-gradient(155deg, rgba(0, 59, 209, 0.22) 0%, var(--bg-cartao) 100%);
             border: 1.5px solid var(--borda-sutil);
             border-top: 4px solid var(--firjan-azul-destaque);
             border-radius: 12px;
@@ -406,11 +457,11 @@
             overflow: hidden;
         }
         .kpi-ticker-card.brent { border-left-color: var(--verde); }
-        .kpi-ticker-card.wti   { border-left-color: #38bdf8; }
+        .kpi-ticker-card.wti   { border-left-color: var(--senai-azul); }
         .kpi-ticker-card.gas   { border-left-color: var(--ouro); }
-        .kpi-ticker-card.petr  { border-left-color: var(--verde); }
-        .kpi-ticker-card.brav  { border-left-color: var(--firjan-azul-destaque); }
-        .kpi-ticker-card.ibov  { border-left-color: #c084fc; }
+        .kpi-ticker-card.xle   { border-left-color: var(--sesi-laranja); }
+        .kpi-ticker-card.ep    { border-left-color: var(--firjan-azul-destaque); }
+        .kpi-ticker-card.etfbr { border-left-color: #c084fc; }
 
         .kpi-ticker-topo {
             display: flex;
@@ -597,18 +648,33 @@
                             <div id="pgen-top3-lista" style="display:flex; flex-direction:column; gap:8px;"></div>
                         </div>
 
-                        <div style="display:flex; flex-direction:column; gap:7px; padding-top:8px; border-top:1px solid var(--borda-sutil);">
-                            <div style="display:flex; justify-content:space-between; font-size:13.5px; font-weight:700;">
-                                <span style="color:var(--firjan-azul-claro);" id="pgen-leg-senai">SENAI • —</span>
-                                <span style="color:#4ade80;" id="pgen-leg-sesi">SESI • —</span>
+                        <div class="inst-split-box">
+                            <div style="display:flex; justify-content:space-between; align-items:center; font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:0.5px; color:var(--texto-secundario);">
+                                <span>Participação % no PGEN</span>
+                                <span id="pgen-qtd-cnaes-txt" style="color:#ffffff;">— CNAEs</span>
                             </div>
-                            <div style="height:13px; width:100%; border-radius:999px; overflow:hidden; display:flex; background:#090e1a; border:1px solid var(--borda-sutil);">
-                                <div id="barra-pgen-senai" style="width:40%; height:100%; background:linear-gradient(90deg,#0033A0,#3b82ff);"></div>
-                                <div id="barra-pgen-sesi" style="width:60%; height:100%; background:linear-gradient(90deg,#16a34a,#22c55e);"></div>
+
+                            <div class="inst-cards-row">
+                                <div class="inst-badge-card senai">
+                                    <div class="inst-nome-pct">
+                                        <span class="inst-nome">SENAI</span>
+                                        <span class="inst-pct-num" id="pgen-pct-senai">—%</span>
+                                    </div>
+                                    <div class="inst-valor-sub" id="pgen-val-senai">—</div>
+                                </div>
+
+                                <div class="inst-badge-card sesi">
+                                    <div class="inst-nome-pct">
+                                        <span class="inst-nome">SESI</span>
+                                        <span class="inst-pct-num" id="pgen-pct-sesi">—%</span>
+                                    </div>
+                                    <div class="inst-valor-sub" id="pgen-val-sesi">—</div>
+                                </div>
                             </div>
-                            <div style="font-size:13px; color:var(--texto-secundario); display:flex; justify-content:space-between;">
-                                <span>Escopo mapeado</span>
-                                <strong style="color:#ffffff;" id="pgen-qtd-cnaes-txt">— CNAEs</strong>
+
+                            <div class="barra-inst-dupla" role="img" aria-label="Comparativo percentual SENAI em azul e SESI em laranja">
+                                <div class="barra-inst-senai" id="barra-pgen-senai" style="width:40%;"></div>
+                                <div class="barra-inst-sesi" id="barra-pgen-sesi" style="width:60%;"></div>
                             </div>
                         </div>
                     </div>
@@ -616,7 +682,7 @@
             </div>
         </section>
 
-        <!-- SLIDE 3: RESULTADOS RDO (KPIS NO TOPO + 2 BLOCOS SIMÉTRICOS SEM GRÁFICOS) -->
+        <!-- SLIDE 3: RESULTADOS RDO -->
         <section class="slide-item frame-oculto" id="slide-rdo">
             <div class="slide-header">
                 <h2 id="rdo-titulo">Resultados RdO • Rede de Oportunidades Óleo, Gás e Naval</h2>
@@ -628,10 +694,10 @@
             <div class="rdo-bottom-grid" id="rdo-blocos-base"></div>
         </section>
 
-        <!-- SLIDE 4: MERCADO TRADINGVIEW (6 CARTÕES KPI — O&G, GÁS, ENERGIAS & NAVAL) -->
+        <!-- SLIDE 4: MERCADO TRADINGVIEW (6 CARTÕES KPI — O&G, GÁS & FUNDOS DE ÍNDICE) -->
         <section class="slide-item frame-oculto" id="slide-mercado">
             <div class="slide-header">
-                <h2>Indicadores de Mercado • Petróleo, Gás, Energias &amp; Naval</h2>
+                <h2>Indicadores de Mercado • Petróleo, Gás &amp; Fundos de Índice</h2>
                 <span>Cotações ao Vivo via TradingView</span>
             </div>
 
@@ -666,33 +732,33 @@
                     </div>
                 </div>
 
-                <div class="kpi-ticker-card petr">
+                <div class="kpi-ticker-card xle">
                     <div class="kpi-ticker-topo">
-                        <span class="kpi-ticker-titulo">Petrobras PN</span>
-                        <span class="kpi-ticker-tag">PETR4 • B3</span>
+                        <span class="kpi-ticker-titulo">Energy Select ETF</span>
+                        <span class="kpi-ticker-tag">XLE • ETF Energia</span>
                     </div>
                     <div class="tv-kpi-widget-wrap">
-                        <div class="tv-kpi-widget-inner" id="tv-kpi-petr4"></div>
+                        <div class="tv-kpi-widget-inner" id="tv-kpi-xle"></div>
                     </div>
                 </div>
 
-                <div class="kpi-ticker-card brav">
+                <div class="kpi-ticker-card ep">
                     <div class="kpi-ticker-topo">
-                        <span class="kpi-ticker-titulo">Brava Energia</span>
-                        <span class="kpi-ticker-tag">BRAV3 • B3</span>
+                        <span class="kpi-ticker-titulo">US Oil &amp; Gas E&amp;P</span>
+                        <span class="kpi-ticker-tag">BIEO39 • ETF E&amp;P</span>
                     </div>
                     <div class="tv-kpi-widget-wrap">
-                        <div class="tv-kpi-widget-inner" id="tv-kpi-brav3"></div>
+                        <div class="tv-kpi-widget-inner" id="tv-kpi-ep"></div>
                     </div>
                 </div>
 
-                <div class="kpi-ticker-card ibov">
+                <div class="kpi-ticker-card etfbr">
                     <div class="kpi-ticker-topo">
-                        <span class="kpi-ticker-titulo">Ibovespa</span>
-                        <span class="kpi-ticker-tag">IBOV • Bolsa BR</span>
+                        <span class="kpi-ticker-titulo">BB ETF Ibovespa</span>
+                        <span class="kpi-ticker-tag">BBOV11 • ETF Bolsa BR</span>
                     </div>
                     <div class="tv-kpi-widget-wrap">
-                        <div class="tv-kpi-widget-inner" id="tv-kpi-ibov"></div>
+                        <div class="tv-kpi-widget-inner" id="tv-kpi-etfbr"></div>
                     </div>
                 </div>
             </div>
@@ -710,7 +776,7 @@
     <div id="ticker-footer">
         <script type="module" src="https://widgets.tradingview-widget.com/w/en/tv-ticker-tape.js"></script>
         <tv-ticker-tape
-            symbols="BLACKBULL:BRENT,BLACKBULL:WTI,VANTAGE:NG,NYSE:XOM,NYSE:CVX,NYSE:SHEL,NYSE:NEE,NYSE:FLNG,NYSE:ZIM,BMFBOVESPA:PETR4,BMFBOVESPA:PETR3,BMFBOVESPA:BRAV3,BMFBOVESPA:RECV3,BMFBOVESPA:UGPA3,BMFBOVESPA:VBBR3,BMFBOVESPA:CSAN3,BMFBOVESPA:OPCT3,BMFBOVESPA:WEGE3,BMFBOVESPA:AXIA3,BMFBOVESPA:EGIE3,BMFBOVESPA:EQTL3,BMFBOVESPA:CPLE3,BMFBOVESPA:AURE3,BMFBOVESPA:CPFE3"
+            symbols="BLACKBULL:BRENT,BLACKBULL:WTI,VANTAGE:NG,AMEX:XLE,BMFBOVESPA:BBOV11,BMFBOVESPA:PETR4,BMFBOVESPA:BRAV3"
             theme="dark"
             line-chart-type="Line">
         </tv-ticker-tape>
@@ -723,6 +789,7 @@
         const ARQUIVO_COMP = './compulsorio_pgen.json';
         const ARQUIVO_RDO  = './resultados_rdo.json';
         const TEMPO_TROCA_MS = 20000; // 20 segundos por painel
+        const INTERVALO_AUTO_REFRESH_PAGINA_MS = 3600000; // 1 hora (auto-refresh completo)
 
         const NOMES_MESES = [
             'Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho',
@@ -1193,12 +1260,12 @@
                     </div>
                 `).join('');
 
-                const senaiPct = Number(r.senai_pct ?? 40);
-                const sesiPct  = Number(r.sesi_pct ?? 60);
-                document.getElementById('pgen-leg-senai').textContent =
-                    `SENAI • ${r.senai_pgen_texto || '—'} (${fmtPt(senaiPct, 1)}%)`;
-                document.getElementById('pgen-leg-sesi').textContent =
-                    `SESI • ${r.sesi_pgen_texto || '—'} (${fmtPt(sesiPct, 1)}%)`;
+                const senaiPct = Number(r.senai_pct ?? 39.9);
+                const sesiPct  = Number(r.sesi_pct ?? 60.1);
+                document.getElementById('pgen-pct-senai').textContent = `${fmtPt(senaiPct, 1)}%`;
+                document.getElementById('pgen-pct-sesi').textContent  = `${fmtPt(sesiPct, 1)}%`;
+                document.getElementById('pgen-val-senai').textContent = r.senai_pgen_texto || '—';
+                document.getElementById('pgen-val-sesi').textContent  = r.sesi_pgen_texto || '—';
                 document.getElementById('barra-pgen-senai').style.width = `${senaiPct}%`;
                 document.getElementById('barra-pgen-sesi').style.width  = `${sesiPct}%`;
                 document.getElementById('pgen-qtd-cnaes-txt').textContent =
@@ -1208,7 +1275,7 @@
             }
         }
 
-        /* ── 3. RESULTADOS RDO (KPIS NO TOPO + 2 BLOCOS SIMÉTRICOS SEM GRÁFICOS) ── */
+        /* ── 3. RESULTADOS RDO ───────────────────────────────────────────── */
         async function carregarRdo() {
             try {
                 const resp = await fetch(`${ARQUIVO_RDO}?_=${Date.now()}`, { cache: 'no-store' });
@@ -1320,9 +1387,9 @@
             injetarSingleQuote('tv-kpi-brent', 'BLACKBULL:BRENT');
             injetarSingleQuote('tv-kpi-wti', 'BLACKBULL:WTI');
             injetarSingleQuote('tv-kpi-henryhub', 'VANTAGE:NG');
-            injetarSingleQuote('tv-kpi-petr4', 'BMFBOVESPA:PETR4');
-            injetarSingleQuote('tv-kpi-brav3', 'BMFBOVESPA:BRAV3');
-            injetarSingleQuote('tv-kpi-ibov', 'BMFBOVESPA:IBOV');
+            injetarSingleQuote('tv-kpi-xle', 'AMEX:XLE');
+            injetarSingleQuote('tv-kpi-ep', 'BIEO39');
+            injetarSingleQuote('tv-kpi-etfbr', 'BMFBOVESPA:BBOV11');
         }
 
         /* ── NOTÍCIAS ────────────────────────────────────────────────────── */
@@ -1414,6 +1481,11 @@
 
             carregarNoticiasDinamicas();
             setInterval(carregarNoticiasDinamicas, 1800000);
+
+            // Auto-refresh completo da página a cada 1 hora
+            setInterval(() => {
+                window.location.reload();
+            }, INTERVALO_AUTO_REFRESH_PAGINA_MS);
         });
     </script>
 </body>
