@@ -627,7 +627,7 @@
             color: #4ade80;
         }
 
-        /* ── SLIDE 4: MERCADO (4 EM CIMA + 2 EM BAIXO) ──────────────────── */
+        /* ── SLIDE 4: MERCADO (4 EM CIMA + 2 EM BAIXO, NÚMEROS AMPLIADOS) ─ */
         .mercado-layout-4-2 {
             flex: 1 1 auto;
             min-height: 0;
@@ -652,9 +652,9 @@
         .ticker-kpi-card {
             background: linear-gradient(160deg, rgba(30, 34, 45, 0.98), rgba(24, 28, 39, 0.96));
             border: 1.5px solid var(--borda-sutil);
-            border-top: 4px solid var(--firjan-azul-destaque);
+            border-top: 5px solid var(--firjan-azul-destaque);
             border-radius: 12px;
-            padding: 10px 14px;
+            padding: 12px 16px;
             display: flex;
             flex-direction: column;
             min-height: 0;
@@ -663,7 +663,7 @@
         }
         .ticker-kpi-card.commodity { border-top-color: var(--sesi-laranja); }
         .ticker-kpi-card.petrobras { border-top-color: var(--verde); }
-        .ticker-kpi-card.fundo     { border-top-color: var(--firjan-azul-claro); }
+        .ticker-kpi-card.energia   { border-top-color: var(--firjan-azul-claro); }
         .ticker-kpi-card.indice    { border-top-color: var(--firjan-azul-destaque); }
 
         .ticker-kpi-header {
@@ -672,20 +672,22 @@
             align-items: center;
             justify-content: space-between;
             gap: 8px;
-            margin-bottom: 4px;
+            margin-bottom: 6px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid rgba(42, 46, 57, 0.75);
         }
         .ticker-marca {
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 9px;
             min-width: 0;
         }
         .ticker-logo-box {
-            width: 28px;
-            height: 28px;
+            width: 30px;
+            height: 30px;
             border-radius: 7px;
             background: rgba(19, 23, 34, 0.9);
-            border: 1px solid rgba(131, 199, 229, 0.25);
+            border: 1px solid rgba(131, 199, 229, 0.28);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -694,11 +696,11 @@
         }
         .ticker-logo-box tv-symbol-logo {
             display: block;
-            width: 22px;
-            height: 22px;
+            width: 24px;
+            height: 24px;
         }
         .ticker-kpi-nome {
-            font-size: clamp(12.5px, 1.05vw, 15.5px);
+            font-size: clamp(13.5px, 1.15vw, 17px);
             font-weight: 800;
             color: #ffffff;
             white-space: nowrap;
@@ -706,12 +708,14 @@
             text-overflow: ellipsis;
         }
         .ticker-kpi-sub {
-            font-size: 11px;
+            font-size: 11.5px;
             font-weight: 700;
             color: var(--firjan-azul-claro);
             white-space: nowrap;
             flex-shrink: 0;
         }
+
+        /* Ampliação dos números dos widgets TradingView para leitura à distância */
         .tv-single-wrap {
             flex: 1 1 auto;
             min-height: 0;
@@ -719,6 +723,19 @@
             overflow: hidden;
             display: flex;
             align-items: center;
+            position: relative;
+        }
+        .mercado-linha-4 .tv-single-inner {
+            width: 72%;
+            height: 72%;
+            transform: scale(1.38);
+            transform-origin: left center;
+        }
+        .mercado-linha-2 .tv-single-inner {
+            width: 64%;
+            height: 64%;
+            transform: scale(1.55);
+            transform-origin: left center;
         }
 
         /* ── BARRA DE NOTÍCIAS ───────────────────────────────────────────── */
@@ -796,6 +813,16 @@
             .pessoa-card { padding: 7px 11px; }
             .ritmo-item { padding: 7px 10px; }
             .rdo-metrica-card { padding: 10px 12px; }
+            .mercado-linha-4 .tv-single-inner {
+                width: 82%;
+                height: 82%;
+                transform: scale(1.22);
+            }
+            .mercado-linha-2 .tv-single-inner {
+                width: 74%;
+                height: 74%;
+                transform: scale(1.35);
+            }
         }
     </style>
 </head>
@@ -940,7 +967,7 @@
             <div class="rdo-bottom-grid" id="rdo-blocos-base"></div>
         </section>
 
-        <!-- SLIDE 4: MERCADO (4 EM CIMA + 2 EM BAIXO) -->
+        <!-- SLIDE 4: MERCADO (4 EM CIMA + 2 EM BAIXO, NÚMEROS GRANDES) -->
         <section class="slide-item frame-oculto" id="slide-mercado">
             <div class="slide-header">
                 <h2>Mercado &amp; Referências Setoriais • Petróleo, Gás, Energias e Naval</h2>
@@ -958,7 +985,9 @@
                             </div>
                             <span class="ticker-kpi-sub">Petróleo</span>
                         </div>
-                        <div class="tv-single-wrap" id="tv-kpi-brent"></div>
+                        <div class="tv-single-wrap">
+                            <div class="tv-single-inner" id="tv-kpi-brent"></div>
+                        </div>
                     </div>
 
                     <div class="ticker-kpi-card commodity">
@@ -969,7 +998,9 @@
                             </div>
                             <span class="ticker-kpi-sub">Petróleo</span>
                         </div>
-                        <div class="tv-single-wrap" id="tv-kpi-wti"></div>
+                        <div class="tv-single-wrap">
+                            <div class="tv-single-inner" id="tv-kpi-wti"></div>
+                        </div>
                     </div>
 
                     <div class="ticker-kpi-card commodity">
@@ -980,7 +1011,9 @@
                             </div>
                             <span class="ticker-kpi-sub">Gás Natural</span>
                         </div>
-                        <div class="tv-single-wrap" id="tv-kpi-henryhub"></div>
+                        <div class="tv-single-wrap">
+                            <div class="tv-single-inner" id="tv-kpi-henryhub"></div>
+                        </div>
                     </div>
 
                     <div class="ticker-kpi-card petrobras">
@@ -991,21 +1024,25 @@
                             </div>
                             <span class="ticker-kpi-sub">Óleo &amp; Gás</span>
                         </div>
-                        <div class="tv-single-wrap" id="tv-kpi-petr4"></div>
+                        <div class="tv-single-wrap">
+                            <div class="tv-single-inner" id="tv-kpi-petr4"></div>
+                        </div>
                     </div>
                 </div>
 
-                <!-- 2 EM BAIXO: FUNDO DE MERCADO (ETF) E ÍNDICE BOVESPA -->
+                <!-- 2 EM BAIXO: ÍNDICE SETORIAL DE ENERGIA / O&G (XLE) E ÍNDICE BOVESPA (IBOV) -->
                 <div class="mercado-linha-2">
-                    <div class="ticker-kpi-card fundo">
+                    <div class="ticker-kpi-card energia">
                         <div class="ticker-kpi-header">
                             <div class="ticker-marca">
-                                <div class="ticker-logo-box"><tv-symbol-logo symbol="BMFBOVESPA:BBOV11" theme="dark"></tv-symbol-logo></div>
-                                <span class="ticker-kpi-nome">BB ETF Ibovespa (BBOV11)</span>
+                                <div class="ticker-logo-box"><tv-symbol-logo symbol="AMEX:XLE" theme="dark"></tv-symbol-logo></div>
+                                <span class="ticker-kpi-nome">Índice Energia &amp; O&amp;G (XLE)</span>
                             </div>
-                            <span class="ticker-kpi-sub">Fundo de Índice</span>
+                            <span class="ticker-kpi-sub">Referência Setorial Global</span>
                         </div>
-                        <div class="tv-single-wrap" id="tv-kpi-fundo"></div>
+                        <div class="tv-single-wrap">
+                            <div class="tv-single-inner" id="tv-kpi-energia-idx"></div>
+                        </div>
                     </div>
 
                     <div class="ticker-kpi-card indice">
@@ -1016,7 +1053,9 @@
                             </div>
                             <span class="ticker-kpi-sub">Índice da Bolsa (B3)</span>
                         </div>
-                        <div class="tv-single-wrap" id="tv-kpi-ibov"></div>
+                        <div class="tv-single-wrap">
+                            <div class="tv-single-inner" id="tv-kpi-ibov"></div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -1675,7 +1714,7 @@
             injetarSingleQuote('tv-kpi-wti', 'BLACKBULL:WTI');
             injetarSingleQuote('tv-kpi-henryhub', 'VANTAGE:NG');
             injetarSingleQuote('tv-kpi-petr4', 'BMFBOVESPA:PETR4');
-            injetarSingleQuote('tv-kpi-fundo', 'BMFBOVESPA:BBOV11');
+            injetarSingleQuote('tv-kpi-energia-idx', 'AMEX:XLE');
             injetarSingleQuote('tv-kpi-ibov', 'BMFBOVESPA:IBOV');
         }
 
