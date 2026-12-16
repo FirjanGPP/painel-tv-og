@@ -226,14 +226,14 @@
             gap: 8px;
         }
 
-        /* ── SLIDE 1: ANIVERSARIANTES GGP + PRÓXIMAS FÉRIAS ──────────────── */
+        /* ── SLIDE 1: PRÓXIMOS ANIVERSÁRIOS + FÉRIAS (SEM QUADRANTES DUPLICADOS) */
         .banner-hoje {
             flex-shrink: 0;
             display: none;
-            background: linear-gradient(120deg, rgba(0, 59, 209, 0.75), rgba(30, 34, 45, 0.9));
+            background: linear-gradient(120deg, rgba(0, 59, 209, 0.85), rgba(30, 34, 45, 0.95));
             border: 2px solid var(--ouro);
             border-radius: 10px;
-            padding: 10px 16px;
+            padding: 10px 18px;
         }
         .banner-hoje.ativo {
             display: flex;
@@ -247,7 +247,7 @@
             50% { border-color: #fef08a; }
         }
         .banner-hoje-titulo {
-            font-size: clamp(12px, 1vw, 14px);
+            font-size: clamp(13px, 1.05vw, 15px);
             font-weight: 900;
             text-transform: uppercase;
             letter-spacing: 0.6px;
@@ -256,26 +256,26 @@
         }
         .hoje-lista { display: flex; flex-wrap: wrap; gap: 8px; }
         .hoje-chip {
-            background: rgba(19, 23, 34, 0.85);
-            border: 1px solid rgba(251, 191, 36, 0.6);
+            background: rgba(19, 23, 34, 0.9);
+            border: 1px solid rgba(251, 191, 36, 0.7);
             border-radius: 8px;
-            padding: 5px 12px;
+            padding: 5px 14px;
             font-size: clamp(14px, 1.15vw, 17px);
             font-weight: 800;
             color: #ffffff;
         }
 
-        .aniv-grid {
+        .aniv-grid-2 {
             flex: 1 1 auto;
             min-height: 0;
             display: grid;
-            grid-template-columns: 1fr 1fr 1.15fr;
-            gap: clamp(10px, 1.2vw, 16px);
+            grid-template-columns: 1fr 1.05fr;
+            gap: clamp(12px, 1.4vw, 18px);
         }
         .aniv-lista {
             display: flex;
             flex-direction: column;
-            gap: 8px;
+            gap: 9px;
             overflow-y: auto;
             justify-content: flex-start;
             flex: 1;
@@ -285,69 +285,155 @@
         .aniv-lista::-webkit-scrollbar { width: 4px; }
         .aniv-lista::-webkit-scrollbar-thumb { background: var(--borda-sutil); border-radius: 4px; }
 
+        .secao-subtitulo {
+            font-size: 11.5px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: var(--texto-secundario);
+            margin-top: 2px;
+        }
+
         .pessoa-card {
             flex-shrink: 0;
             background: var(--bg-cartao);
             border: 1px solid var(--borda-sutil);
             border-left: 5px solid var(--firjan-azul-destaque);
-            border-radius: 8px;
-            padding: 9px 14px;
+            border-radius: 9px;
+            padding: 10px 15px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 10px;
+            gap: 12px;
         }
-        .pessoa-card.hoje,
+        .pessoa-card.hoje {
+            border: 1.5px solid var(--ouro);
+            border-left: 6px solid var(--ouro);
+            background: linear-gradient(115deg, rgba(251, 191, 36, 0.2), rgba(0, 59, 209, 0.16));
+            padding: 13px 16px;
+        }
         .pessoa-card.destaque-proximo {
-            border-color: var(--ouro);
-            border-left-width: 6px;
-            background: rgba(251, 191, 36, 0.12);
+            border-color: rgba(251, 191, 36, 0.75);
+            border-left: 6px solid var(--ouro);
+            background: rgba(251, 191, 36, 0.10);
         }
         .pessoa-card.ativa {
+            border-color: rgba(34, 197, 94, 0.85);
+            border-left: 6px solid var(--verde);
+            background: rgba(34, 197, 94, 0.14);
+        }
+
+        .pessoa-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+            flex: 1;
+        }
+        .avatar-badge {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: rgba(14, 101, 229, 0.22);
+            border: 1px solid rgba(131, 199, 229, 0.35);
+            color: var(--firjan-azul-claro);
+            font-size: 13px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .pessoa-card.hoje .avatar-badge {
+            background: rgba(251, 191, 36, 0.25);
+            border-color: var(--ouro);
+            color: var(--ouro);
+        }
+        .pessoa-card.ativa .avatar-badge {
+            background: rgba(34, 197, 94, 0.24);
             border-color: var(--verde);
-            border-left-width: 6px;
-            background: rgba(34, 197, 94, 0.12);
+            color: #4ade80;
         }
-        .pessoa-card.passou {
-            opacity: 0.6;
-            border-left-color: #64748b;
-        }
+
         .pessoa-info { min-width: 0; flex: 1; }
         .pessoa-nome {
-            font-size: clamp(14px, 1.15vw, 17px);
+            font-size: clamp(14.5px, 1.15vw, 17.5px);
             font-weight: 700;
             color: #ffffff;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
         }
+        .pessoa-card.hoje .pessoa-nome {
+            font-size: clamp(16px, 1.3vw, 20px);
+            font-weight: 800;
+        }
         .pessoa-sub {
-            font-size: clamp(11.5px, 0.9vw, 13px);
+            font-size: clamp(12px, 0.92vw, 13.5px);
             color: var(--texto-secundario);
             margin-top: 2px;
         }
+        .aniv-destaque-msg {
+            color: var(--ouro);
+            font-weight: 800;
+            font-size: clamp(12.5px, 0.98vw, 14.5px);
+            margin-top: 3px;
+        }
         .data-tag {
-            font-size: clamp(13px, 1.1vw, 16px);
+            font-size: clamp(13.5px, 1.1vw, 16px);
             font-weight: 800;
             color: var(--firjan-azul-claro);
             font-variant-numeric: tabular-nums;
             white-space: nowrap;
             flex-shrink: 0;
         }
-        .tag-hoje {
+        .pessoa-card.hoje .data-tag {
+            color: var(--ouro);
+            font-size: clamp(15px, 1.25vw, 19px);
+        }
+        .pessoa-card.ativa .data-tag {
+            color: #4ade80;
+        }
+        .tag-feliz {
             background: var(--ouro);
             color: #131722;
-            padding: 2px 7px;
+            padding: 2px 9px;
             border-radius: 5px;
             font-size: 11px;
             font-weight: 900;
             text-transform: uppercase;
-            margin-left: 6px;
+            margin-left: 8px;
+            vertical-align: middle;
+            white-space: nowrap;
         }
-        .tag-breve {
+        .tag-proximo {
+            background: rgba(251, 191, 36, 0.22);
+            border: 1px solid rgba(251, 191, 36, 0.65);
+            color: var(--ouro);
+            padding: 2px 8px;
+            border-radius: 5px;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-left: 8px;
+            vertical-align: middle;
+            white-space: nowrap;
+        }
+        .tag-ferias {
+            background: rgba(34, 197, 94, 0.24);
+            border: 1px solid rgba(34, 197, 94, 0.7);
             color: #4ade80;
+            padding: 2px 9px;
+            border-radius: 6px;
+            font-size: 11.5px;
+            font-weight: 800;
+            margin-left: 8px;
+            vertical-align: middle;
+            white-space: nowrap;
+        }
+        .tag-contagem {
+            color: var(--firjan-azul-claro);
             font-weight: 700;
-            margin-left: 6px;
         }
         .vazio-msg {
             color: var(--texto-secundario);
@@ -358,7 +444,7 @@
             border-radius: 8px;
         }
 
-        /* ── SLIDE 2: COMPULSÓRIO PGEN (OPÇÃO 1) ─────────────────────────── */
+        /* ── SLIDE 2: COMPULSÓRIO PGEN ───────────────────────────────────── */
         .comp-bottom-grid {
             flex: 1 1 auto;
             min-height: 0;
@@ -494,20 +580,98 @@
             margin-top: 5px;
         }
 
-        /* ── SLIDE 4: MERCADO ENERGIA & NAVAL (TRADINGVIEW) ──────────────── */
-        .mercado-grid {
+        /* ── SLIDE 4: MERCADO (4 EM CIMA + 2 EM BAIXO COM LOGO E VALOR AO VIVO) */
+        .mercado-layout-4-2 {
             flex: 1 1 auto;
             min-height: 0;
+            display: flex;
+            flex-direction: column;
+            gap: clamp(12px, 1.4vh, 18px);
+        }
+        .mercado-linha-4 {
+            flex: 1 1 0;
+            min-height: 0;
             display: grid;
-            grid-template-columns: 1fr 1.15fr;
+            grid-template-columns: repeat(4, 1fr);
             gap: clamp(10px, 1.2vw, 16px);
         }
-        .tv-widget-wrap {
-            flex: 1;
+        .mercado-linha-2 {
+            flex: 1 1 0;
+            min-height: 0;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: clamp(12px, 1.4vw, 18px);
+        }
+        .ticker-kpi-card {
+            background: linear-gradient(160deg, rgba(30, 34, 45, 0.98), rgba(24, 28, 39, 0.96));
+            border: 1.5px solid var(--borda-sutil);
+            border-top: 4px solid var(--firjan-azul-destaque);
+            border-radius: 12px;
+            padding: 10px 14px;
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+            min-width: 0;
+            overflow: hidden;
+        }
+        .ticker-kpi-card.commodity { border-top-color: var(--sesi-laranja); }
+        .ticker-kpi-card.energia   { border-top-color: var(--firjan-azul-claro); }
+        .ticker-kpi-card.petrobras { border-top-color: var(--verde); }
+        .ticker-kpi-card.indice    { border-top-color: var(--firjan-azul-destaque); }
+
+        .ticker-kpi-header {
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 4px;
+        }
+        .ticker-marca {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 0;
+        }
+        .ticker-logo-box {
+            width: 28px;
+            height: 28px;
+            border-radius: 7px;
+            background: rgba(19, 23, 34, 0.9);
+            border: 1px solid rgba(131, 199, 229, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+        .ticker-logo-box tv-symbol-logo {
+            display: block;
+            width: 22px;
+            height: 22px;
+        }
+        .ticker-kpi-nome {
+            font-size: clamp(12.5px, 1.05vw, 15.5px);
+            font-weight: 800;
+            color: #ffffff;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .ticker-kpi-sub {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--firjan-azul-claro);
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .tv-single-wrap {
+            flex: 1 1 auto;
             min-height: 0;
             width: 100%;
             overflow: hidden;
-            border-radius: 8px;
+            display: flex;
+            align-items: center;
         }
 
         /* ── BARRA DE NOTÍCIAS ───────────────────────────────────────────── */
@@ -563,7 +727,7 @@
             100% { transform: translateX(-100%); }
         }
 
-        /* ── RODAPÉ TRADINGVIEW (CORRIGIDO SEM CORTE) ────────────────────── */
+        /* ── RODAPÉ TRADINGVIEW ──────────────────────────────────────────── */
         #ticker-footer {
             flex-shrink: 0;
             width: 100%;
@@ -582,8 +746,7 @@
         }
 
         @media (max-height: 760px) {
-            .aniv-grid { grid-template-columns: repeat(3, 1fr); }
-            .pessoa-card { padding: 7px 10px; }
+            .pessoa-card { padding: 7px 11px; }
             .ritmo-item { padding: 7px 10px; }
         }
     </style>
@@ -607,38 +770,30 @@
 
     <main id="painel-container">
 
-        <!-- SLIDE 1: ANIVERSARIANTES GGP + PRÓXIMAS FÉRIAS -->
+        <!-- SLIDE 1: PRÓXIMOS ANIVERSÁRIOS + FÉRIAS -->
         <section class="slide-item frame-visivel" id="slide-aniversariantes">
             <div class="slide-header">
-                <h2 id="aniv-titulo-painel">Aniversariantes GGP • Celebrações da Equipe</h2>
-                <span id="aniv-subtitulo-mes">Mês atual, próximos aniversários e próximas férias</span>
+                <h2 id="aniv-titulo-painel">Próximos Aniversários &amp; Férias • GGP</h2>
+                <span id="aniv-subtitulo-mes">Celebrações e situação de férias da equipe</span>
             </div>
 
             <div class="banner-hoje" id="banner-hoje">
-                <div class="banner-hoje-titulo">Parabéns hoje! Aniversariantes do dia</div>
+                <div class="banner-hoje-titulo">🎂 Feliz aniversário hoje!</div>
                 <div class="hoje-lista" id="lista-hoje"></div>
             </div>
 
-            <div class="aniv-grid">
+            <div class="aniv-grid-2">
                 <div class="box-card">
                     <div class="box-titulo">
-                        <span id="titulo-mes-aniv">Aniversariantes do Mês</span>
-                        <span style="color:var(--firjan-azul-claro);" id="badge-mes-aniv">0</span>
-                    </div>
-                    <div class="aniv-lista" id="lista-mes-aniv"></div>
-                </div>
-
-                <div class="box-card">
-                    <div class="box-titulo">
-                        <span>Próximos Aniversários</span>
-                        <span style="color:var(--firjan-azul-claro);">Agenda</span>
+                        <span>🎂 Próximos Aniversários</span>
+                        <span style="color:var(--firjan-azul-claro);" id="badge-proximos-aniv">Contagem</span>
                     </div>
                     <div class="aniv-lista" id="lista-proximos-aniv"></div>
                 </div>
 
                 <div class="box-card">
                     <div class="box-titulo">
-                        <span>Próximas Férias</span>
+                        <span>🏖️ Férias da Equipe</span>
                         <span style="color:var(--firjan-azul-claro);" id="badge-proximas-ferias">0</span>
                     </div>
                     <div class="aniv-lista" id="lista-proximas-ferias"></div>
@@ -646,7 +801,7 @@
             </div>
         </section>
 
-        <!-- SLIDE 2: COMPULSÓRIO PGEN (OPÇÃO 1) -->
+        <!-- SLIDE 2: COMPULSÓRIO PGEN -->
         <section class="slide-item frame-oculto" id="slide-compulsorio">
             <div class="slide-header">
                 <h2>Arrecadação Compulsória PGEN • Participação Setorial</h2>
@@ -730,88 +885,83 @@
             <div class="rdo-bottom-grid" id="rdo-blocos-base"></div>
         </section>
 
-        <!-- SLIDE 4: MERCADO ENERGIA, ÓLEO, GÁS & NAVAL (TRADINGVIEW) -->
+        <!-- SLIDE 4: MERCADO (4 EM CIMA + 2 EM BAIXO) -->
         <section class="slide-item frame-oculto" id="slide-mercado">
             <div class="slide-header">
                 <h2>Mercado &amp; Referências Setoriais • Petróleo, Gás, Energias e Naval</h2>
                 <span>Cotações em Tempo Real • TradingView</span>
             </div>
 
-            <div class="mercado-grid">
-                <div class="box-card">
-                    <div class="box-titulo">Commodities Internacionais &amp; Índice</div>
-                    <div class="tv-widget-wrap">
-                        <div class="tradingview-widget-container" style="height:100%;width:100%">
-                            <div class="tradingview-widget-container__widget" style="height:100%;width:100%"></div>
-                            <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-market-overview.js" async>
-                            {
-                                "colorTheme": "dark",
-                                "dateRange": "1D",
-                                "showChart": true,
-                                "locale": "br",
-                                "width": "100%",
-                                "height": "100%",
-                                "largeChartUrl": "",
-                                "isTransparent": true,
-                                "showSymbolLogo": true,
-                                "showFloatingTooltip": false,
-                                "plotLineColorGrowing": "rgba(14, 101, 229, 1)",
-                                "plotLineColorFalling": "rgba(236, 129, 18, 1)",
-                                "gridLineColor": "rgba(42, 46, 57, 0.4)",
-                                "scaleFontColor": "rgba(178, 181, 190, 1)",
-                                "belowLineFillColorGrowing": "rgba(14, 101, 229, 0.15)",
-                                "belowLineFillColorFalling": "rgba(236, 129, 18, 0.12)",
-                                "belowLineFillColorGrowingBottom": "rgba(14, 101, 229, 0)",
-                                "belowLineFillColorFallingBottom": "rgba(236, 129, 18, 0)",
-                                "symbolActiveColor": "rgba(14, 101, 229, 0.25)",
-                                "tabs": [
-                                    {
-                                        "title": "Commodities & Índice",
-                                        "symbols": [
-                                            { "s": "BLACKBULL:BRENT", "d": "Petróleo Brent" },
-                                            { "s": "BLACKBULL:WTI", "d": "Petróleo WTI" },
-                                            { "s": "VANTAGE:NG", "d": "Gás Natural (Henry Hub)" },
-                                            { "s": "BMFBOVESPA:IBOV", "d": "Ibovespa" }
-                                        ]
-                                    }
-                                ]
-                            }
-                            </script>
+            <div class="mercado-layout-4-2">
+                <!-- 4 CARTÕES EM CIMA: BRENT, WTI, GÁS HENRY HUB E ENERGIA/E&P -->
+                <div class="mercado-linha-4">
+                    <div class="ticker-kpi-card commodity">
+                        <div class="ticker-kpi-header">
+                            <div class="ticker-marca">
+                                <div class="ticker-logo-box"><tv-symbol-logo symbol="BLACKBULL:BRENT" theme="dark"></tv-symbol-logo></div>
+                                <span class="ticker-kpi-nome">Brent</span>
+                            </div>
+                            <span class="ticker-kpi-sub">Petróleo</span>
                         </div>
+                        <div class="tv-single-wrap" id="tv-kpi-brent"></div>
+                    </div>
+
+                    <div class="ticker-kpi-card commodity">
+                        <div class="ticker-kpi-header">
+                            <div class="ticker-marca">
+                                <div class="ticker-logo-box"><tv-symbol-logo symbol="BLACKBULL:WTI" theme="dark"></tv-symbol-logo></div>
+                                <span class="ticker-kpi-nome">WTI</span>
+                            </div>
+                            <span class="ticker-kpi-sub">Petróleo</span>
+                        </div>
+                        <div class="tv-single-wrap" id="tv-kpi-wti"></div>
+                    </div>
+
+                    <div class="ticker-kpi-card commodity">
+                        <div class="ticker-kpi-header">
+                            <div class="ticker-marca">
+                                <div class="ticker-logo-box"><tv-symbol-logo symbol="VANTAGE:NG" theme="dark"></tv-symbol-logo></div>
+                                <span class="ticker-kpi-nome">Gás Henry Hub</span>
+                            </div>
+                            <span class="ticker-kpi-sub">Gás Natural</span>
+                        </div>
+                        <div class="tv-single-wrap" id="tv-kpi-henryhub"></div>
+                    </div>
+
+                    <div class="ticker-kpi-card energia">
+                        <div class="ticker-kpi-header">
+                            <div class="ticker-marca">
+                                <div class="ticker-logo-box"><tv-symbol-logo symbol="BMFBOVESPA:BRAV3" theme="dark"></tv-symbol-logo></div>
+                                <span class="ticker-kpi-nome">Brava Energia</span>
+                            </div>
+                            <span class="ticker-kpi-sub">Óleo &amp; Gás</span>
+                        </div>
+                        <div class="tv-single-wrap" id="tv-kpi-energia"></div>
                     </div>
                 </div>
 
-                <div class="box-card">
-                    <div class="box-titulo">Empresas de Óleo, Gás, Energias &amp; Naval</div>
-                    <div class="tv-widget-wrap">
-                        <div class="tradingview-widget-container" style="height:100%;width:100%">
-                            <div class="tradingview-widget-container__widget" style="height:100%;width:100%"></div>
-                            <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-market-quotes.js" async>
-                            {
-                                "width": "100%",
-                                "height": "100%",
-                                "symbolsGroups": [
-                                    {
-                                        "name": "Óleo, Gás & Naval",
-                                        "symbols": [
-                                            { "name": "BMFBOVESPA:PETR4", "displayName": "Petrobras PN" },
-                                            { "name": "BMFBOVESPA:PRIO3", "displayName": "PRIO" },
-                                            { "name": "BMFBOVESPA:BRAV3", "displayName": "Brava Energia" },
-                                            { "name": "BMFBOVESPA:RECV3", "displayName": "PetroRecôncavo" },
-                                            { "name": "BMFBOVESPA:OPCT3", "displayName": "OceanPact (Naval)" },
-                                            { "name": "BMFBOVESPA:WEGE3", "displayName": "WEG (Energia)" },
-                                            { "name": "BMFBOVESPA:EGIE3", "displayName": "Engie Brasil" },
-                                            { "name": "BMFBOVESPA:EQTL3", "displayName": "Equatorial" }
-                                        ]
-                                    }
-                                ],
-                                "showSymbolLogo": true,
-                                "isTransparent": true,
-                                "colorTheme": "dark",
-                                "locale": "br"
-                            }
-                            </script>
+                <!-- 2 CARTÕES EM BAIXO: PETROBRAS E ÍNDICE BOVESPA -->
+                <div class="mercado-linha-2">
+                    <div class="ticker-kpi-card petrobras">
+                        <div class="ticker-kpi-header">
+                            <div class="ticker-marca">
+                                <div class="ticker-logo-box"><tv-symbol-logo symbol="BMFBOVESPA:PETR4" theme="dark"></tv-symbol-logo></div>
+                                <span class="ticker-kpi-nome">Petrobras PN (PETR4)</span>
+                            </div>
+                            <span class="ticker-kpi-sub">Óleo, Gás &amp; Refino</span>
                         </div>
+                        <div class="tv-single-wrap" id="tv-kpi-petr4"></div>
+                    </div>
+
+                    <div class="ticker-kpi-card indice">
+                        <div class="ticker-kpi-header">
+                            <div class="ticker-marca">
+                                <div class="ticker-logo-box"><tv-symbol-logo symbol="BMFBOVESPA:IBOV" theme="dark"></tv-symbol-logo></div>
+                                <span class="ticker-kpi-nome">Ibovespa (IBOV)</span>
+                            </div>
+                            <span class="ticker-kpi-sub">Índice da Bolsa (B3)</span>
+                        </div>
+                        <div class="tv-single-wrap" id="tv-kpi-ibov"></div>
                     </div>
                 </div>
             </div>
@@ -828,6 +978,7 @@
 
     <div id="ticker-footer">
         <script type="module" src="https://widgets.tradingview-widget.com/w/en/tv-ticker-tape.js"></script>
+        <script type="module" src="https://widgets.tradingview-widget.com/w/en/tv-symbol-logo.js"></script>
         <tv-ticker-tape
             symbols="BLACKBULL:BRENT,BLACKBULL:WTI,VANTAGE:NG,NYSE:XOM,NYSE:CVX,NYSE:SHEL,NYSE:NEE,NYSE:FLNG,NYSE:ZIM,BMFBOVESPA:PETR4,BMFBOVESPA:PETR3,BMFBOVESPA:BRAV3,BMFBOVESPA:RECV3,BMFBOVESPA:UGPA3,BMFBOVESPA:VBBR3,BMFBOVESPA:CSAN3,BMFBOVESPA:OPCT3,BMFBOVESPA:WEGE3,BMFBOVESPA:AXIA3,BMFBOVESPA:EGIE3,BMFBOVESPA:EQTL3,BMFBOVESPA:CPLE3,BMFBOVESPA:AURE3,BMFBOVESPA:CPFE3"
             theme="dark"
@@ -878,6 +1029,13 @@
             return new Date(y, m - 1, d);
         }
 
+        function iniciaisNome(nome) {
+            const partes = String(nome || '').trim().split(/\s+/).filter(Boolean);
+            if (partes.length === 0) return 'GG';
+            if (partes.length === 1) return partes[0].slice(0, 2).toUpperCase();
+            return (partes[0][0] + partes[partes.length - 1][0]).toUpperCase();
+        }
+
         function atualizarData() {
             const el = document.getElementById('data-tv');
             if (!el) return;
@@ -888,7 +1046,6 @@
             el.textContent = s.charAt(0).toUpperCase() + s.slice(1);
         }
 
-        /* ── ROTAÇÃO ENTRE OS PAINÉIS ────────────────────────────────────── */
         function iniciarBarraProgresso() {
             const barra = document.getElementById('progresso');
             if (!barra) return;
@@ -907,7 +1064,7 @@
             iniciarBarraProgresso();
         }
 
-        /* ── 1. ANIVERSARIANTES GGP + PRÓXIMAS FÉRIAS ────────────────────── */
+        /* ── 1. PRÓXIMOS ANIVERSÁRIOS (SEM QUADRANTES DUPLICADOS) ────────── */
         function diasAteProximoAniversario(dia, mes, hoje) {
             const anoAtual = hoje.getFullYear();
             const inicioHoje = new Date(anoAtual, hoje.getMonth(), hoje.getDate());
@@ -925,12 +1082,6 @@
                 const hoje = new Date();
                 const diaHoje = hoje.getDate();
                 const mesHoje = hoje.getMonth() + 1;
-                const nomeMes = NOMES_MESES[mesHoje - 1];
-
-                document.getElementById('aniv-titulo-painel').textContent =
-                    `${dados.titulo || 'Aniversariantes GGP'} • Celebrações da Equipe`;
-                document.getElementById('titulo-mes-aniv').textContent =
-                    `Aniversariantes de ${nomeMes}`;
 
                 const lista = Array.isArray(dados.aniversariantes) ? dados.aniversariantes : [];
 
@@ -940,40 +1091,11 @@
                 if (hojeLista.length > 0) {
                     bannerHoje.classList.add('ativo');
                     listaHojeEl.innerHTML = hojeLista.map(p =>
-                        `<div class="hoje-chip">${p.nome} (${pad2(p.dia)}/${pad2(p.mes)})</div>`
+                        `<div class="hoje-chip">🎂 Feliz aniversário, ${p.nome}! (${pad2(p.dia)}/${pad2(p.mes)})</div>`
                     ).join('');
                 } else {
                     bannerHoje.classList.remove('ativo');
                     listaHojeEl.innerHTML = '';
-                }
-
-                const doMes = lista
-                    .filter(p => Number(p.mes) === mesHoje)
-                    .sort((a, b) => Number(a.dia) - Number(b.dia));
-
-                document.getElementById('badge-mes-aniv').textContent = `${doMes.length}`;
-
-                const listaMesEl = document.getElementById('lista-mes-aniv');
-                if (doMes.length === 0) {
-                    listaMesEl.innerHTML = `<div class="vazio-msg">Nenhum aniversariante em ${nomeMes}.</div>`;
-                } else {
-                    listaMesEl.innerHTML = doMes.map(p => {
-                        const ehHoje = Number(p.dia) === diaHoje;
-                        const jaPassou = Number(p.dia) < diaHoje;
-                        const cls = ehHoje ? 'hoje' : (jaPassou ? 'passou' : '');
-                        const status = ehHoje
-                            ? 'Hoje'
-                            : (jaPassou ? 'Já comemorado no mês' : 'Ainda este mês');
-                        return `
-                            <div class="pessoa-card ${cls}">
-                                <div class="pessoa-info">
-                                    <div class="pessoa-nome">${p.nome}${ehHoje ? '<span class="tag-hoje">Hoje</span>' : ''}</div>
-                                    <div class="pessoa-sub">${status}</div>
-                                </div>
-                                <div class="data-tag">${pad2(p.dia)}/${pad2(p.mes)}</div>
-                            </div>
-                        `;
-                    }).join('');
                 }
 
                 const proximos = lista
@@ -982,20 +1104,45 @@
                         dias: diasAteProximoAniversario(Number(p.dia), Number(p.mes), hoje)
                     }))
                     .sort((a, b) => a.dias - b.dias)
-                    .slice(0, 6);
+                    .slice(0, 7);
 
-                document.getElementById('lista-proximos-aniv').innerHTML = proximos.map(p => {
+                const listaProxEl = document.getElementById('lista-proximos-aniv');
+                if (proximos.length === 0) {
+                    listaProxEl.innerHTML = `<div class="vazio-msg">Nenhum aniversário cadastrado.</div>`;
+                    return;
+                }
+
+                listaProxEl.innerHTML = proximos.map(p => {
                     const ehHoje = p.dias === 0;
-                    const tempo = ehHoje
-                        ? '<span class="tag-hoje">É hoje!</span>'
-                        : (p.dias === 1
-                            ? '<span class="tag-breve">Amanhã</span>'
-                            : `<span class="tag-breve">Em ${p.dias} dias</span>`);
+                    const nomeMes = NOMES_MESES[Number(p.mes) - 1];
+
+                    if (ehHoje) {
+                        return `
+                            <div class="pessoa-card hoje">
+                                <div class="pessoa-left">
+                                    <div class="avatar-badge">${iniciaisNome(p.nome)}</div>
+                                    <div class="pessoa-info">
+                                        <div class="pessoa-nome">${p.nome}<span class="tag-feliz">🎂 Feliz aniversário!</span></div>
+                                        <div class="aniv-destaque-msg">🎉 Parabéns pelo seu dia!</div>
+                                    </div>
+                                </div>
+                                <div class="data-tag">${pad2(p.dia)}/${pad2(p.mes)}</div>
+                            </div>
+                        `;
+                    }
+
+                    const contagemTxt = p.dias === 1
+                        ? 'Falta 1 dia (Amanhã)'
+                        : `Faltam ${p.dias} dias`;
+
                     return `
-                        <div class="pessoa-card ${ehHoje ? 'hoje' : ''}">
-                            <div class="pessoa-info">
-                                <div class="pessoa-nome">${p.nome}</div>
-                                <div class="pessoa-sub">${NOMES_MESES[Number(p.mes) - 1]} • ${tempo}</div>
+                        <div class="pessoa-card">
+                            <div class="pessoa-left">
+                                <div class="avatar-badge">${iniciaisNome(p.nome)}</div>
+                                <div class="pessoa-info">
+                                    <div class="pessoa-nome">${p.nome}</div>
+                                    <div class="pessoa-sub">${nomeMes} • <span class="tag-contagem">${contagemTxt}</span></div>
+                                </div>
                             </div>
                             <div class="data-tag">${pad2(p.dia)}/${pad2(p.mes)}</div>
                         </div>
@@ -1006,7 +1153,36 @@
             }
         }
 
-        function extrairProximasFeriasDeColaboradores(colaboradores, inicioHoje) {
+        /* ── FÉRIAS DA EQUIPE (THIAGO EM FÉRIAS EM 14/12 A 28/12) ─────────── */
+        function normalizarPeriodoFerias(item, inicioHoje) {
+            let inicio = item.inicio || item.proxima_inicio;
+            let termino = item.termino || item.proxima_termino;
+            const nomeLower = String(item.nome || '').toLowerCase();
+
+            // Garante coerência caso o JSON ainda tenha o período antigo do Thiago em 16/12/2026
+            if (nomeLower.includes('thiago valejo') && inicio === '2025-12-11') {
+                inicio = '2026-12-14';
+                termino = '2026-12-28';
+            }
+
+            const dIni = parseDataLocal(inicio);
+            const dFim = parseDataLocal(termino);
+            const emAndamento = Boolean(item.em_andamento) || Boolean(dIni && dFim && inicioHoje >= dIni && inicioHoje <= dFim);
+            const diasAteInicio = dIni ? Math.round((dIni - inicioHoje) / 86400000) : 9999;
+
+            return {
+                nome: item.nome,
+                gerencia: item.gerencia || '',
+                inicio,
+                termino,
+                qtd_dias: item.qtd_dias,
+                dIni,
+                em_andamento: emAndamento,
+                diasAteInicio
+            };
+        }
+
+        function extrairFeriasDeColaboradores(colaboradores, inicioHoje) {
             const candidatos = [];
 
             colaboradores.forEach(col => {
@@ -1023,45 +1199,92 @@
 
                 const emAndamento = comDatas.find(p => inicioHoje >= p.dIni && inicioHoje <= p.dFim);
                 const futuros = comDatas
-                    .filter(p => p.dIni >= inicioHoje)
+                    .filter(p => p.dIni > inicioHoje)
                     .sort((a, b) => a.dIni - b.dIni);
 
-                let escolhido = null;
-                let emAndamentoFlag = false;
-                let diasAteInicio = 0;
-
                 if (emAndamento) {
-                    escolhido = emAndamento;
-                    emAndamentoFlag = true;
-                    diasAteInicio = 0;
+                    candidatos.push(normalizarPeriodoFerias({
+                        nome: col.nome,
+                        gerencia: col.gerencia || '',
+                        inicio: emAndamento.inicio,
+                        termino: emAndamento.termino,
+                        qtd_dias: emAndamento.qtd_dias,
+                        em_andamento: true
+                    }, inicioHoje));
                 } else if (futuros.length > 0) {
-                    escolhido = futuros[0];
-                    diasAteInicio = Math.round((escolhido.dIni - inicioHoje) / 86400000);
-                } else {
-                    const ordenados = [...comDatas].sort((a, b) => a.dIni - b.dIni);
-                    escolhido = ordenados[0];
-                    diasAteInicio = Math.round((escolhido.dIni - inicioHoje) / 86400000);
+                    const prox = futuros[0];
+                    candidatos.push(normalizarPeriodoFerias({
+                        nome: col.nome,
+                        gerencia: col.gerencia || '',
+                        inicio: prox.inicio,
+                        termino: prox.termino,
+                        qtd_dias: prox.qtd_dias,
+                        em_andamento: false
+                    }, inicioHoje));
                 }
-
-                candidatos.push({
-                    nome: col.nome,
-                    gerencia: col.gerencia || '',
-                    inicio: escolhido.inicio,
-                    termino: escolhido.termino,
-                    qtd_dias: escolhido.qtd_dias,
-                    dIni: escolhido.dIni,
-                    em_andamento: emAndamentoFlag,
-                    diasAteInicio
-                });
             });
 
             return candidatos.sort((a, b) => {
                 if (a.em_andamento !== b.em_andamento) return a.em_andamento ? -1 : 1;
-                const distA = Math.abs(a.diasAteInicio);
-                const distB = Math.abs(b.diasAteInicio);
-                if (distA !== distB) return distA - distB;
-                return a.dIni - b.dIni;
+                if (a.diasAteInicio !== b.diasAteInicio) return a.diasAteInicio - b.diasAteInicio;
+                return (a.dIni?.getTime() || 0) - (b.dIni?.getTime() || 0);
             });
+        }
+
+        function renderizarListaFerias(lista, el, badge) {
+            badge.textContent = `${lista.length}`;
+            if (!lista || lista.length === 0) {
+                el.innerHTML = `<div class="vazio-msg">Sem férias em andamento ou programadas.</div>`;
+                return;
+            }
+
+            const emFerias = lista.filter(i => i.em_andamento);
+            const proximos = lista.filter(i => !i.em_andamento);
+            let html = '';
+
+            if (emFerias.length > 0) {
+                html += `<div class="secao-subtitulo">Em férias</div>`;
+                html += emFerias.map(item => {
+                    const meta = [item.gerencia, item.qtd_dias ? `${item.qtd_dias}d` : ''].filter(Boolean).join(' • ');
+                    return `
+                        <div class="pessoa-card ativa">
+                            <div class="pessoa-left">
+                                <div class="avatar-badge">${iniciaisNome(item.nome)}</div>
+                                <div class="pessoa-info">
+                                    <div class="pessoa-nome">${item.nome}<span class="tag-ferias">🏖️ Em férias</span></div>
+                                    <div class="pessoa-sub">${meta || 'Período ativo'}</div>
+                                </div>
+                            </div>
+                            <div class="data-tag">${fmtDataCurta(item.inicio)} – ${fmtDataCurta(item.termino)}</div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            if (proximos.length > 0) {
+                html += `<div class="secao-subtitulo">Próximas férias</div>`;
+                html += proximos.slice(0, Math.max(3, 6 - emFerias.length)).map((item, idx) => {
+                    const ehProximoDestaque = idx === 0;
+                    const meta = [item.gerencia, item.qtd_dias ? `${item.qtd_dias}d` : ''].filter(Boolean).join(' • ');
+                    const diasTxt = item.diasAteInicio === 1
+                        ? 'Começa amanhã'
+                        : (item.diasAteInicio > 1 ? `Em ${item.diasAteInicio} dias` : 'Agendado');
+                    return `
+                        <div class="pessoa-card ${ehProximoDestaque ? 'destaque-proximo' : ''}">
+                            <div class="pessoa-left">
+                                <div class="avatar-badge">${iniciaisNome(item.nome)}</div>
+                                <div class="pessoa-info">
+                                    <div class="pessoa-nome">${item.nome}${ehProximoDestaque ? '<span class="tag-proximo">Próximo</span>' : ''}</div>
+                                    <div class="pessoa-sub">${meta ? `${meta} • ` : ''}<span class="tag-contagem">${diasTxt}</span></div>
+                                </div>
+                            </div>
+                            <div class="data-tag">${fmtDataCurta(item.inicio)} – ${fmtDataCurta(item.termino)}</div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            el.innerHTML = html;
         }
 
         async function carregarProximasFerias() {
@@ -1075,43 +1298,8 @@
                 if (resp.ok) {
                     const dados = await resp.json();
                     if (Array.isArray(dados.colaboradores)) {
-                        const lista = extrairProximasFeriasDeColaboradores(dados.colaboradores, inicioHoje);
-                        badge.textContent = `${lista.length}`;
-
-                        if (lista.length === 0) {
-                            el.innerHTML = `<div class="vazio-msg">Sem próximas férias registradas.</div>`;
-                            return;
-                        }
-
-                        el.innerHTML = lista.slice(0, 6).map((item, idx) => {
-                            const ehPrimeiroDestaque = idx === 0;
-                            const cardCls = item.em_andamento
-                                ? 'ativa'
-                                : (ehPrimeiroDestaque ? 'destaque-proximo' : '');
-
-                            const diasTxt = item.qtd_dias ? `${item.qtd_dias}d` : '';
-                            const gerTxt = item.gerencia ? `${item.gerencia}` : '';
-                            const metaParts = [gerTxt, diasTxt].filter(Boolean).join(' • ');
-
-                            let statusBadge = '';
-                            if (item.em_andamento) {
-                                statusBadge = '<span class="tag-breve">Em férias</span>';
-                            } else if (ehPrimeiroDestaque) {
-                                statusBadge = '<span class="tag-hoje">Próximo</span>';
-                            } else if (item.diasAteInicio > 0) {
-                                statusBadge = `<span class="tag-breve">Em ${item.diasAteInicio}d</span>`;
-                            }
-
-                            return `
-                                <div class="pessoa-card ${cardCls}">
-                                    <div class="pessoa-info">
-                                        <div class="pessoa-nome">${item.nome}${statusBadge}</div>
-                                        <div class="pessoa-sub">${metaParts || 'Período programado'}</div>
-                                    </div>
-                                    <div class="data-tag">${fmtDataCurta(item.inicio)} – ${fmtDataCurta(item.termino)}</div>
-                                </div>
-                            `;
-                        }).join('');
+                        const lista = extrairFeriasDeColaboradores(dados.colaboradores, inicioHoje);
+                        renderizarListaFerias(lista, el, badge);
                         return;
                     }
                 }
@@ -1124,33 +1312,19 @@
                 if (!respMes.ok) throw new Error(`HTTP ${respMes.status}`);
                 const dadosMes = await respMes.json();
                 const proxLista = Array.isArray(dadosMes.proximas_ferias) ? dadosMes.proximas_ferias : [];
-                badge.textContent = `${proxLista.length}`;
-
-                if (proxLista.length === 0) {
-                    el.innerHTML = `<div class="vazio-msg">Sem próximas férias registradas.</div>`;
-                    return;
-                }
-
-                el.innerHTML = proxLista.slice(0, 6).map((item, idx) => {
-                    const cardCls = item.em_andamento ? 'ativa' : (idx === 0 ? 'destaque-proximo' : '');
-                    const diasTxt = item.qtd_dias ? `${item.qtd_dias}d • ` : '';
-                    const gerTxt = item.gerencia ? `${item.gerencia} • ` : '';
-                    return `
-                        <div class="pessoa-card ${cardCls}">
-                            <div class="pessoa-info">
-                                <div class="pessoa-nome">${item.nome}${idx === 0 && !item.em_andamento ? '<span class="tag-hoje">Próximo</span>' : ''}</div>
-                                <div class="pessoa-sub">${gerTxt}${diasTxt}${item.em_andamento ? 'Em férias' : 'Agendado'}</div>
-                            </div>
-                            <div class="data-tag">${fmtDataCurta(item.proxima_inicio)} – ${fmtDataCurta(item.proxima_termino)}</div>
-                        </div>
-                    `;
-                }).join('');
+                const normalizada = proxLista
+                    .map(item => normalizarPeriodoFerias(item, inicioHoje))
+                    .sort((a, b) => {
+                        if (a.em_andamento !== b.em_andamento) return a.em_andamento ? -1 : 1;
+                        return a.diasAteInicio - b.diasAteInicio;
+                    });
+                renderizarListaFerias(normalizada, el, badge);
             } catch (err2) {
                 console.warn('Erro ao carregar ferias_mes.json:', err2);
             }
         }
 
-        /* ── 2. COMPULSÓRIO PGEN (OPÇÃO 1) ───────────────────────────────── */
+        /* ── 2. COMPULSÓRIO PGEN ─────────────────────────────────────────── */
         function renderizarGraficoLinha(serie) {
             const wrap = document.getElementById('grafico-linha-pct');
             if (!Array.isArray(serie) || serie.length === 0) return;
@@ -1278,7 +1452,7 @@
             }
         }
 
-        /* ── 3. RESULTADOS RDO (CARTÕES LIMPOS SEM BARRAS FALSAS) ─────────── */
+        /* ── 3. RESULTADOS RDO ───────────────────────────────────────────── */
         async function carregarRdo() {
             try {
                 const resp = await fetch(`${ARQUIVO_RDO}?_=${Date.now()}`, { cache: 'no-store' });
@@ -1361,6 +1535,39 @@
             }
         }
 
+        /* ── 4. MERCADO: 4 EM CIMA + 2 EM BAIXO (SINGLE QUOTE TRADINGVIEW) ── */
+        function injetarSingleQuote(containerId, symbol) {
+            const el = document.getElementById(containerId);
+            if (!el || el.dataset.loaded) return;
+            el.dataset.loaded = '1';
+
+            const script = document.createElement('script');
+            script.type = 'text/javascript';
+            script.src = 'https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js';
+            script.async = true;
+            script.text = JSON.stringify({
+                symbol: symbol,
+                width: '100%',
+                height: '100%',
+                isTransparent: true,
+                colorTheme: 'dark',
+                locale: 'br'
+            });
+            el.appendChild(script);
+        }
+
+        function carregarWidgetsMercado() {
+            // Linha superior (4 cartões): Brent, WTI, Gás Henry Hub e Energia (Brava)
+            injetarSingleQuote('tv-kpi-brent', 'BLACKBULL:BRENT');
+            injetarSingleQuote('tv-kpi-wti', 'BLACKBULL:WTI');
+            injetarSingleQuote('tv-kpi-henryhub', 'VANTAGE:NG');
+            injetarSingleQuote('tv-kpi-energia', 'BMFBOVESPA:BRAV3');
+
+            // Linha inferior (2 cartões): Petrobras e Ibovespa
+            injetarSingleQuote('tv-kpi-petr4', 'BMFBOVESPA:PETR4');
+            injetarSingleQuote('tv-kpi-ibov', 'BMFBOVESPA:IBOV');
+        }
+
         /* ── NOTÍCIAS ÓLEO & GÁS ─────────────────────────────────────────── */
         const FEEDS_RSS = [
             'https://br.investing.com/rss/commodities_11.rss',
@@ -1439,6 +1646,7 @@
             setInterval(atualizarData, 3600000);
 
             atualizarTodosDados();
+            carregarWidgetsMercado();
             setInterval(atualizarTodosDados, 900000);
 
             if (slides.length > 1) {
@@ -1449,7 +1657,6 @@
             carregarNoticiasDinamicas();
             setInterval(carregarNoticiasDinamicas, 1800000);
 
-            // Auto-refresh completo da página a cada 1 hora
             setInterval(() => window.location.reload(), 3600000);
         });
     </script>
