@@ -11,55 +11,55 @@
   ],
   "colaboradores": [
     {
-      "nome": "Karine Barbalho Fragoso de Sequeira",
+      "nome": "Karine Fragoso",
       "gerencia": "GGP"
     },
     {
-      "nome": "Thiago Valejo Rodrigues",
+      "nome": "Thiago Valejo",
       "gerencia": "GPP"
     },
     {
-      "nome": "Savio Bueno Guimaraes Souza",
+      "nome": "Savio Bueno",
       "gerencia": "GCP"
     },
     {
-      "nome": "Juliana De Castro Lattari",
+      "nome": "Juliana Lattari",
       "gerencia": "GRP"
     },
     {
-      "nome": "Iva Xavier da Silva",
+      "nome": "Iva Xavier",
       "gerencia": "GRP"
     },
     {
-      "nome": "Carina De Souza Torres Faria",
+      "nome": "Carina Torres",
       "gerencia": "GPP"
     },
     {
-      "nome": "Priscila Lima Dos Santos Gomes",
+      "nome": "Priscila Gomes",
       "gerencia": "GRP"
     },
     {
-      "nome": "Maria Eduarda Domingos De Menezes",
+      "nome": "Maria Eduarda Menezes",
       "gerencia": "GCP"
     },
     {
-      "nome": "Felipe Da Cunha Siqueira",
+      "nome": "Felipe Siqueira",
       "gerencia": "GPP"
     },
     {
-      "nome": "Carolina de Moraes Ribeiro",
+      "nome": "Carolina Ribeiro",
       "gerencia": "GRP"
     },
     {
-      "nome": "Pedro Rodrigues Da Silva Neto",
+      "nome": "Pedro Rodrigues",
       "gerencia": "GCP"
     },
     {
-      "nome": "Bernard Melo Campos",
+      "nome": "Bernard Campos",
       "gerencia": "GPP"
     },
     {
-      "nome": "Manuella Goncalves Lopes",
+      "nome": "Manuella Goncalves",
       "gerencia": "GRP"
     },
     {
@@ -67,29 +67,29 @@
       "gerencia": "GCP"
     },
     {
-      "nome": "Raphaella De Morais Chagas",
+      "nome": "Raphaella Chagas",
       "gerencia": "GCP"
     },
     {
-      "nome": "Fabio Zaccaro Scelza",
+      "nome": "Fabio Scelza",
       "gerencia": "GPP"
     },
     {
-      "nome": "Wilson Koji Matsumoto",
+      "nome": "Wilson K. Matsumoto",
       "gerencia": "GPP"
     },
     {
-      "nome": "Letícia Cristina Pereira Copque",
+      "nome": "Letícia Copque",
       "gerencia": "GGP"
     },
     {
-      "nome": "Julia Martins Aragao Pontes",
+      "nome": "Julia Pontes",
       "gerencia": "GPP"
     }
   ],
   "ferias_mes": [
     {
-      "nome": "Thiago Valejo Rodrigues",
+      "nome": "Thiago Valejo",
       "gerencia": "GPP",
       "inicio": "2026-12-14",
       "termino": "2026-12-28",
@@ -98,7 +98,7 @@
   ],
   "proximas_ferias": [
     {
-      "nome": "Thiago Valejo Rodrigues",
+      "nome": "Thiago Valejo",
       "gerencia": "GPP",
       "proxima_inicio": "2026-12-14",
       "proxima_termino": "2026-12-28",
@@ -117,7 +117,7 @@
       ]
     },
     {
-      "nome": "Priscila Lima Dos Santos Gomes",
+      "nome": "Priscila Gomes",
       "gerencia": "GRP",
       "proxima_inicio": "2027-01-04",
       "proxima_termino": "2027-01-24",
@@ -134,7 +134,7 @@
       "observacoes": []
     },
     {
-      "nome": "Letícia Cristina Pereira Copque",
+      "nome": "Letícia Copque",
       "gerencia": "GGP",
       "proxima_inicio": "2027-01-04",
       "proxima_termino": "2027-01-24",
@@ -153,7 +153,7 @@
       ]
     },
     {
-      "nome": "Juliana De Castro Lattari",
+      "nome": "Juliana Lattari",
       "gerencia": "GRP",
       "proxima_inicio": "2027-01-25",
       "proxima_termino": "2027-02-08",
@@ -172,7 +172,7 @@
       ]
     },
     {
-      "nome": "Carolina de Moraes Ribeiro",
+      "nome": "Carolina Ribeiro",
       "gerencia": "GRP",
       "proxima_inicio": "2027-02-15",
       "proxima_termino": "2027-03-01",
@@ -191,7 +191,7 @@
       ]
     },
     {
-      "nome": "Manuella Goncalves Lopes",
+      "nome": "Manuella Goncalves",
       "gerencia": "GRP",
       "proxima_inicio": "2027-04-26",
       "proxima_termino": "2027-05-11",
@@ -208,7 +208,7 @@
       "observacoes": []
     },
     {
-      "nome": "Wilson Koji Matsumoto",
+      "nome": "Wilson K. Matsumoto",
       "gerencia": "GPP",
       "proxima_inicio": "2027-08-01",
       "proxima_termino": "2027-08-30",
