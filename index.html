@@ -385,7 +385,7 @@
             line-height: 1.25;
         }
 
-        /* ── PAINEL 4: MERCADO — SOMENTE OS 6 CARTÕES KPI SELECIONADOS ────── */
+        /* ── PAINEL 4: MERCADO TRADINGVIEW (SOMENTE OS 6 WIDGETS SELECIONADOS) ── */
         .mercado-grid-6 {
             flex: 1 1 0; min-height: 0;
             display: grid;
@@ -393,72 +393,43 @@
             grid-template-rows: repeat(2, 1fr);
             gap: 20px;
         }
-        .ticker-kpi-card {
+        .tv-card-6 {
             background: linear-gradient(155deg, rgba(0, 51, 160, 0.22) 0%, var(--bg-superficie) 100%);
             border: 1.5px solid var(--borda-sutil);
             border-left: 7px solid var(--firjan-azul-destaque);
             border-radius: 14px;
-            padding: 20px 24px;
+            padding: 16px 20px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             min-height: 0;
-            transition: border-color 0.25s ease;
-        }
-        .ticker-kpi-card.alta {
-            border-left-color: var(--verde);
-            border-color: rgba(34, 197, 94, 0.45);
-        }
-        .ticker-kpi-card.baixa {
-            border-left-color: #f87171;
-            border-color: rgba(248, 113, 113, 0.45);
-        }
-        .ticker-topo {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            min-width: 0;
-        }
-        .brand-logo-badge {
-            width: 56px;
-            height: 56px;
-            border-radius: 14px;
-            flex-shrink: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border: 1.5px solid rgba(255, 255, 255, 0.14);
-            background: #0d1629;
             overflow: hidden;
         }
-        .brand-logo-badge svg {
-            width: 36px;
-            height: 36px;
-            display: block;
-        }
-        .ticker-ident {
-            min-width: 0;
-            flex: 1;
+        .tv-card-6.verde   { border-left-color: var(--verde); }
+        .tv-card-6.ciano   { border-left-color: #38bdf8; }
+        .tv-card-6.ouro    { border-left-color: var(--ouro); }
+
+        .tv-card-meta {
             display: flex;
-            flex-direction: column;
-            gap: 3px;
-        }
-        .ticker-empresa-row {
-            display: flex;
-            align-items: center;
             justify-content: space-between;
-            gap: 8px;
+            align-items: center;
+            gap: 10px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            flex-shrink: 0;
         }
-        .ticker-empresa {
-            font-size: 20px;
+        .tv-card-atividade {
+            font-size: 14.5px;
             font-weight: 800;
-            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--texto-secundario);
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
         }
-        .ticker-codigo {
-            font-size: 13px;
+        .tv-card-tag {
+            font-size: 12.5px;
             font-weight: 800;
             color: var(--firjan-azul-claro);
             background: rgba(9, 14, 26, 0.72);
@@ -468,49 +439,23 @@
             white-space: nowrap;
             flex-shrink: 0;
         }
-        .ticker-atividade {
-            font-size: 14.5px;
-            font-weight: 600;
-            color: var(--texto-secundario);
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-        .ticker-valor-row {
+        .tv-widget-slot {
+            flex: 1 1 0;
+            min-height: 0;
+            width: 100%;
             display: flex;
-            align-items: baseline;
-            justify-content: space-between;
-            gap: 12px;
-            padding-top: 12px;
-            border-top: 1px solid rgba(255, 255, 255, 0.08);
-        }
-        .ticker-preco {
-            font-size: clamp(34px, 3.2vw, 48px);
-            font-weight: 900;
-            color: #ffffff;
-            line-height: 1.04;
-            font-variant-numeric: tabular-nums;
-        }
-        .ticker-variacao {
-            font-size: 18px;
-            font-weight: 800;
-            font-variant-numeric: tabular-nums;
-            display: inline-flex;
             align-items: center;
-            gap: 6px;
-            padding: 5px 13px;
-            border-radius: 999px;
-            background: rgba(9, 14, 26, 0.65);
-            color: var(--texto-secundario);
-            white-space: nowrap;
+            justify-content: center;
+            overflow: hidden;
         }
-        .ticker-variacao.alta {
-            color: #4ade80;
-            background: rgba(34, 197, 94, 0.16);
-        }
-        .ticker-variacao.baixa {
-            color: #f87171;
-            background: rgba(248, 113, 113, 0.16);
+        .tv-widget-scale {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transform: scale(1.16);
+            transform-origin: center center;
         }
 
         /* ── BARRA DE NOTÍCIAS ───────────────────────────────────────────── */
@@ -679,14 +624,14 @@
             <div class="rdo-bottom-grid" id="rdo-blocos-base"></div>
         </section>
 
-        <!-- SLIDE 4: MERCADO — SOMENTE OS 6 CARTÕES KPI SELECIONADOS -->
+        <!-- SLIDE 4: MERCADO TRADINGVIEW (SOMENTE OS 6 CARTÕES KPI SELECIONADOS) -->
         <section class="slide-item frame-oculto" id="slide-mercado">
             <div class="slide-header">
                 <h2>Indicadores de Mercado • Petróleo, Gás, Energia &amp; Naval</h2>
-                <span id="mercado-status-atualizacao">Cotações ao Vivo</span>
+                <span>Cotações ao Vivo via TradingView</span>
             </div>
 
-            <div class="mercado-grid-6" id="cartoes-kpi-tickers"></div>
+            <div class="mercado-grid-6" id="mercado-grid-6"></div>
         </section>
 
     </main>
@@ -716,69 +661,51 @@
         const TEMPO_TROCA_MS = 20000; // 20 segundos por painel
         const INTERVALO_AUTO_REFRESH_MS = 3600000; // Auto-refresh da página a cada 1 hora
 
-        // Somente os 6 selecionados: logo da marca, número, nome da empresa e atividade
-        const TICKERS_KPI_CONFIG = [
+        // Somente os 6 selecionados usando widget oficial do TradingView (logo oficial da marca + cotação ao vivo + atividade)
+        const MERCADO_6_CARDS = [
             {
-                id: 'brent',
-                empresa: 'Petróleo Brent',
-                atividade: 'Commodity • Referência Internacional (ICE)',
-                simbolo: 'BRENT',
-                moeda: 'US$',
-                stooq: 'cb_br',
-                bgLogo: '#062c24',
-                logoSvg: `<svg viewBox="0 0 40 40" fill="none"><rect x="10" y="6" width="20" height="28" rx="3" stroke="#22c55e" stroke-width="2.5"/><line x1="9" y1="14" x2="31" y2="14" stroke="#22c55e" stroke-width="2.5"/><line x1="9" y1="26" x2="31" y2="26" stroke="#22c55e" stroke-width="2.5"/><path d="M20 17C20 17 16.5 21 16.5 22.8C16.5 24.7 18.1 26 20 26C21.9 26 23.5 24.7 23.5 22.8C23.5 21 20 17 20 17Z" fill="#22c55e"/></svg>`
+                id: 'tv-card-brent',
+                symbol: 'BLACKBULL:BRENT',
+                atividade: 'Petróleo • Referência Internacional',
+                tag: 'Commodity',
+                cor: 'verde'
             },
             {
-                id: 'wti',
-                empresa: 'Petróleo WTI',
-                atividade: 'Commodity • West Texas Intermediate (NYMEX)',
-                simbolo: 'WTI',
-                moeda: 'US$',
-                stooq: 'cb_cl',
-                bgLogo: '#08263d',
-                logoSvg: `<svg viewBox="0 0 40 40" fill="none"><path d="M20 6C20 6 10 17.5 10 24.5C10 30 14.5 34 20 34C25.5 34 30 30 30 24.5C30 17.5 20 6 20 6Z" fill="#38bdf8" fill-opacity="0.22" stroke="#38bdf8" stroke-width="2.5"/><path d="M16 24C16 26.5 17.8 28.5 20.2 28.5" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/></svg>`
+                id: 'tv-card-wti',
+                symbol: 'BLACKBULL:WTI',
+                atividade: 'Petróleo • West Texas Intermediate',
+                tag: 'Commodity',
+                cor: 'ciano'
             },
             {
-                id: 'henryhub',
-                empresa: 'Gás Henry Hub',
-                atividade: 'Commodity • Gás Natural (NYMEX)',
-                simbolo: 'NG',
-                moeda: 'US$',
-                stooq: 'cb_ng',
-                bgLogo: '#332206',
-                logoSvg: `<svg viewBox="0 0 40 40" fill="none"><path d="M21 5C21 5 29 13 29 22.5C29 28.8 25 34 20 34C15 34 11 28.8 11 22.5C11 18.5 13.5 14.5 16 12C15.8 15 17.2 16.5 18.5 16.5C17.8 12.5 21 5 21 5Z" fill="#fbbf24" fill-opacity="0.25" stroke="#fbbf24" stroke-width="2.4" stroke-linejoin="round"/><path d="M20 22C20 22 23 25 23 28C23 29.8 21.7 31 20 31C18.3 31 17 29.8 17 28C17 25 20 22 20 22Z" fill="#fbbf24"/></svg>`
+                id: 'tv-card-henryhub',
+                symbol: 'VANTAGE:NG',
+                atividade: 'Gás Natural • Henry Hub',
+                tag: 'Commodity',
+                cor: 'ouro'
             },
             {
-                id: 'petr4',
-                empresa: 'Petrobras',
-                atividade: 'Óleo, Gás & Refino • Exploração e Produção',
-                simbolo: 'PETR4',
-                moeda: 'R$',
-                stooq: 'petr4.sa',
-                bgLogo: '#06331e',
-                logoSvg: `<svg viewBox="0 0 40 40" fill="none"><rect x="6" y="7" width="28" height="26" rx="5" fill="#008542"/><polygon points="20,10 31,20 20,30 9,20" fill="#FDC82F"/><text x="20" y="23.5" text-anchor="middle" fill="#008542" font-size="11" font-weight="900" font-family="Arial, sans-serif">BR</text></svg>`
+                id: 'tv-card-petr4',
+                symbol: 'BMFBOVESPA:PETR4',
+                atividade: 'Óleo, Gás & Refino • Nacional',
+                tag: 'B3 • O&G',
+                cor: 'verde'
             },
             {
-                id: 'brav3',
-                empresa: 'Brava Energia',
-                atividade: 'Óleo & Gás • Operadora Independente Offshore/Onshore',
-                simbolo: 'BRAV3',
-                moeda: 'R$',
-                stooq: 'brav3.sa',
-                bgLogo: '#131d3b',
-                logoSvg: `<svg viewBox="0 0 40 40" fill="none"><path d="M10 9H22C26.5 9 29 11.4 29 14.8C29 17.3 27.4 19 25 19.6C28 20.2 30 22.2 30 25.2C30 29 27 31.5 22 31.5H10V9Z" stroke="#60a5fa" stroke-width="2.6"/><path d="M10 19.8H23.5" stroke="#38bdf8" stroke-width="2.6"/><circle cx="28.5" cy="11" r="2.5" fill="#22c55e"/></svg>`
+                id: 'tv-card-brav3',
+                symbol: 'BMFBOVESPA:BRAV3',
+                atividade: 'Óleo & Gás • Operadora Independente',
+                tag: 'B3 • O&G',
+                cor: 'azul'
             },
             {
-                id: 'wege3',
-                empresa: 'WEG',
-                atividade: 'Energia, Automação & Sistemas Navais',
-                simbolo: 'WEGE3',
-                moeda: 'R$',
-                stooq: 'wege3.sa',
-                bgLogo: '#003a70',
-                logoSvg: `<svg viewBox="0 0 40 40" fill="none"><rect x="5" y="9" width="30" height="22" rx="4" fill="#00579D"/><text x="20" y="24" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="900" font-family="Arial, sans-serif" letter-spacing="-0.5">weg</text></svg>`
+                id: 'tv-card-wege3',
+                symbol: 'BMFBOVESPA:WEGE3',
+                atividade: 'Energia, Automação & Naval',
+                tag: 'B3 • Energia & Naval',
+                cor: 'ciano'
             }
-        ].slice(0, 6);
+        ];
 
         const NOMES_MESES = [
             'Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho',
@@ -1351,107 +1278,47 @@
             }
         }
 
-        /* ── 4. SOMENTE OS 6 CARTÕES KPI DE MERCADO ──────────────────────── */
-        function montarCartoesKpiTickers() {
-            const container = document.getElementById('cartoes-kpi-tickers');
-            if (!container) return;
+        /* ── 4. WIDGETS TRADINGVIEW (SOMENTE OS 6 CARTÕES SELECIONADOS) ──── */
+        function injetarSingleQuote(containerId, symbol) {
+            const el = document.getElementById(containerId);
+            if (!el || el.dataset.loaded) return;
+            el.dataset.loaded = '1';
 
-            container.innerHTML = TICKERS_KPI_CONFIG.map(item => `
-                <article class="ticker-kpi-card" id="kpi-card-${item.id}">
-                    <div class="ticker-topo">
-                        <div class="brand-logo-badge" style="background:${item.bgLogo};" aria-hidden="true">
-                            ${item.logoSvg}
-                        </div>
-                        <div class="ticker-ident">
-                            <div class="ticker-empresa-row">
-                                <span class="ticker-empresa">${item.empresa}</span>
-                                <span class="ticker-codigo">${item.simbolo}</span>
-                            </div>
-                            <div class="ticker-atividade">${item.atividade}</div>
-                        </div>
-                    </div>
-                    <div class="ticker-valor-row">
-                        <div class="ticker-preco" id="kpi-preco-${item.id}">—</div>
-                        <div class="ticker-variacao" id="kpi-var-${item.id}"><span>▲</span><span>--%</span></div>
-                    </div>
-                </article>
-            `).join('');
-        }
-
-        function atualizarCartaoKpi(item, precoNum, varPctNum) {
-            const cardEl = document.getElementById(`kpi-card-${item.id}`);
-            const precoEl = document.getElementById(`kpi-preco-${item.id}`);
-            const varEl = document.getElementById(`kpi-var-${item.id}`);
-            if (!cardEl || !precoEl || !varEl) return;
-
-            if (typeof precoNum === 'number' && !Number.isNaN(precoNum)) {
-                precoEl.textContent = `${item.moeda} ${precoNum.toLocaleString('pt-BR', {
-                    minimumFractionDigits: 2,
-                    maximumFractionDigits: 2
-                })}`;
-            }
-
-            if (typeof varPctNum === 'number' && !Number.isNaN(varPctNum)) {
-                const subiu = varPctNum >= 0;
-                const seta = subiu ? '▲' : '▼';
-                const sinal = subiu ? '+' : '';
-                varEl.classList.remove('alta', 'baixa');
-                varEl.classList.add(subiu ? 'alta' : 'baixa');
-                cardEl.classList.remove('alta', 'baixa');
-                cardEl.classList.add(subiu ? 'alta' : 'baixa');
-                varEl.innerHTML = `<span>${seta}</span><span>${sinal}${varPctNum.toFixed(2).replace('.', ',')}%</span>`;
-            }
-        }
-
-        async function buscarCotacoesStooq() {
-            const statusEl = document.getElementById('mercado-status-atualizacao');
-            const codigos = TICKERS_KPI_CONFIG.map(t => t.stooq).join(',');
-            const urlStooq = `https://stooq.com/q/l/?s=${encodeURIComponent(codigos)}&f=sd2t2ohlcvn&h&e=csv`;
-            const proxyUrl = `https://api.allorigins.win/raw?url=${encodeURIComponent(urlStooq)}&_=${Date.now()}`;
-
-            try {
-                const resp = await fetch(proxyUrl, { cache: 'no-store' });
-                if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-                const csv = await resp.text();
-                const linhas = csv.split(/
-?
-/).filter(l => l.trim().length > 0);
-                let atualizados = 0;
-
-                for (let i = 1; i < linhas.length; i++) {
-                    const cols = linhas[i].split(',');
-                    if (cols.length < 7) continue;
-                    const sym = (cols[0] || '').trim().toLowerCase();
-                    const open = parseFloat(cols[3]);
-                    const close = parseFloat(cols[6]);
-
-                    const cfg = TICKERS_KPI_CONFIG.find(t => t.stooq.toLowerCase() === sym);
-                    if (cfg && !Number.isNaN(close) && close > 0) {
-                        const varPct = (!Number.isNaN(open) && open > 0)
-                            ? ((close - open) / open) * 100
-                            : null;
-                        atualizarCartaoKpi(cfg, close, varPct);
-                        atualizados++;
-                    }
-                }
-
-                if (atualizados > 0 && statusEl) {
-                    const agora = new Date().toLocaleTimeString('pt-BR', {
-                        timeZone: 'America/Sao_Paulo',
-                        hour: '2-digit',
-                        minute: '2-digit'
-                    });
-                    statusEl.textContent = `Cotações ao Vivo • Atualizado às ${agora}`;
-                }
-            } catch (err) {
-                console.warn('Falha ao atualizar cotações KPI via Stooq:', err);
-            }
+            const script = document.createElement('script');
+            script.type = 'text/javascript';
+            script.src = 'https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js';
+            script.async = true;
+            script.text = JSON.stringify({
+                symbol: symbol,
+                width: '100%',
+                height: '100%',
+                isTransparent: true,
+                colorTheme: 'dark',
+                locale: 'pt'
+            });
+            el.appendChild(script);
         }
 
         function carregarWidgetsMercado() {
-            montarCartoesKpiTickers();
-            buscarCotacoesStooq();
-            setInterval(buscarCotacoesStooq, 60000);
+            const grid = document.getElementById('mercado-grid-6');
+            if (!grid || grid.dataset.built) return;
+            grid.dataset.built = '1';
+
+            grid.innerHTML = MERCADO_6_CARDS.map(card => `
+                <article class="tv-card-6 ${card.cor}">
+                    <div class="tv-card-meta">
+                        <span class="tv-card-atividade">${card.atividade}</span>
+                        <span class="tv-card-tag">${card.tag}</span>
+                    </div>
+                    <div class="tv-widget-slot">
+                        <div class="tv-widget-scale" id="${card.id}"></div>
+                    </div>
+                </article>
+            `).join('');
+
+            MERCADO_6_CARDS.forEach(card => {
+                injetarSingleQuote(card.id, card.symbol);
+            });
         }
 
         /* ── NOTÍCIAS ────────────────────────────────────────────────────── */
